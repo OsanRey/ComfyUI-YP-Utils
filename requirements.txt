@@ -1,0 +1,5 @@
+# Install into the Python environment used by ComfyUI.
+transformers
+sentencepiece
+sacremoses
+huggingface_hub

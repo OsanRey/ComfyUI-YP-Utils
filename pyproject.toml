@@ -1,0 +1,17 @@
+[project]
+name = "comfyui-yp-utils"
+version = "0.1.0"
+description = "Prompt tools, output gallery, resolution controls and workflow utilities for ComfyUI."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "OsanRey" }]
+dependencies = ["transformers", "sentencepiece", "sacremoses", "huggingface_hub"]
+
+[project.urls]
+Repository = "https://github.com/OsanRey/ComfyUI-YP-Utils"
+Issues = "https://github.com/OsanRey/ComfyUI-YP-Utils/issues"
+
+[tool.comfy]
+DisplayName = "YP Utils"
+Icon = "https://raw.githubusercontent.com/OsanRey/ComfyUI-YP-Utils/main/assets/icon.svg"
