@@ -57,6 +57,8 @@ PyTorch, NumPy, Pillow and the ComfyUI runtime are supplied by your ComfyUI inst
 2. Press **+**, give the preset a name and enter its tags.
 3. Edits save automatically after a short pause. Switch presets in the dropdown.
 
+The compact toolbar keeps **+** beside the preset selector. Rename, delete and save retry are in **⋯**. When the selector is promoted to a Subgraph, the inner node keeps a local selector synchronized with the outer field in both directions, including nested Subgraphs. Creating, renaming or deleting a preset also updates the outer field.
+
 Presets are shared by nodes in the same installation. The library is created as `masterpiece_master_presets.json`; it is user data and is not included in this repository. Workflows also retain their tag text.
 
 ### Canvas size
