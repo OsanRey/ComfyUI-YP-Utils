@@ -11,7 +11,7 @@ from PIL import Image
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".avif"}
 
 
-def output_directory(root, subfolder):
+def output_directory(root, subfolder, *, allow_missing=False):
     if not isinstance(subfolder, str):
         raise ValueError("Invalid output subfolder")
     subfolder = subfolder.replace("\\", "/")
@@ -26,7 +26,9 @@ def output_directory(root, subfolder):
         if cursor.is_symlink() or getattr(cursor, "is_junction", lambda: False)():
             raise ValueError("Invalid output subfolder")
     current = cursor.resolve()
-    if not current.is_relative_to(root) or not current.is_dir():
+    if not current.is_relative_to(root) or (
+        not current.is_dir() and (not allow_missing or current.exists())
+    ):
         raise ValueError("Invalid output subfolder")
     return current
 
@@ -96,18 +98,20 @@ def delete_output_images(root, images):
             raise ValueError("Invalid image")
         filename = image.get("filename")
         validate_image_filename(filename)
-        path = output_directory(root, image.get("subfolder")) / filename
-        if path.is_symlink() or not path.is_file():
-            raise ValueError("Image no longer exists")
+        path = output_directory(root, image.get("subfolder"), allow_missing=True) / filename
+        if path.is_symlink() or (path.exists() and not path.is_file()):
+            raise ValueError("Invalid image file")
         paths[path] = {"filename": filename, "subfolder": image["subfolder"]}
-    deleted, errors = [], []
+    deleted, missing, errors = [], [], []
     for path, image in paths.items():
         try:
             path.unlink()
             deleted.append(image)
+        except FileNotFoundError:
+            missing.append(image)
         except OSError:
             errors.append(image)
-    return {"deleted": deleted, "errors": errors}
+    return {"deleted": deleted, "missing": missing, "errors": errors}
 
 
 def list_output_images(root, offset=0, limit=100, subfolder=""):
@@ -149,9 +153,9 @@ def register_gallery_routes(server):
                 delete_output_images, folder_paths.get_output_directory(), data.get("images")
             )
         except (ValueError, TypeError):
-            raise web.HTTPBadRequest(text="Недопустимый файл или папка. Обновите галерею.")
+            return web.Response(status=400, text="Недопустимый файл или папка. Обновите галерею.")
         except OSError:
-            raise web.HTTPBadRequest(text="Не удалось удалить файлы. Проверьте доступ к папке.")
+            return web.Response(status=400, text="Не удалось удалить файлы. Проверьте доступ к папке.")
         return web.json_response(result)
 
     @server.routes.post("/yp-utils/move-output-image")

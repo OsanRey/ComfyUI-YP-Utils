@@ -69,6 +69,20 @@ class OutputGalleryTests(unittest.TestCase):
             self.assertEqual(gallery.list_output_images(directory),
                              {"folders": [], "images": [], "total": 0, "next_offset": None})
 
+    def test_delete_handles_missing_images_and_folders_in_a_batch(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "present.png").write_bytes(b"image")
+            present = {"filename": "present.png", "subfolder": ""}
+            missing = [
+                {"filename": "gone.png", "subfolder": ""},
+                {"filename": "gone.png", "subfolder": "Old/Nested"},
+            ]
+            result = gallery.delete_output_images(root, [present, *missing])
+            self.assertEqual(result, {"deleted": [present], "missing": missing, "errors": []})
+            self.assertFalse((root / "present.png").exists())
+            self.assertEqual(gallery.delete_output_images(root, [present])["missing"], [present])
+
     def test_move_image_into_folder_and_back_preserves_bytes_and_metadata(self):
         import os
         with tempfile.TemporaryDirectory() as directory:

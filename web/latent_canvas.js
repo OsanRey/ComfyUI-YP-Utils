@@ -309,6 +309,7 @@ function setupCanvas(node) {
     let inputSignature = "";
     node.properties ??= {};
     const allRatios = [...widget("aspect_ratio").options.values];
+    const commonRatios = allRatios.filter(isCommonRatio);
     node.properties.yp_canvas_all_ratios ??= !isCommonRatio(value("aspect_ratio"));
     const swapKey = `swap-${++canvasPreviewSerial}`;
     function restoreLocalFields() {
@@ -347,8 +348,11 @@ function setupCanvas(node) {
             const ratio = canvasInputValue(node, "aspect_ratio");
             if (!showAll && ratio != null && !isCommonRatio(ratio)) writeCanvasInputs(node, { aspect_ratio: "Custom" });
         }
-        widget("aspect_ratio").options.values = node.properties.yp_canvas_all_ratios
-            ? allRatios : allRatios.filter(isCommonRatio);
+        const ratios = node.properties.yp_canvas_all_ratios ? allRatios : commonRatios;
+        const currentRatios = widget("aspect_ratio").options.values;
+        if (!Array.isArray(currentRatios) || currentRatios.length !== ratios.length
+            || currentRatios.some((ratio, index) => ratio !== ratios[index]))
+            widget("aspect_ratio").options.values = ratios;
         const toggle = widget("all_formats");
         if (toggle && !node.inputs?.some((input) => input.name === "all_formats" && input.link != null))
             toggle.value = !!node.properties.yp_canvas_all_ratios;

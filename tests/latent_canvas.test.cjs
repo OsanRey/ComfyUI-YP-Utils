@@ -80,6 +80,14 @@ assert.equal(get("custom_width").disabled, true);
 assert.equal(get("custom_width").value, 888);
 assert.equal(get("custom_height").value, 1184);
 assert.equal(get("all_formats").value, false);
+const stableRatios = get("aspect_ratio").options.values;
+let ratioWrites = 0;
+get("aspect_ratio").options = new Proxy(get("aspect_ratio").options, {
+    set(target, key, value) { if (key === "values") ratioWrites++; target[key] = value; return true; },
+});
+for (let i = 0; i < 5; i++) node._ypLatentCanvas.refresh();
+assert.equal(ratioWrites, 0, "refreshing the preview must not reset the aspect ratio list");
+assert.equal(get("aspect_ratio").options.values, stableRatios);
 assert.equal(get("aspect_ratio").options.values.includes("3:1 (Wide Panorama)"), false);
 get("all_formats").callback(true);
 assert.equal(get("aspect_ratio").options.values.includes("3:1 (Wide Panorama)"), true);

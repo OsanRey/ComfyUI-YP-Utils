@@ -58,7 +58,7 @@ function imageUrl(image) {
     const url = new URL("view", document.baseURI);
     url.searchParams.set("filename", image.filename);
     url.searchParams.set("type", image.type ?? "output");
-    url.searchParams.set("subfolder", image.subfolder ?? "");
+    url.searchParams.set("subfolder", (image.subfolder ?? "").replaceAll("\\", "/"));
     url.searchParams.set("t", String(Date.now()));
     return url.href;
 }
@@ -393,6 +393,9 @@ app.registerExtension({
             }
             if (galleryLoading || galleryOffset === null) return;
             const generation = galleryGeneration;
+            const sessionSnapshot = reset && !galleryFolder
+                ? entries.filter((entry) => entry.ready).map((entry) => [entry, entry.href])
+                : [];
             galleryLoading = true;
             galleryStatus.textContent = "Загрузка output…";
             galleryMore.disabled = true;
@@ -425,12 +428,21 @@ app.registerExtension({
                     card.title = `${image.subfolder ? image.subfolder + "/" : ""}${image.filename}`;
                     card.append(img);
                     const entry = { href, button: card, ready: true, modified: image.modified };
-                    card.addEventListener("click", () => showLightbox(orderedEntries().indexOf(entry)));
                     nextEntries.push(entry);
                 }
                 galleryEntries = nextEntries;
                 galleryLoaded = true;
                 galleryOffset = data.next_offset;
+                // A complete root listing can confirm that a cached session image is gone.
+                if (galleryOffset === null) {
+                    for (const [entry, href] of sessionSnapshot) {
+                        const query = new URL(href).searchParams;
+                        if (entry.href === href && query.get("type") === "output"
+                            && !query.get("subfolder") && !known.has(fileKey(href))) {
+                            forgetSessionEntry(entry);
+                        }
+                    }
+                }
                 galleryStatus.textContent = `${galleryFolder || "output"}: ${galleryEntries.length} / ${data.total}`;
                 refreshList();
             } catch (error) {
@@ -756,6 +768,16 @@ app.registerExtension({
             lightboxImage.removeAttribute("src");
         }
 
+        function forgetSessionEntry(entry) {
+            const index = entries.indexOf(entry);
+            if (index < 0) return;
+            entries.splice(index, 1);
+            const key = fileKey(entry.href);
+            if (entries.some((other) => fileKey(other.href) === key)) return;
+            seenFiles.delete(key);
+            gallerySelection.delete(key);
+        }
+
         function addImage(href, source) {
             const openHref = lightbox.hidden ? null : lightboxImage.src;
             const button = element("button", "yp-image-feed-item");
@@ -763,7 +785,6 @@ app.registerExtension({
             button.title = `Нажмите для увеличения · ${source?.title || source?.type || "Image"}`;
             button.append(img);
             const entry = { href, button, ready: false };
-            button.addEventListener("click", () => showLightbox(orderedEntries().indexOf(entry)));
             entries.push(entry);
             trimEntries();
             refreshList();
@@ -779,7 +800,11 @@ app.registerExtension({
                 refreshList();
             };
             img.addEventListener("load", finishLoading, { once: true });
-            img.addEventListener("error", finishLoading, { once: true });
+            img.addEventListener("error", () => {
+                if (generation !== feedGeneration || !entries.includes(entry)) return;
+                forgetSessionEntry(entry);
+                refreshList();
+            }, { once: true });
             img.src = href;
             if (openHref) {
                 const index = orderedEntries().findIndex((item) => item.href === openHref);
@@ -791,9 +816,9 @@ app.registerExtension({
         function addMaybeDeduplicated(href, image, node) {
             const mode = Number(options.deduplication) || 0;
             if (!mode) { addImage(href, node); return; }
-            const fileKey = JSON.stringify([image.type, image.subfolder, image.filename]);
-            if (seenFiles.has(fileKey)) return;
-            seenFiles.add(fileKey);
+            const key = fileKey(href);
+            if (seenFiles.has(key)) return;
+            seenFiles.add(key);
             const preview = new Image();
             const generation = feedGeneration;
             preview.onload = () => {
@@ -819,7 +844,7 @@ app.registerExtension({
                 if (generation !== feedGeneration) return;
                 addImage(href, node);
             };
-            preview.onerror = () => { if (generation === feedGeneration) addImage(href, node); };
+            preview.onerror = () => { if (generation === feedGeneration) seenFiles.delete(key); };
             preview.src = href;
         }
 
@@ -830,30 +855,31 @@ app.registerExtension({
             return el;
         };
         const galleryStatus = element("span", "");
+        function toggleGallerySelection(entry, event) {
+            event.preventDefault();
+            event.stopPropagation();
+            if (galleryDeleting || galleryMoving) return;
+            const key = fileKey(entry.href);
+            if (gallerySelection.has(key)) gallerySelection.delete(key);
+            else gallerySelection.set(key, entry.href);
+            refreshList();
+        }
         function enableGalleryDrag(entry) {
             const url = new URL(entry.href, document.baseURI);
-            entry.button.draggable = fullscreen && url.searchParams.get("type") === "output";
+            const isOutput = url.searchParams.get("type") === "output";
+            entry.button.draggable = fullscreen && isOutput;
             const image = entry.button.querySelector("img");
             if (image) image.draggable = false;
-            if (url.searchParams.get("type") === "output") {
+            if (isOutput) {
                 let check = entry.button.querySelector(".yp-gallery-select");
                 if (!check) {
                     check = element("span", "yp-gallery-select");
                     check.setAttribute("role", "checkbox");
                     check.setAttribute("aria-label", "Выбрать изображение");
                     check.tabIndex = 0;
-                    const toggleSelection = (event) => {
-                        event.preventDefault();
-                        event.stopPropagation();
-                        if (galleryDeleting || galleryMoving) return;
-                        const key = fileKey(entry.href);
-                        if (gallerySelection.has(key)) gallerySelection.delete(key);
-                        else gallerySelection.set(key, entry.href);
-                        refreshList();
-                    };
-                    check.addEventListener("click", toggleSelection);
+                    check.addEventListener("click", (event) => toggleGallerySelection(entry, event));
                     check.addEventListener("keydown", (event) => {
-                        if (event.key === " " || event.key === "Enter") toggleSelection(event);
+                        if (event.key === " " || event.key === "Enter") toggleGallerySelection(entry, event);
                     });
                     check.addEventListener("pointerdown", (event) => event.stopPropagation());
                     entry.button.append(check);
@@ -865,6 +891,13 @@ app.registerExtension({
             }
             if (draggableEntries.has(entry)) return;
             draggableEntries.add(entry);
+            entry.button.addEventListener("click", (event) => {
+                if (event.shiftKey && fullscreen && isOutput) {
+                    toggleGallerySelection(entry, event);
+                    return;
+                }
+                showLightbox(orderedEntries().indexOf(entry));
+            });
             entry.button.addEventListener("dragstart", (event) => {
                 if (!entry.button.draggable || galleryMoving || galleryDeleting || !fullscreen) {
                     event.preventDefault();
@@ -1099,16 +1132,21 @@ app.registerExtension({
                 });
                 if (!response.ok) throw new Error(await response.text() || `Ошибка удаления: ${response.status}`);
                 const result = await response.json();
-                const deleted = new Set(result.deleted.map((image) => fileKey(imageUrl({ ...image, type: "output" }))));
+                const missing = result.missing ?? [];
+                const removed = new Set([...result.deleted, ...missing].map((image) =>
+                    fileKey(imageUrl({ ...image, type: "output" }))));
                 for (let i = entries.length - 1; i >= 0; i--) {
-                    if (deleted.has(fileKey(entries[i].href))) entries.splice(i, 1);
+                    if (removed.has(fileKey(entries[i].href))) entries.splice(i, 1);
                 }
-                galleryEntries = galleryEntries.filter((entry) => !deleted.has(fileKey(entry.href)));
-                for (const key of deleted) { gallerySelection.delete(key); seenFiles.delete(key); }
+                galleryEntries = galleryEntries.filter((entry) => !removed.has(fileKey(entry.href)));
+                for (const key of removed) { gallerySelection.delete(key); seenFiles.delete(key); }
                 infoCache.clear();
                 closeLightbox();
                 await loadGallery(true);
-                if (result.errors.length) galleryStatus.textContent = `Не удалось удалить: ${result.errors.length}. Проверьте доступ к файлам.`;
+                const messages = [];
+                if (result.errors.length) messages.push(`Не удалось удалить: ${result.errors.length}. Проверьте доступ к файлам.`);
+                if (missing.length) messages.push(`Уже отсутствовали: ${missing.length}.`);
+                if (messages.length) galleryStatus.textContent = messages.join(" ");
             } catch (error) {
                 galleryStatus.textContent = error.message;
             } finally {
@@ -1487,7 +1525,7 @@ app.registerExtension({
             if (options.source === "save-preview" && !TYPES.has(nodeType)) return;
             for (const image of detail.output.images) {
                 const href = imageUrl(image);
-                if (href) addMaybeDeduplicated(href, image, node);
+                if (href) addMaybeDeduplicated(href, node);
             }
         });
     },
