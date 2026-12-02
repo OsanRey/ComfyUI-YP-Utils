@@ -195,6 +195,14 @@ function ensureRowControlStyles() {
     const style = document.createElement("style");
     style.id = "yp-prompt-row-controls";
     style.textContent = `
+        .yp-prompt-row textarea { scrollbar-width: thin; }
+        @supports selector(::-webkit-scrollbar) {
+            .yp-prompt-row textarea { scrollbar-width: auto; scrollbar-color: auto; }
+            .yp-prompt-row textarea::-webkit-scrollbar { width: 3px; height: 3px; background: transparent; }
+            .yp-prompt-row textarea::-webkit-scrollbar-track { background: transparent; }
+            .yp-prompt-row textarea::-webkit-scrollbar-thumb { background: #80868c; border: 0; border-radius: 3px; }
+            .yp-prompt-row textarea::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+        }
         .yp-prompt-grip, .yp-prompt-switch {
             box-sizing: border-box;
             transition: background-color 120ms, border-color 120ms, color 120ms;
@@ -341,6 +349,85 @@ function updateToggleVisual(node, record) {
     if (record.row) record.row.style.opacity = enabled ? "" : "0.55";
 }
 
+const MIN_ROW_HEIGHT = 38;
+
+function applyRowHeight(row, height) {
+    if (!Number.isFinite(height) || height <= 0) return;
+    const px = Math.max(MIN_ROW_HEIGHT, height) + "px";
+    const compact = height < 60;
+    Object.assign(row.style, { height: px, minHeight: px, maxHeight: px,
+        flex: "0 0 " + px, paddingBottom: "2px", paddingRight: compact ? "58px" : "24px" });
+    const controls = row.querySelector(".yp-field-controls");
+    if (controls) Object.assign(controls.style, {
+        flexDirection: compact ? "row" : "column", width: compact ? "54px" : "20px",
+        gap: compact ? "2px" : "4px",
+    });
+    const editor = row.querySelector("textarea");
+    if (!editor) return;
+    for (let box = editor.parentElement; box && box !== row; box = box.parentElement) {
+        Object.assign(box.style, { minHeight: "0", maxHeight: "100%", boxSizing: "border-box" });
+    }
+    const label = row.querySelector("label");
+    const stacked = compact && label;
+    if (label) Object.assign(label.style, {
+        top: stacked ? "2px" : "", bottom: stacked ? "auto" : "",
+        transform: stacked ? "none" : "", lineHeight: stacked ? "12px" : "",
+    });
+    Object.assign(editor.style, { minHeight: "0", maxHeight: "100%", flexShrink: "1",
+        boxSizing: "border-box", overflowY: "auto", paddingBlock: compact ? "0" : "",
+        // A border stays outside the scrolling viewport, even on the last line.
+        borderTop: stacked ? "15px solid transparent" : "",
+        lineHeight: compact ? "15px" : "",
+    });
+}
+
+function makeHeightGrip(node, record) {
+    const grip = document.createElement("span");
+    grip.textContent = "↕";
+    grip.title = "Drag to resize this field";
+    Object.assign(grip.style, {
+        cursor: "ns-resize", touchAction: "none", userSelect: "none",
+        width: "18px", textAlign: "center", lineHeight: "16px",
+    });
+    let drag = null;
+    grip.addEventListener("pointerdown", (ev) => {
+        if (ev.button !== 0 || drag || !record.row?.offsetHeight) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        const height = record.row.offsetHeight;
+        drag = { id: ev.pointerId, y: ev.clientY, height, nodeHeight: node.size[1],
+            scale: record.row.getBoundingClientRect().height / height || 1 };
+        grip.setPointerCapture(ev.pointerId);
+        node.graph?.beforeChange?.();
+        const heights = node.properties.yp_row_heights ??= {};
+        const rows = [...initPromptPool(node).headers.values()]
+            .filter(item => item.row?.offsetHeight)
+            .map(item => [item, item.row.offsetHeight]);
+        for (const [item, current] of rows) {
+            heights[item.promptIndex] = current;
+            applyRowHeight(item.row, current);
+        }
+    });
+    grip.addEventListener("pointermove", (ev) => {
+        if (drag?.id !== ev.pointerId || !record.row) return;
+        ev.stopPropagation();
+        const height = Math.max(MIN_ROW_HEIGHT, Math.round(drag.height + (ev.clientY - drag.y) / drag.scale));
+        node.properties.yp_row_heights[record.promptIndex] = height;
+        applyRowHeight(record.row, height);
+        node.setSize?.([node.size[0], drag.nodeHeight + height - drag.height]);
+        node.setDirtyCanvas?.(true, true);
+    });
+    const finish = (ev) => {
+        if (drag?.id !== ev.pointerId) return;
+        drag = null;
+        ev.stopPropagation();
+        node.graph?.afterChange?.();
+    };
+    for (const event of ["pointerup", "pointercancel", "lostpointercapture"]) grip.addEventListener(event, finish);
+    for (const event of ["mousedown", "click", "dblclick"]) grip.addEventListener(event, ev => ev.stopPropagation());
+    return grip;
+}
+
 function ensureHandle(node, promptIndex) {
     const pool = initPromptPool(node);
 
@@ -355,12 +442,13 @@ function ensureHandle(node, promptIndex) {
         row: null,
     };
     const controls = document.createElement("div");
+    controls.className = "yp-field-controls";
     Object.assign(controls.style, {
         position: "absolute", top: "4px", right: "0",
         width: "20px", display: "flex", flexDirection: "column",
         alignItems: "center", gap: "4px", zIndex: "5",
     });
-    for (const control of [record.toggle, record.handle]) {
+    for (const control of [record.toggle, record.handle, makeHeightGrip(node, record)]) {
         Object.assign(control.style, {
             position: "relative", top: "auto", right: "auto", flexShrink: "0",
         });
@@ -649,8 +737,10 @@ function mountHandles(node) {
             row.style.paddingRight = "24px";
             row.style.boxSizing = "border-box";
             row.appendChild(record.controls);
+            row.classList.add("yp-prompt-row");
             record.row = row;
         }
+        applyRowHeight(row, node.properties?.yp_row_heights?.[n]);
         updateToggleVisual(node, record);
     }
 }
