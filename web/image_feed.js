@@ -855,6 +855,69 @@ app.registerExtension({
             return el;
         };
         const galleryStatus = element("span", "");
+        list.addEventListener("pointerdown", (start) => {
+            if (!fullscreen || galleryDeleting || galleryMoving || start.button !== 0 ||
+                start.pointerType !== "mouse" || start.target !== list) return;
+            const bounds = list.getBoundingClientRect();
+            if (start.clientX >= bounds.left + list.clientLeft + list.clientWidth ||
+                start.clientY >= bounds.top + list.clientTop + list.clientHeight) return;
+            start.preventDefault();
+            const initial = new Map(gallerySelection);
+            const additive = start.ctrlKey || start.metaKey || start.shiftKey;
+            const originY = start.clientY + list.scrollTop;
+            const originX = start.clientX + list.scrollLeft;
+            let frame;
+            let x = start.clientX, y = start.clientY;
+            function paint() {
+                const anchorX = originX - list.scrollLeft, anchorY = originY - list.scrollTop;
+                const left = Math.min(x, anchorX), top = Math.min(y, anchorY);
+                const right = Math.max(x, anchorX), bottom = Math.max(y, anchorY);
+                Object.assign(frame.style, { left: left + "px", top: top + "px",
+                    width: (right - left) + "px", height: (bottom - top) + "px" });
+                gallerySelection.clear();
+                if (additive) for (const [key, href] of initial) gallerySelection.set(key, href);
+                for (const entry of orderedEntries()) {
+                    if (entry.button.parentNode !== list) continue;
+                    const check = entry.button.querySelector(".yp-gallery-select");
+                    if (!check) continue;
+                    const rect = entry.button.getBoundingClientRect();
+                    const key = fileKey(entry.href);
+                    if (rect.left < right && rect.right > left && rect.top < bottom && rect.bottom > top)
+                        gallerySelection.set(key, entry.href);
+                    const selected = gallerySelection.has(key);
+                    entry.button.classList.toggle("yp-gallery-selected", selected);
+                    check.textContent = selected ? "✓" : "";
+                    check.setAttribute("aria-checked", String(selected));
+                }
+                updateGallerySelection();
+            }
+            function move(event) {
+                if (event.pointerId !== start.pointerId) return;
+                x = event.clientX;
+                y = event.clientY;
+                if (!frame) {
+                    if (Math.hypot(x - start.clientX, y - start.clientY) < 4) return;
+                    frame = element("div", "yp-gallery-marquee");
+                    frame.style.cssText = "position:fixed;pointer-events:none;z-index:2147483647;box-sizing:border-box;border:1px dashed #52aaff;background:#409aff28";
+                    document.body.append(frame);
+                    list.addEventListener("scroll", paint);
+                }
+                paint();
+            }
+            function finish(event) {
+                if (event.pointerId !== start.pointerId) return;
+                if (event.type === "pointerup" && frame) move(event);
+                frame?.remove();
+                list.removeEventListener("scroll", paint);
+                list.removeEventListener("pointermove", move);
+                for (const type of ["pointerup", "pointercancel", "lostpointercapture"])
+                    list.removeEventListener(type, finish);
+            }
+            list.setPointerCapture(start.pointerId);
+            list.addEventListener("pointermove", move);
+            for (const type of ["pointerup", "pointercancel", "lostpointercapture"])
+                list.addEventListener(type, finish);
+        });
         function toggleGallerySelection(entry, event) {
             event.preventDefault();
             event.stopPropagation();
