@@ -75,7 +75,7 @@ function readablePromptNodes(prompt) {
     return Object.entries(prompt ?? {}).flatMap(([id, node]) => {
         if (!node || serviceNodes.has(node.class_type)) return [];
         const fields = Object.entries(node.inputs ?? {}).filter(([name, value]) =>
-            !name.startsWith("_") && name !== "disabled_rows" && value !== "" &&
+            !name.startsWith("_") && name !== "disabled_rows" && name !== "negative_rows" && value !== "" &&
             ["string", "number", "boolean"].includes(typeof value));
         return fields.length ? [{ title: node._meta?.title ?? node.class_type ?? "Node", id, fields }] : [];
     });

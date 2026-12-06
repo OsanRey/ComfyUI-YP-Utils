@@ -4,6 +4,7 @@ const NODE_CLASS = "YP_StringFunctionPlus";
 const MAX_PROMPTS = 24;
 const TRIGGER_INDEX = MAX_PROMPTS + 1;
 const TRIGGER_NAME = "lora_triggers";
+const NEGATIVE_NAME = "negative_rows";
 const DISABLED_NAME = "disabled_rows";
 const DEFAULT_ORDER = [
     ...Array.from({ length: MAX_PROMPTS }, (_, i) => i + 1),
@@ -33,26 +34,26 @@ function getWidget(node, name) {
     return node.widgets?.find((w) => w?.name === name);
 }
 
-function disabledNames(node) {
-    const raw = getWidget(node, DISABLED_NAME)?.value ??
-        node.properties?.yp_disabled_rows ?? "";
-    const disabled = new Set();
+function rowNames(node, stateName = DISABLED_NAME) {
+    const raw = getWidget(node, stateName)?.value ??
+        node.properties?.[`yp_${stateName}`] ?? "";
+    const names = new Set();
     for (const part of String(raw).split(",")) {
         const name = part.trim();
-        if (promptNumber(name) !== null) disabled.add(name);
+        if (promptNumber(name) !== null) names.add(name);
     }
-    return disabled;
+    return names;
 }
 
-function setRowEnabled(node, promptIndex, enabled) {
-    const disabled = disabledNames(node);
+function setRowFlag(node, promptIndex, stateName, flagged) {
+    const rows = rowNames(node, stateName);
     const name = promptName(promptIndex);
-    if (enabled) disabled.delete(name);
-    else disabled.add(name);
-    const value = [...disabled].join(",");
+    if (flagged) rows.add(name);
+    else rows.delete(name);
+    const value = [...rows].join(",");
     node.properties ??= {};
-    node.properties.yp_disabled_rows = value;
-    const widget = getWidget(node, DISABLED_NAME);
+    node.properties[`yp_${stateName}`] = value;
+    const widget = getWidget(node, stateName);
     if (widget) widget.value = value;
     const record = initPromptPool(node).headers.get(promptIndex);
     if (record) updateToggleVisual(node, record);
@@ -115,10 +116,10 @@ function getPromptCount(node, explicitCount = null) {
     );
 }
 
-function activePromptOrder(order, count) {
+function activePromptOrder(order, count, legacyTrigger = false) {
     let regularCount = 0;
     return order.filter((index) => {
-        if (index === TRIGGER_INDEX) return true;
+        if (index === TRIGGER_INDEX) return legacyTrigger;
         return ++regularCount <= count;
     });
 }
@@ -190,11 +191,61 @@ function promptWidgetElement(widget) {
     return el instanceof HTMLElement ? el : null;
 }
 
+// Each state is one fixed SVG image, including its 16 × 16 button frame.
+function rowIcon(drawing, color = "#b4bec5") {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+        <rect width="16" height="16" rx="3" fill="#34383c"/>
+        <g fill="${color}">${drawing}</g></svg>`;
+    return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
+
+const rowIcons = {
+    positive: rowIcon('<path d="M7 4h2v3h3v2H9v3H7V9H4V7h3z"/>', "#b2cbc2"),
+    negative: rowIcon('<path d="M4 7h8v2H4z"/>', "#d7aaa2"),
+    enabled: rowIcon('<path d="m3 8 3 3 7-7" fill="none" stroke="#b2cbc2" stroke-width="2"/>'),
+    disabled: rowIcon('<rect x="4" y="4" width="8" height="8" rx="1" fill="none" stroke="#929ba3"/>'),
+    move: rowIcon('<path d="M5 3h2v2H5zm4 0h2v2H9zM5 7h2v2H5zm4 0h2v2H9zM5 11h2v2H5zm4 0h2v2H9z"/>'),
+    resize: rowIcon('<path d="M8 3v10M5 6l3-3 3 3m-6 4 3 3 3-3" stroke="#b4bec5" stroke-width="1.5" fill="none" stroke-linejoin="round"/>'),
+};
+
 function ensureRowControlStyles() {
     if (document.getElementById("yp-prompt-row-controls")) return;
     const style = document.createElement("style");
     style.id = "yp-prompt-row-controls";
     style.textContent = `
+        .yp-prompt-row {
+            position: relative; overflow: visible; box-sizing: border-box;
+            padding-right: 24px;
+        }
+        .yp-field-controls {
+            position: absolute; right: 0; top: 50%; transform: translateY(-50%); z-index: 5;
+            display: flex; flex-direction: column; align-items: center;
+            justify-content: center; gap: 1px; width: 20px;
+        }
+        .yp-prompt-row.yp-short-row { padding-right: 42px; }
+        .yp-short-row > .yp-field-controls {
+            display: grid; grid-template: repeat(2, 16px) / repeat(2, 18px);
+            width: 38px; gap: 2px; place-items: center;
+        }
+        .yp-prompt-row.yp-socket-row { padding-right: 58px; }
+        .yp-socket-row > .yp-field-controls {
+            display: flex; flex-direction: row; width: 54px; gap: 1px;
+            justify-content: space-evenly;
+        }
+        .yp-socket-row .yp-prompt-resize { display: none; }
+        .yp-field-controls > * {
+            appearance: none; box-sizing: border-box; display: block; flex: none;
+            width: 16px; height: 16px; min-width: 0; min-height: 0;
+            border: 0; padding: 0; margin: 0; border-radius: 3px;
+            background: transparent center / 16px 16px no-repeat;
+            cursor: pointer; touch-action: none; user-select: none;
+        }
+        .yp-field-controls > .yp-prompt-sign { background-image: ${rowIcons.positive}; }
+        .yp-field-controls > .yp-prompt-sign[aria-pressed="true"] { background-image: ${rowIcons.negative}; }
+        .yp-field-controls > .yp-prompt-switch { background-image: ${rowIcons.disabled}; }
+        .yp-field-controls > .yp-prompt-switch[aria-checked="true"] { background-image: ${rowIcons.enabled}; }
+        .yp-field-controls > .yp-prompt-grip { background-image: ${rowIcons.move}; cursor: grab; }
+        .yp-field-controls > .yp-prompt-resize { background-image: ${rowIcons.resize}; cursor: ns-resize; }
         .yp-prompt-row textarea { scrollbar-width: thin; }
         @supports selector(::-webkit-scrollbar) {
             .yp-prompt-row textarea { scrollbar-width: auto; scrollbar-color: auto; }
@@ -203,27 +254,7 @@ function ensureRowControlStyles() {
             .yp-prompt-row textarea::-webkit-scrollbar-thumb { background: #80868c; border: 0; border-radius: 3px; }
             .yp-prompt-row textarea::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
         }
-        .yp-prompt-grip, .yp-prompt-switch {
-            box-sizing: border-box;
-            transition: background-color 120ms, border-color 120ms, color 120ms;
-        }
-        .yp-prompt-grip {
-            background: transparent;
-            color: #9ca5ad;
-        }
-        .yp-prompt-grip rect { fill: rgba(140,150,160,.08); }
-        .yp-prompt-grip:hover rect { fill: rgba(140,150,160,.2); }
-        .yp-prompt-grip:hover {
-            background: transparent;
-            color: #d9e0e5;
-        }
-        .yp-prompt-switch { appearance: none; padding: 0; border: none; background: transparent; }
-        .yp-prompt-switch rect { fill: #34383c; stroke: #60666c; }
-        .yp-prompt-switch circle { fill: #929ba3; }
-        .yp-prompt-switch[aria-checked="true"] rect { fill: #3f5552; stroke: #637e77; }
-        .yp-prompt-switch[aria-checked="true"] circle { fill: #b2cbc2; }
-        .yp-prompt-switch:hover rect { stroke: #a4b5b0; }
-        .yp-prompt-grip:focus-visible, .yp-prompt-switch:focus-visible {
+        .yp-prompt-grip:focus-visible, .yp-prompt-switch:focus-visible, .yp-prompt-sign:focus-visible {
             outline: 1px solid #a4b5b0;
             outline-offset: 2px;
         }
@@ -236,64 +267,12 @@ function makeHandleElement(promptIndex) {
     const handle = document.createElement("button");
 
     handle.type = "button";
-    const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    icon.setAttribute("viewBox", "0 0 16 16");
-    icon.setAttribute("width", "16");
-    icon.setAttribute("height", "16");
-    icon.setAttribute("fill", "none");
-    icon.setAttribute("stroke", "currentColor");
-    icon.setAttribute("stroke-width", "1.8");
-    icon.setAttribute("stroke-linecap", "round");
-    icon.setAttribute("stroke-linejoin", "round");
-    icon.setAttribute("aria-hidden", "true");
-    // Background and arrows scale as one drawing, independent of flex/font
-    // rounding when ComfyUI resizes or zooms the DOM widget.
-    Object.assign(icon.style, {
-        position: "absolute", inset: "0", display: "block",
-        width: "100%", height: "100%", pointerEvents: "none",
-    });
-    const frame = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-    frame.setAttribute("width", "16");
-    frame.setAttribute("height", "16");
-    frame.setAttribute("rx", "3");
-    frame.setAttribute("stroke", "none");
-    icon.appendChild(frame);
-    const arrows = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    arrows.setAttribute("d", "M8 7l4-4 4 4M12 3v6M8 17l4 4 4-4M12 15v6M9 12h6");
-    arrows.setAttribute("transform", "translate(2.5 2.5) scale(0.4583333333)");
-    icon.appendChild(arrows);
-    handle.appendChild(icon);
     handle.className = "yp-prompt-grip";
     const label = promptIndex === TRIGGER_INDEX
         ? "LoRA triggers"
         : `prompt_${promptIndex}`;
     handle.title = `Move ${label}`;
     handle.setAttribute("aria-label", `Move ${label}`);
-
-    Object.assign(handle.style, {
-        position: "absolute",
-        top: "22px",
-        right: "1px",
-        zIndex: "5",
-        width: "16px",
-        height: "16px",
-        minWidth: "0",
-        minHeight: "0",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: "0",
-        margin: "0",
-        border: "none",
-        borderRadius: "3px",
-        font: "inherit",
-        fontSize: "10px",
-        lineHeight: "1",
-        letterSpacing: "normal",
-        cursor: "grab",
-        touchAction: "none",
-        userSelect: "none",
-    });
 
     return handle;
 }
@@ -302,49 +281,27 @@ function makeToggleElement(node, promptIndex) {
     ensureRowControlStyles();
     const checkbox = document.createElement("button");
     checkbox.type = "button";
-    // Track and thumb share one coordinate system: no CSS border rounding.
-    const ns = "http://www.w3.org/2000/svg";
-    const svg = document.createElementNS(ns, "svg");
-    for (const [key, value] of Object.entries({ viewBox: "0 0 8 14", width: "8", height: "14", "aria-hidden": "true" })) svg.setAttribute(key, value);
-    Object.assign(svg.style, { display: "block", width: "8px", height: "14px", pointerEvents: "none", flexShrink: "0" });
-    const track = document.createElementNS(ns, "rect");
-    for (const [key, value] of Object.entries({ x: ".5", y: ".5", width: "7", height: "13", rx: "3.5", "stroke-width": "1" })) track.setAttribute(key, value);
-    const thumb = document.createElementNS(ns, "circle");
-    thumb.setAttribute("cx", "4");
-    thumb.setAttribute("cy", "4");
-    thumb.setAttribute("r", "2");
-    svg.append(track, thumb);
-    checkbox.appendChild(svg);
     checkbox.className = "yp-prompt-switch";
     checkbox.setAttribute("role", "switch");
     checkbox.setAttribute("aria-label", `Enable ${promptName(promptIndex)}`);
     checkbox.title = `Include ${promptName(promptIndex)} in prompt`;
-    Object.assign(checkbox.style, {
-        position: "absolute",
-        top: "3.5px",
-        right: "5px",
-        zIndex: "5",
-        width: "8px",
-        height: "14px",
-        minWidth: "0",
-        minHeight: "0",
-        margin: "0",
-        cursor: "pointer",
-    });
     for (const name of ["pointerdown", "mousedown", "click", "dblclick"]) {
         checkbox.addEventListener(name, (ev) => ev.stopPropagation());
     }
     checkbox.addEventListener("click", (ev) => {
-        setRowEnabled(node, promptIndex, disabledNames(node).has(promptName(promptIndex)));
+        setRowFlag(node, promptIndex, DISABLED_NAME, !rowNames(node).has(promptName(promptIndex)));
         ev.stopPropagation();
     });
     return checkbox;
 }
 
 function updateToggleVisual(node, record) {
-    const enabled = !disabledNames(node).has(promptName(record.promptIndex));
+    const negative = rowNames(node, NEGATIVE_NAME).has(promptName(record.promptIndex));
+    record.sign.title = `Switch ${promptName(record.promptIndex)} to ${negative ? "positive" : "negative"}`;
+    record.sign.setAttribute("aria-label", `Negative prompt: ${promptName(record.promptIndex)}`);
+    record.sign.setAttribute("aria-pressed", String(negative));
+    const enabled = !rowNames(node).has(promptName(record.promptIndex));
     record.toggle.setAttribute("aria-checked", String(enabled));
-    record.toggle.querySelector("circle")?.setAttribute("cy", enabled ? "4" : "10");
     record.toggle.title = `${enabled ? "Exclude" : "Include"} ${promptName(record.promptIndex)} ${enabled ? "from" : "in"} prompt`;
     if (record.row) record.row.style.opacity = enabled ? "" : "0.55";
 }
@@ -356,12 +313,7 @@ function applyRowHeight(row, height) {
     const px = Math.max(MIN_ROW_HEIGHT, height) + "px";
     const compact = height < 60;
     Object.assign(row.style, { height: px, minHeight: px, maxHeight: px,
-        flex: "0 0 " + px, paddingBottom: "2px", paddingRight: compact ? "58px" : "24px" });
-    const controls = row.querySelector(".yp-field-controls");
-    if (controls) Object.assign(controls.style, {
-        flexDirection: compact ? "row" : "column", width: compact ? "54px" : "20px",
-        gap: compact ? "2px" : "4px",
-    });
+        flex: "0 0 " + px, paddingBottom: "2px" });
     const editor = row.querySelector("textarea");
     if (!editor) return;
     for (let box = editor.parentElement; box && box !== row; box = box.parentElement) {
@@ -383,12 +335,8 @@ function applyRowHeight(row, height) {
 
 function makeHeightGrip(node, record) {
     const grip = document.createElement("span");
-    grip.textContent = "↕";
+    grip.className = "yp-prompt-resize";
     grip.title = "Drag to resize this field";
-    Object.assign(grip.style, {
-        cursor: "ns-resize", touchAction: "none", userSelect: "none",
-        width: "18px", textAlign: "center", lineHeight: "16px",
-    });
     let drag = null;
     grip.addEventListener("pointerdown", (ev) => {
         if (ev.button !== 0 || drag || !record.row?.offsetHeight) return;
@@ -401,7 +349,7 @@ function makeHeightGrip(node, record) {
         node.graph?.beforeChange?.();
         const heights = node.properties.yp_row_heights ??= {};
         const rows = [...initPromptPool(node).headers.values()]
-            .filter(item => item.row?.offsetHeight)
+            .filter(item => item.row?.offsetHeight && !item.socketOnly)
             .map(item => [item, item.row.offsetHeight]);
         for (const [item, current] of rows) {
             heights[item.promptIndex] = current;
@@ -441,17 +389,20 @@ function ensureHandle(node, promptIndex) {
         toggle: makeToggleElement(node, promptIndex),
         row: null,
     };
+    const sign = document.createElement("button");
+    sign.type = "button";
+    sign.className = "yp-prompt-sign";
+    for (const event of ["pointerdown", "mousedown", "dblclick"]) {
+        sign.addEventListener(event, ev => ev.stopPropagation());
+    }
+    sign.addEventListener("click", ev => {
+        ev.stopPropagation();
+        setRowFlag(node, promptIndex, NEGATIVE_NAME, !rowNames(node, NEGATIVE_NAME).has(promptName(promptIndex)));
+    });
+    record.sign = sign;
     const controls = document.createElement("div");
     controls.className = "yp-field-controls";
-    Object.assign(controls.style, {
-        position: "absolute", top: "4px", right: "0",
-        width: "20px", display: "flex", flexDirection: "column",
-        alignItems: "center", gap: "4px", zIndex: "5",
-    });
-    for (const control of [record.toggle, record.handle, makeHeightGrip(node, record)]) {
-        Object.assign(control.style, {
-            position: "relative", top: "auto", right: "auto", flexShrink: "0",
-        });
+    for (const control of [record.toggle, sign, record.handle, makeHeightGrip(node, record)]) {
         controls.appendChild(control);
     }
     record.controls = controls;
@@ -479,27 +430,31 @@ function ensureClipInput(node) {
     node.addInput?.("clip", "CLIP");
 }
 
-function ensureDisabledWidget(node, info = null) {
-    let widget = getWidget(node, DISABLED_NAME);
+function ensureStateWidget(node, stateName, info = null) {
+    let widget = getWidget(node, stateName);
     if (!widget) {
-        widget = node.addWidget?.("text", DISABLED_NAME, "", null, { hidden: true });
+        widget = node.addWidget?.("text", stateName, "", null, { hidden: true });
     }
     if (!widget) return;
-    const saved = info?.properties?.yp_disabled_rows ?? node.properties?.yp_disabled_rows;
+    const key = `yp_${stateName}`;
+    const saved = info ? (info.properties?.[key] ?? "") : node.properties?.[key];
     if (saved !== undefined) widget.value = saved;
     widget.hidden = true;
     widget.options ??= {};
     widget.options.hidden = true;
 }
 
-function ensureTriggerInput(node) {
-    if (node.inputs?.some((slot) => slot?.name === TRIGGER_NAME)) return;
-    node.addInput?.(TRIGGER_NAME, "STRING");
-}
-
 function ensureConditioningOutput(node) {
-    if (node.outputs?.some((slot) => slot?.name === "conditioning")) return;
-    node.addOutput?.("conditioning", "CONDITIONING");
+    for (const [index, [name, type]] of [
+        ["positive_text", "STRING"], ["positive", "CONDITIONING"],
+        ["negative_text", "STRING"], ["negative", "CONDITIONING"],
+    ].entries()) {
+        const slot = node.outputs?.[index];
+        if (slot) {
+            if (slot.label === slot.name) slot.label = name;
+            slot.name = name;
+        } else node.addOutput?.(name, type);
+    }
 }
 
 function highestConnectedPosition(node, order) {
@@ -625,7 +580,7 @@ function syncWidgetArray(node, activeOrder) {
 
     // Keep the socket and value for saved workflows, hide only the editor.
     const trigger = pool.widgets.get(TRIGGER_INDEX);
-    if (trigger && node.properties?.yp_hide_lora_row) {
+    if (trigger) {
         trigger.hidden = true;
         trigger.options.hidden = true;
     }
@@ -654,7 +609,7 @@ function fitHeight(node) {
 function snapshotPromptValues(node) {
     const pool = initPromptPool(node);
     const result = {};
-    const active = new Set(activePromptOrder(getOrder(node), getPromptCount(node)));
+    const active = new Set(activePromptOrder(getOrder(node), getPromptCount(node), node.__ypLegacyTrigger));
 
     for (const [n, widget] of pool.widgets) {
         if (active.has(n) || widget?.value) {
@@ -697,7 +652,7 @@ function restoreNamedPromptValues(node, info) {
 
 function mountHandles(node) {
     const pool = initPromptPool(node);
-    const active = new Set(activePromptOrder(getOrder(node), getPromptCount(node)));
+    const active = new Set(activePromptOrder(getOrder(node), getPromptCount(node), node.__ypLegacyTrigger));
     const visibleGraph = app.canvas?.subgraph ?? app.canvas?.graph;
     const inView =
         node.graph === visibleGraph &&
@@ -709,9 +664,12 @@ function mountHandles(node) {
     const rows = new Map();
 
     if (root) {
-        for (const row of root.querySelectorAll('[data-testid="node-widget"]')) {
-            const field = row.querySelector(`[node-type="${NODE_CLASS}"]`);
-            const n = promptNumber(field?.querySelector("label")?.textContent?.trim());
+        // A connected widget keeps its named row even after Vue removes the editor.
+        for (const row of root.querySelectorAll('[data-widget-name], [data-testid="node-widget"]')) {
+            if (row.closest(".lg-node") !== root) continue;
+            const name = row.dataset.widgetName ??
+                row.querySelector(`[node-type="${NODE_CLASS}"] label`)?.textContent?.trim();
+            const n = promptNumber(name);
             if (n !== null) rows.set(n, row);
         }
     } else if (inView) {
@@ -723,24 +681,32 @@ function mountHandles(node) {
     }
 
     for (const [n, record] of pool.headers) {
-        const row = active.has(n) && !(n === TRIGGER_INDEX && node.properties?.yp_hide_lora_row)
+        const row = active.has(n) && n !== TRIGGER_INDEX
             ? rows.get(n) : null;
         if (!row) {
+            record.observer?.disconnect();
             record.controls.remove();
             record.row = null;
             continue;
         }
-        if (record.row !== row || record.controls.parentElement !== row) {
-            row.style.position = "relative";
-            row.style.overflow = "visible";
-            // Reserve a column outside the text editor and its copy button.
-            row.style.paddingRight = "24px";
-            row.style.boxSizing = "border-box";
-            row.appendChild(record.controls);
+        const socketOnly = !!root && !row.querySelector("textarea") &&
+            pool.inputs.get(n)?.link != null;
+        if (record.row !== row || record.socketOnly !== socketOnly || record.controls.parentElement !== row) {
+            record.observer?.disconnect();
             row.classList.add("yp-prompt-row");
+            row.classList.toggle("yp-socket-row", socketOnly);
+            if (socketOnly && record.row === row && !record.socketOnly) {
+                for (const prop of ["height", "minHeight", "maxHeight", "flex", "paddingBottom"]) row.style[prop] = "";
+            }
+            row.appendChild(record.controls);
             record.row = row;
+            record.socketOnly = socketOnly;
+            const fitControls = () => row.classList.toggle("yp-short-row", socketOnly || row.offsetHeight < 67);
+            fitControls();
+            record.observer = new ResizeObserver(fitControls);
+            record.observer.observe(row);
         }
-        applyRowHeight(row, node.properties?.yp_row_heights?.[n]);
+        if (!socketOnly) applyRowHeight(row, node.properties?.yp_row_heights?.[n]);
         updateToggleVisual(node, record);
     }
 }
@@ -1022,8 +988,7 @@ function startDrag(node, record, ev) {
     if (ev.button !== 0) return;
     if (node.__ypPromptDrag) return;
 
-    const active = activePromptOrder(getOrder(node), getPromptCount(node))
-        .filter((n) => !(n === TRIGGER_INDEX && node.properties?.yp_hide_lora_row));
+    const active = activePromptOrder(getOrder(node), getPromptCount(node));
 
     const fromIndex =
         active.indexOf(record.promptIndex);
@@ -1205,9 +1170,9 @@ function applyPromptLayout(
     );
 
     const order = getOrder(node);
-    const activeOrder = activePromptOrder(order, count);
+    const activeOrder = activePromptOrder(order, count, node.__ypLegacyTrigger);
 
-    for (const n of activeOrder) ensureHandle(node, n);
+    for (const n of activeOrder) if (n !== TRIGGER_INDEX) ensureHandle(node, n);
 
     // Physically remove inactive prompt widgets and input slots from the
     // runtime node. Therefore Subgraph Fields and workflow/PNG metadata see
@@ -1265,8 +1230,8 @@ function restoreSavedOrder(node, info = null) {
 
 function setupNode(node, info = null) {
     ensureClipInput(node);
-    ensureDisabledWidget(node, info);
-    ensureTriggerInput(node);
+    ensureStateWidget(node, DISABLED_NAME, info);
+    ensureStateWidget(node, NEGATIVE_NAME, info);
     ensureConditioningOutput(node);
     initPromptPool(node);
     hookPromptCount(node);
@@ -1335,16 +1300,12 @@ app.registerExtension({
 
     getNodeMenuItems(node) {
         if ((node?.comfyClass ?? node?.type) === NODE_CLASS) {
-            return [{
-                content: node.properties?.yp_hide_lora_row ? "Показать поле LoRA" : "Скрыть поле LoRA",
-                callback: () => {
-                    node.graph?.beforeChange?.();
-                    node.properties ??= {};
-                    node.properties.yp_hide_lora_row = !node.properties.yp_hide_lora_row;
-                    applyPromptLayout(node);
-                    node.graph?.afterChange?.();
-                },
-            }];
+            const negative = rowNames(node, NEGATIVE_NAME);
+            const options = activePromptOrder(getOrder(node), getPromptCount(node)).map(index => ({
+                content: `${negative.has(promptName(index)) ? "−" : "+"} ${promptName(index)}`,
+                callback: () => setRowFlag(node, index, NEGATIVE_NAME, !rowNames(node, NEGATIVE_NAME).has(promptName(index))),
+            }));
+            return [{ content: "Позитив / негатив", has_submenu: true, submenu: { options } }];
         }
         return promptExposureMenu(node);
     },
@@ -1382,6 +1343,9 @@ app.registerExtension({
 
                 // Subgraph multiClone serializes the node again before the
                 // next microtask, so named values must be restored now.
+                const triggerSlot = info?.inputs?.find(slot => slot.name === TRIGGER_NAME);
+                this.__ypLegacyTrigger = triggerSlot?.link != null ||
+                    Boolean(info?.properties?.yp_prompt_values?.[TRIGGER_NAME] || info?.widgets_values_named?.[TRIGGER_NAME]);
                 restoreNamedPromptValues(this, info);
                 queueMicrotask(
                     () => setupNode(this, info)
@@ -1404,6 +1368,8 @@ app.registerExtension({
                 o.properties.yp_disabled_rows =
                     getWidget(this, DISABLED_NAME)?.value ??
                     this.properties?.yp_disabled_rows ?? "";
+
+                o.properties.yp_negative_rows = this.properties?.yp_negative_rows ?? "";
 
                 const inactiveValues = snapshotPromptValues(this);
                 if (Object.keys(inactiveValues).length) {
@@ -1428,6 +1394,7 @@ app.registerExtension({
 
                 promptNodes.delete(this);
                 for (const record of this.__ypPromptPool?.headers.values() ?? []) {
+                    record.observer?.disconnect();
                     record.controls.remove();
                     record.row = null;
                 }

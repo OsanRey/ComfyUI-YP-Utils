@@ -23,7 +23,7 @@ Prompt tools, image browsing, resolution controls and workflow utilities for Com
 | Node | Purpose |
 | --- | --- |
 | **Masterpiece Master** | Named tag presets, editable multiline text, autosave and a STRING output. |
-| **String Function +** | Combine up to 24 text inputs; reorder active rows with drag handles. |
+| **String Function +** | Route up to 24 draggable rows to positive and negative prompts. Outputs separate text and optional CLIP conditioning for each. |
 | **Prompt Monitor** | Display text flowing through a workflow. |
 | **Prompt Translator** | Local Russian-to-English translation using OPUS or NLLB on the CPU. |
 | **Latent Canvas** | Resolution selection, manual dimensions, batch size and an empty LATENT output. |

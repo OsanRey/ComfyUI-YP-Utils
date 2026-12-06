@@ -15,7 +15,7 @@ const context = {
 };
 vm.runInNewContext(
   source.replace(/^import .*;\r?\n/, '') +
-    '\n globalThis.api = { initPromptPool, ensureClipInput, ensureTriggerInput, ensureDisabledWidget, disabledNames, setRowEnabled, ensureConditioningOutput, setOrder, getOrder, activePromptOrder, effectivePromptCount, syncInputArray, syncWidgetArray, snapshotPromptValues, restoreNamedPromptValues, exposePrompt, promptExposureMenu };',
+    '\n globalThis.api = { initPromptPool, ensureClipInput, ensureStateWidget, rowNames, setRowFlag, ensureConditioningOutput, setOrder, getOrder, activePromptOrder, effectivePromptCount, syncInputArray, syncWidgetArray, snapshotPromptValues, restoreNamedPromptValues, exposePrompt, promptExposureMenu };',
   context,
 );
 const api = context.api;
@@ -114,23 +114,24 @@ test('old workflow gains CLIP socket without losing prompt links', () => {
   api.ensureClipInput(node);
   api.ensureConditioningOutput(node);
   assert.equal(node.inputs.filter((slot) => slot.name === 'clip').length, 1);
-  assert.equal(node.outputs.length, 2);
+  assert.equal(node.outputs.length, 4);
 });
 
 test('LoRA trigger row moves with its socket and wire without changing prompt_count', () => {
   const node = makeNode();
   node.widgets.push({ name: 'lora_triggers', value: 'character trigger' });
   node.inputs.push({ name: 'lora_triggers', link: 60 });
+  node.__ypLegacyTrigger = true;
   const triggerSlot = node.inputs.at(-1);
   const triggerLink = { id: 60, target_slot: node.inputs.length - 1 };
   node.graph.links.set(60, triggerLink);
 
   api.initPromptPool(node);
   assert.equal(api.effectivePromptCount(node, 4), 4);
-  assert.deepEqual(Array.from(api.activePromptOrder(api.getOrder(node), 4)), [1, 2, 3, 4, 25]);
+  assert.deepEqual(Array.from(api.activePromptOrder(api.getOrder(node), 4, true)), [1, 2, 3, 4, 25]);
 
   api.setOrder(node, [1, 25, 2, 3, 4]);
-  const active = api.activePromptOrder(api.getOrder(node), 4);
+  const active = api.activePromptOrder(api.getOrder(node), 4, true);
   api.syncWidgetArray(node, active);
   api.syncInputArray(node, active);
 
@@ -140,6 +141,7 @@ test('LoRA trigger row moves with its socket and wire without changing prompt_co
   assert.deepEqual(Array.from(node.inputs, (s) => s.name).slice(2), [
     'prompt_1', 'lora_triggers', 'prompt_2', 'prompt_3', 'prompt_4',
   ]);
+  assert.equal(node.widgets.find(w => w.name === 'lora_triggers').hidden, true);
   assert.equal(node.inputs[3], triggerSlot);
   assert.equal(node.graph.links.get(60), triggerLink);
   assert.equal(triggerLink.target_slot, 3);
@@ -147,13 +149,22 @@ test('LoRA trigger row moves with its socket and wire without changing prompt_co
   assert.equal(api.snapshotPromptValues(node).lora_triggers, 'character trigger');
 });
 
-test('old workflow order appends LoRA triggers without moving existing prompts', () => {
+test('new nodes omit the dedicated LoRA row and keep polarity by prompt name', () => {
   const node = makeNode();
-  node.properties.yp_prompt_order = Array.from({ length: 24 }, (_, i) => i + 1).join(',');
-  node.addInput = function (name, type) { this.inputs.push({ name, type, link: null }); };
-  api.ensureTriggerInput(node);
-  assert.equal(node.inputs.at(-1).name, 'lora_triggers');
-  assert.deepEqual(Array.from(api.activePromptOrder(api.getOrder(node), 4)), [1, 2, 3, 4, 25]);
+  node.widgets.push({ name: 'lora_triggers', value: '' }, { name: 'negative_rows', value: '' });
+  node.inputs.push({ name: 'lora_triggers', link: null });
+  api.setRowFlag(node, 2, 'negative_rows', true);
+  api.setOrder(node, [3, 25, 2, 1]);
+  const active = api.activePromptOrder(api.getOrder(node), 3);
+  assert.deepEqual(Array.from(active), [3, 2, 1]);
+  api.syncInputArray(node, active);
+  api.syncWidgetArray(node, active);
+  assert.ok(![...node.inputs, ...node.widgets].some(entry => entry.name === 'lora_triggers'));
+  assert.equal(node.properties.yp_negative_rows, 'prompt_2');
+  const copy = makeNode();
+  copy.widgets.push({ name: 'negative_rows', value: '' });
+  api.ensureStateWidget(copy, 'negative_rows', { properties: node.properties });
+  assert.equal(api.rowNames(copy, 'negative_rows').has('prompt_2'), true);
 });
 
 test('row toggles persist without changing text, wire, or prompt count', () => {
@@ -165,7 +176,7 @@ test('row toggles persist without changing text, wire, or prompt count', () => {
     this.widgets.push(widget);
     return widget;
   };
-  api.ensureDisabledWidget(node);
+  api.ensureStateWidget(node, "disabled_rows");
   const widget = node.widgets.find((w) => w.name === 'disabled_rows');
   assert.equal(widget.hidden, true);
   const prompt = node.inputs.find((s) => s.name === 'prompt_2');
@@ -173,18 +184,18 @@ test('row toggles persist without changing text, wire, or prompt count', () => {
   const link = { id: 61, target_slot: node.inputs.indexOf(prompt) };
   node.graph.links.set(61, link);
 
-  api.setRowEnabled(node, 2, false);
+  api.setRowFlag(node, 2, "disabled_rows", true);
   assert.equal(widget.value, 'prompt_2');
   assert.equal(node.properties.yp_disabled_rows, 'prompt_2');
-  assert.equal(api.disabledNames(node).has('prompt_2'), true);
+  assert.equal(api.rowNames(node).has('prompt_2'), true);
   assert.equal(node.widgets.find((w) => w.name === 'prompt_2').value, 'B');
   assert.equal(prompt.link, 61);
   assert.equal(node.graph.links.get(61), link);
   assert.equal(node.widgets.find((w) => w.name === 'prompt_count').value, 4);
 
-  api.setRowEnabled(node, 2, true);
+  api.setRowFlag(node, 2, "disabled_rows", false);
   assert.equal(widget.value, '');
-  assert.equal(api.disabledNames(node).has('prompt_2'), false);
+  assert.equal(api.rowNames(node).has('prompt_2'), false);
   assert.equal(changes, 2);
 });
 

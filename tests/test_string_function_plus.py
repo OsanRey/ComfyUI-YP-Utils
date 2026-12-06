@@ -59,12 +59,12 @@ class StringFunctionPlusOrderTests(unittest.TestCase):
             3, "comma", clip=clip,
             prompt_3="scene,", prompt_1="quality", prompt_2="subject",
         )
-        self.assertEqual(StringFunctionPlus.RETURN_TYPES, ("STRING", "CONDITIONING"))
-        self.assertEqual(StringFunctionPlus.RETURN_NAMES, ("text", "conditioning"))
+        self.assertEqual(StringFunctionPlus.RETURN_TYPES, ("STRING", "CONDITIONING", "STRING", "CONDITIONING"))
+        self.assertEqual(StringFunctionPlus.RETURN_NAMES, ("positive_text", "positive", "negative_text", "negative"))
         self.assertEqual(StringFunctionPlus.INPUT_TYPES()["optional"]["clip"][0], "CLIP")
         self.assertEqual(result[0], "scene, quality, subject")
         self.assertIs(result[1], conditioning)
-        self.assertEqual(clip.tokenized, "scene, quality, subject")
+        self.assertEqual(clip.history, ["scene, quality, subject", ""])
 
     def test_lora_triggers_follow_their_visible_row(self):
         clip = FakeClip()
@@ -78,7 +78,7 @@ class StringFunctionPlusOrderTests(unittest.TestCase):
             result[0],
             "best quality, character trigger, outfit trigger, city background",
         )
-        self.assertEqual(clip.tokenized, result[0])
+        self.assertEqual(clip.history[0], result[0])
         self.assertEqual(
             StringFunctionPlus.INPUT_TYPES()["optional"]["lora_triggers"][0],
             "STRING",
@@ -104,12 +104,12 @@ class StringFunctionPlusOrderTests(unittest.TestCase):
             "prompt_2": "city background",
         }
         clip = FakeClip()
-        text, _ = StringFunctionPlus().combine(
+        text, _, _, _ = StringFunctionPlus().combine(
             2, "comma", clip=clip,
             disabled_rows="prompt_1,lora_triggers", **values,
         )
         self.assertEqual(text, "city background")
-        self.assertEqual(clip.tokenized, text)
+        self.assertEqual(clip.history[0], text)
         self.assertEqual(values["prompt_1"], "best quality")
         self.assertNotEqual(
             StringFunctionPlus.IS_CHANGED(2, "comma", **values),
@@ -117,8 +117,22 @@ class StringFunctionPlusOrderTests(unittest.TestCase):
                 2, "comma", disabled_rows="prompt_1,lora_triggers", **values,
             ),
         )
-        restored, _ = StringFunctionPlus().combine(2, "comma", clip=FakeClip(), **values)
+        restored, _, _, _ = StringFunctionPlus().combine(2, "comma", clip=FakeClip(), **values)
         self.assertEqual(restored, "best quality, character trigger, city background")
+
+    def test_mixed_rows_encode_in_visible_order_for_each_separator(self):
+        rows = dict(prompt_3="A", prompt_2="B", prompt_1="C", prompt_5="D", prompt_4="skip")
+        for mode, sep in [("space", " "), ("newline", "\n"), ("comma", ", ")]:
+            clip = FakeClip()
+            clip.encode_from_tokens_scheduled = lambda tokens: tokens
+            pos, pc, neg, nc = StringFunctionPlus().combine(
+                5, mode, clip=clip, negative_rows="prompt_2,prompt_5,prompt_4",
+                disabled_rows="prompt_4", **rows,
+            )
+            self.assertEqual((pos, neg), (sep.join(["A", "C"]), sep.join(["B", "D"])))
+            self.assertEqual((pc, nc), (("tokens", pos), ("tokens", neg)))
+        self.assertNotEqual(StringFunctionPlus.IS_CHANGED(5, "space", **rows),
+                            StringFunctionPlus.IS_CHANGED(5, "space", negative_rows="prompt_2", **rows))
 
     def test_text_only_blocks_unused_conditioning_output(self):
         graph_utils = types.ModuleType("comfy_execution.graph_utils")
@@ -133,20 +147,23 @@ class StringFunctionPlusOrderTests(unittest.TestCase):
             "comfy_execution": package,
             "comfy_execution.graph_utils": graph_utils,
         }):
-            text, conditioning = StringFunctionPlus().combine(
-                2, "space", prompt_1="one", prompt_2="two"
+            text, conditioning, negative, blocked = StringFunctionPlus().combine(
+                2, "space", negative_rows="prompt_2", prompt_1="one", prompt_2="two"
             )
-        self.assertEqual(text, "one two")
+        self.assertEqual((text, negative), ("one", "two"))
+        self.assertIsInstance(blocked, ExecutionBlocker)
         self.assertIsInstance(conditioning, ExecutionBlocker)
         self.assertIn("CLIP", conditioning.reason)
 
 
 class FakeClip:
     def __init__(self):
+        self.history = []
         self.tokenized = None
         self.conditioning = object()
 
     def tokenize(self, text):
+        self.history.append(text)
         self.tokenized = text
         return ("tokens", text)
 

@@ -6,7 +6,7 @@ const source = fs.readFileSync(path.join(__dirname, "../web/image_feed.js"), "ut
 const context = {};
 vm.createContext(context);
 vm.runInContext(source.slice(source.indexOf("function parseImageMetadata"), source.indexOf("function addStyles")), context);
-context.raw = '{"1":{"class_type":"KSampler","inputs":{"seed":42,"steps":24},"_is_changed":[NaN,Infinity,-Infinity]},"2":{"class_type":"YP_Signal","inputs":{"port_map":"internal","channel":"image"}},"3":{"class_type":"YP_SignalControlPanel","inputs":{"channels":"internal"}},"4":{"class_type":"YP_StringFunctionPlus","inputs":{"prompt_1":"NaN Infinity -Infinity \\"quoted\\" <tag>","disabled_rows":"prompt_2","__widget_state":"internal","clip":["5",0]}}}';
+context.raw = '{"1":{"class_type":"KSampler","inputs":{"seed":42,"steps":24},"_is_changed":[NaN,Infinity,-Infinity]},"2":{"class_type":"YP_Signal","inputs":{"port_map":"internal","channel":"image"}},"3":{"class_type":"YP_SignalControlPanel","inputs":{"channels":"internal"}},"4":{"class_type":"YP_StringFunctionPlus","inputs":{"prompt_1":"NaN Infinity -Infinity \\"quoted\\" <tag>","disabled_rows":"prompt_2","negative_rows":"prompt_1","__widget_state":"internal","clip":["5",0]}}}';
 const parsed = vm.runInContext("parseImageMetadata(raw)", context);
 assert.deepEqual(Array.from(parsed["1"]._is_changed), [null, null, null]);
 assert.equal(parsed["4"].inputs.prompt_1, 'NaN Infinity -Infinity "quoted" <tag>');

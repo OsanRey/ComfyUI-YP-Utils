@@ -139,7 +139,7 @@ class StringFunctionPlus:
         # so inactive fields are absent from workflow/PNG metadata and from
         # the Subgraph Fields editor.
         optional = {
-            "clip": ("CLIP", {"tooltip": "Encode the combined text as CONDITIONING."}),
+            "clip": ("CLIP", {"tooltip": "Encode the positive and negative prompts."}),
         }
 
         for i in range(1, MAX_PROMPTS + 1):
@@ -152,17 +152,16 @@ class StringFunctionPlus:
                 },
             )
 
-        # A dedicated, reorderable STRING row for LoRA Manager trigger_words.
-        # Keeping it separate from prompt_N avoids occupying a user prompt.
+        # Legacy API/workflow input. New nodes omit its widget and socket.
         optional["lora_triggers"] = (
             "STRING",
             {
                 "multiline": True,
                 "default": "",
                 "dynamicPrompts": True,
-                "tooltip": "Connect LoRA Manager trigger_words here; drag this row to choose its position in the final prompt.",
             },
         )
+        optional["negative_rows"] = ("STRING", {"default": ""})
         optional["disabled_rows"] = (
             "STRING",
             {"default": "", "tooltip": "Internal state for per-row prompt enable switches."},
@@ -173,8 +172,8 @@ class StringFunctionPlus:
             "optional": optional,
         }
 
-    RETURN_TYPES = ("STRING", "CONDITIONING")
-    RETURN_NAMES = ("text", "conditioning")
+    RETURN_TYPES = ("STRING", "CONDITIONING", "STRING", "CONDITIONING")
+    RETURN_NAMES = ("positive_text", "positive", "negative_text", "negative")
     FUNCTION = "combine"
     CATEGORY = CATEGORY
 
@@ -221,46 +220,54 @@ class StringFunctionPlus:
                 yield name
 
     @staticmethod
-    def _disabled_prompt_names(disabled_rows):
+    def _row_names(rows):
         valid = {f"prompt_{i}" for i in range(1, MAX_PROMPTS + 1)}
         valid.add("lora_triggers")
         return {
             name.strip()
-            for name in str(disabled_rows or "").split(",")
+            for name in str(rows or "").split(",")
             if name.strip() in valid
         }
 
     @classmethod
-    def IS_CHANGED(cls, prompt_count, separator, clip=None, disabled_rows="", **kwargs):
+    def IS_CHANGED(cls, prompt_count, separator, clip=None, disabled_rows="", negative_rows="", **kwargs):
         # Input values alone do not change when the same fields are reordered.
         # Include their order in ComfyUI's cache key so combine runs again.
         order = ",".join(cls._ordered_prompt_names(kwargs))
-        disabled = ",".join(sorted(cls._disabled_prompt_names(disabled_rows)))
-        return f"{order}|disabled:{disabled}" if disabled else order
+        disabled = ",".join(sorted(cls._row_names(disabled_rows)))
+        negative = ",".join(sorted(cls._row_names(negative_rows)))
+        if disabled:
+            order += f"|disabled:{disabled}"
+        if negative:
+            order += f"|negative:{negative}"
+        return order
 
-    def combine(self, prompt_count, separator, clip=None, disabled_rows="", **kwargs):
+    def combine(self, prompt_count, separator, clip=None, disabled_rows="", negative_rows="", **kwargs):
         sep = self._separator_value(separator)
-        disabled = self._disabled_prompt_names(disabled_rows)
+        disabled = self._row_names(disabled_rows)
 
         # The frontend serializes active prompt inputs in visible row order.
-        parts = []
+        positive, negative = [], []
+        negative_names = self._row_names(negative_rows)
 
         for name in self._ordered_prompt_names(kwargs):
             if name in disabled:
                 continue
             value = self._clean_piece(kwargs[name], sep)
             if value:
-                parts.append(value)
+                target = negative if name in negative_names else positive
+                target.append(value)
 
-        text = sep.join(parts)
+        positive_text, negative_text = sep.join(positive), sep.join(negative)
         if clip is None:
-            # Existing text-only workflows remain usable. If the conditioning
-            # output is connected, block it with a clear reason instead of
-            # passing an invalid or stale value to the sampler.
             from comfy_execution.graph_utils import ExecutionBlocker
-            return (text, ExecutionBlocker("Connect CLIP to String Function + to encode conditioning"))
-        tokens = clip.tokenize(text)
-        return (text, clip.encode_from_tokens_scheduled(tokens))
+            blocked = ExecutionBlocker("Connect CLIP to String Function + to encode conditioning")
+            return positive_text, blocked, negative_text, blocked
+
+        def encode(text):
+            return clip.encode_from_tokens_scheduled(clip.tokenize(text))
+
+        return positive_text, encode(positive_text), negative_text, encode(negative_text)
 
 
 class CameraAngle:
