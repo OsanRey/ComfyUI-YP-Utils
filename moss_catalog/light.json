@@ -1,0 +1,332 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "light.soft",
+      "category": "light",
+      "name_ru": "Рассеянный свет",
+      "name_en": "diffused lighting",
+      "description_ru": "Мягкое освещение без резких перепадов",
+      "aliases": [],
+      "families": [
+        "g",
+        "a",
+        "d",
+        "p",
+        "c"
+      ],
+      "tags": [
+        "diffused lighting"
+      ],
+      "caption": "Illuminate the scene with diffused lighting.",
+      "conflicts": [
+        "light.hard"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "light.side",
+      "category": "light",
+      "name_ru": "Боковой свет",
+      "name_en": "soft directional side lighting",
+      "description_ru": "Подчёркивает рельеф с одной стороны",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "g",
+        "t",
+        "d"
+      ],
+      "tags": [
+        "soft directional side lighting"
+      ],
+      "caption": "Soft directional light falls across the scene from one side.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "light.hard",
+      "category": "light",
+      "name_ru": "Жёсткий свет",
+      "name_en": "hard lighting",
+      "description_ru": "Резко очерченные тени",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "d",
+        "g"
+      ],
+      "tags": [
+        "hard lighting"
+      ],
+      "caption": "Illuminate the scene with hard lighting.",
+      "conflicts": [
+        "light.soft"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "light.drama",
+      "category": "light",
+      "name_ru": "Кьяроскуро",
+      "name_en": "dramatic chiaroscuro",
+      "description_ru": "Освещённые участки выступают из темноты",
+      "aliases": [],
+      "families": [
+        "c",
+        "d",
+        "t",
+        "p",
+        "g"
+      ],
+      "tags": [
+        "dramatic chiaroscuro"
+      ],
+      "caption": "Illuminate the scene with dramatic chiaroscuro.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "light.rim",
+      "category": "light",
+      "name_ru": "Контровой свет",
+      "name_en": "rim lighting",
+      "description_ru": "Световой кант со стороны фона",
+      "aliases": [],
+      "families": [
+        "c",
+        "a",
+        "d",
+        "g",
+        "p"
+      ],
+      "tags": [
+        "rim lighting"
+      ],
+      "caption": "Illuminate the scene with rim lighting.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "light.studio",
+      "category": "light",
+      "name_ru": "Студийный свет",
+      "name_en": "studio softbox lighting",
+      "description_ru": "Контролируемые широкие блики",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "g"
+      ],
+      "tags": [
+        "studio softbox lighting"
+      ],
+      "caption": "Illuminate the scene with studio softbox lighting.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "light.flash",
+      "category": "light",
+      "name_ru": "Вспышка",
+      "name_en": "direct flash",
+      "description_ru": "Свет спереди и резкие тени позади",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "d",
+        "g"
+      ],
+      "tags": [
+        "direct flash"
+      ],
+      "caption": "Illuminate the scene with direct flash.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "light.window",
+      "category": "light",
+      "name_ru": "Свет от окна",
+      "name_en": "soft window light",
+      "description_ru": "Широкий поток с одной стороны",
+      "aliases": [],
+      "families": [
+        "c",
+        "p",
+        "d",
+        "g"
+      ],
+      "tags": [
+        "soft window light"
+      ],
+      "caption": "Illuminate the scene with soft window light.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "light.sun",
+      "category": "light",
+      "name_ru": "Закатный свет",
+      "name_en": "golden hour light",
+      "description_ru": "Низкий тёплый свет и длинные тени",
+      "aliases": [],
+      "families": [
+        "c",
+        "p",
+        "d",
+        "g"
+      ],
+      "tags": [
+        "golden hour light"
+      ],
+      "caption": "Illuminate the scene with golden hour light.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "light.blue",
+      "category": "light",
+      "name_ru": "Сумерки",
+      "name_en": "blue hour light",
+      "description_ru": "Холодный рассеянный свет",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "d",
+        "g"
+      ],
+      "tags": [
+        "blue hour light"
+      ],
+      "caption": "Illuminate the scene with blue hour light.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "light.over",
+      "category": "light",
+      "name_ru": "Верхний свет",
+      "name_en": "overhead illumination",
+      "description_ru": "Тени падают строго вниз",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "d",
+        "g"
+      ],
+      "tags": [
+        "overhead illumination"
+      ],
+      "caption": "Illuminate the scene with overhead illumination.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "light.under",
+      "category": "light",
+      "name_ru": "Подсветка снизу",
+      "name_en": "uplighting",
+      "description_ru": "Необычные тени направлены вверх",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "d",
+        "g"
+      ],
+      "tags": [
+        "uplighting"
+      ],
+      "caption": "Illuminate the scene with uplighting.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "light.spots",
+      "category": "light",
+      "name_ru": "Пятна света",
+      "name_en": "dappled light",
+      "description_ru": "Чередование маленьких пятен и теней",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "d",
+        "g"
+      ],
+      "tags": [
+        "dappled light"
+      ],
+      "caption": "Illuminate the scene with dappled light.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "light.gels",
+      "category": "light",
+      "name_ru": "Цветные фильтры",
+      "name_en": "colored gel lighting",
+      "description_ru": "Разные цвета освещают стороны",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "d",
+        "g"
+      ],
+      "tags": [
+        "colored gel lighting"
+      ],
+      "caption": "Illuminate the scene with colored gel lighting.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "light.strip",
+      "category": "light",
+      "name_ru": "Полосы света",
+      "name_en": "stripes of light",
+      "description_ru": "Свет режет кадр узкими полосами",
+      "aliases": [],
+      "families": [
+        "c",
+        "p",
+        "d",
+        "g"
+      ],
+      "tags": [
+        "stripes of light"
+      ],
+      "caption": "Illuminate the scene with stripes of light.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "light.glow",
+      "category": "light",
+      "name_ru": "Внутреннее сияние",
+      "name_en": "emissive glow",
+      "description_ru": "Сама поверхность излучает свет",
+      "aliases": [],
+      "families": [
+        "d",
+        "p",
+        "c",
+        "g"
+      ],
+      "tags": [
+        "emissive glow"
+      ],
+      "caption": "Illuminate the scene with emissive glow.",
+      "conflicts": [],
+      "validation": "untested"
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "mood.retro",
+      "category": "mood",
+      "name_ru": "Ретро",
+      "name_en": "retro aesthetic",
+      "description_ru": "Оформление напоминает старые издания",
+      "aliases": [],
+      "families": [
+        "v",
+        "s",
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "g",
+        "x"
+      ],
+      "tags": [
+        "retro aesthetic"
+      ],
+      "caption": "Evoke a retro aesthetic.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "mood.calm",
+      "category": "mood",
+      "name_ru": "Спокойствие",
+      "name_en": "serene atmosphere",
+      "description_ru": "Сдержанный ритм и мягкое настроение",
+      "aliases": [],
+      "families": [
+        "x",
+        "c",
+        "d",
+        "p",
+        "a",
+        "m",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v"
+      ],
+      "tags": [
+        "serene atmosphere"
+      ],
+      "caption": "Evoke a serene atmosphere.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "mood.tense",
+      "category": "mood",
+      "name_ru": "Тревога",
+      "name_en": "tense atmosphere",
+      "description_ru": "Ощущение напряжённого ожидания",
+      "aliases": [],
+      "families": [
+        "c",
+        "d",
+        "p",
+        "a",
+        "m",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "tense atmosphere"
+      ],
+      "caption": "Evoke a tense atmosphere.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "mood.fairy",
+      "category": "mood",
+      "name_ru": "Сказка",
+      "name_en": "storybook atmosphere",
+      "description_ru": "Настроение волшебной книги",
+      "aliases": [],
+      "families": [
+        "d",
+        "x",
+        "p",
+        "c",
+        "a",
+        "m",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v"
+      ],
+      "tags": [
+        "storybook atmosphere"
+      ],
+      "caption": "Evoke a storybook atmosphere.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "mood.seventies",
+      "category": "mood",
+      "name_ru": "Семидесятые",
+      "name_en": "a 1970s aesthetic",
+      "description_ru": "Ощущение кино семидесятых",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "s"
+      ],
+      "tags": [
+        "a 1970s aesthetic"
+      ],
+      "caption": "Evoke a 1970s aesthetic.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "mood.nineties",
+      "category": "mood",
+      "name_ru": "Аниме 90-х",
+      "name_en": "a 1990s anime aesthetic",
+      "description_ru": "Вид рисованных целлулоидных кадров",
+      "aliases": [],
+      "families": [
+        "a"
+      ],
+      "tags": [
+        "a 1990s anime aesthetic"
+      ],
+      "caption": "Recall the hand-painted cels of 1990s anime.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "mood.nostalgia",
+      "category": "mood",
+      "name_ru": "Ностальгия",
+      "name_en": "a nostalgic mood",
+      "description_ru": "Мягкое ощущение воспоминания",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "a nostalgic mood"
+      ],
+      "caption": "Evoke a nostalgic mood.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "mood.dream",
+      "category": "mood",
+      "name_ru": "Сон",
+      "name_en": "a dreamlike atmosphere",
+      "description_ru": "Границы реального размыты",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "a dreamlike atmosphere"
+      ],
+      "caption": "Evoke a dreamlike atmosphere.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "mood.epic",
+      "category": "mood",
+      "name_ru": "Эпичность",
+      "name_en": "a monumental sense of scale",
+      "description_ru": "Ощущение величия",
+      "aliases": [],
+      "families": [
+        "d",
+        "p",
+        "c",
+        "a",
+        "m",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "a monumental sense of scale"
+      ],
+      "caption": "Evoke a monumental sense of scale.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "mood.play",
+      "category": "mood",
+      "name_ru": "Игривость",
+      "name_en": "a playful mood",
+      "description_ru": "Лёгкость и весёлый ритм",
+      "aliases": [],
+      "families": [
+        "g",
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "s",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "a playful mood"
+      ],
+      "caption": "Evoke a playful mood.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "mood.lonely",
+      "category": "mood",
+      "name_ru": "Одиночество",
+      "name_en": "a sense of solitude",
+      "description_ru": "Спокойная отстранённость",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "a sense of solitude"
+      ],
+      "caption": "Evoke a sense of solitude.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "mood.future",
+      "category": "mood",
+      "name_ru": "Ретрофутуризм",
+      "name_en": "retro-futuristic styling",
+      "description_ru": "Будущее глазами прошлого",
+      "aliases": [],
+      "families": [
+        "d",
+        "p",
+        "c",
+        "a",
+        "m",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "retro-futuristic styling"
+      ],
+      "caption": "Evoke retro-futuristic styling.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "mood.analogfilm",
+      "category": "mood",
+      "name_ru": "Аналоговая эстетика",
+      "name_en": "an analog film aesthetic",
+      "description_ru": "Фотохимическая подача старой камеры",
+      "aliases": [],
+      "families": [
+        "p",
+        "c"
+      ],
+      "tags": [
+        "an analog film aesthetic"
+      ],
+      "caption": "Evoke an analog film aesthetic.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "mood.decor",
+      "category": "mood",
+      "name_ru": "Модерн",
+      "name_en": "Art Nouveau styling",
+      "description_ru": "Декоративная плавность природных линий",
+      "aliases": [],
+      "families": [
+        "s",
+        "t",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "Art Nouveau styling"
+      ],
+      "caption": "Evoke Art Nouveau styling.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "mood.deco",
+      "category": "mood",
+      "name_ru": "Ар-деко",
+      "name_en": "Art Deco styling",
+      "description_ru": "Строгий декоративный ритм геометрии",
+      "aliases": [],
+      "families": [
+        "s",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "Art Deco styling"
+      ],
+      "caption": "Evoke Art Deco styling.",
+      "conflicts": [],
+      "validation": "untested"
+    }
+  ]
+}

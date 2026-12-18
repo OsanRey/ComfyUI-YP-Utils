@@ -11,17 +11,20 @@ from aiohttp import web
 
 DEFAULT_TAGS = "masterpiece, best quality, amazing quality, very awa, absurdres, newest, very aesthetic, depth of field, highres,"
 PRESETS_FILE = Path(__file__).with_name("masterpiece_master_presets.json")
+NEGATIVE_FILE = Path(__file__).with_name("negative_master_presets.json")
 _LOCK = RLock()
 
 
-def read_presets(path=PRESETS_FILE):
+def read_presets(path=PRESETS_FILE, *, negative=False):
     path = Path(path)
     if not path.exists():
+        if negative:
+            return []
         return [{"id": "base", "name": "Базовый", "text": DEFAULT_TAGS}]
     data = json.loads(path.read_text(encoding="utf-8"))
     entries = data.get("presets") if isinstance(data, dict) else None
-    if not isinstance(entries, list) or not 1 <= len(entries) <= 200:
-        raise ValueError("Файл наборов повреждён. Проверьте masterpiece_master_presets.json.")
+    if not isinstance(entries, list) or not (0 if negative else 1) <= len(entries) <= 200:
+        raise ValueError(f"Файл наборов повреждён. Проверьте {path.name}.")
     ids, names = set(), set()
     for item in entries:
         if not isinstance(item, dict) or not all(isinstance(item.get(key), str) for key in ("id", "name", "text")):
@@ -32,11 +35,11 @@ def read_presets(path=PRESETS_FILE):
     return entries
 
 
-def change_preset(data, path=PRESETS_FILE):
+def change_preset(data, path=PRESETS_FILE, *, negative=False):
     if not isinstance(data, dict):
         raise ValueError("Неверный запрос.")
     with _LOCK:
-        entries = read_presets(path)
+        entries = read_presets(path, negative=negative)
         action = data.get("action")
         entry = next((item for item in entries if item["id"] == data.get("id")), None)
         if action not in ("create", "update", "rename", "delete"):
@@ -48,6 +51,8 @@ def change_preset(data, path=PRESETS_FILE):
             if not isinstance(name, str) or not name.strip() or len(name.strip()) > 80:
                 raise ValueError("Введите имя набора (до 80 символов).")
             name = name.strip()
+            if negative and (name.casefold() == "без негатива" or name.casefold().startswith("негатив · ")):
+                raise ValueError("Имя зарезервировано для встроенных наборов.")
             if any(item is not entry and item["name"].casefold() == name.casefold() for item in entries):
                 raise ValueError("Набор с таким именем уже существует.")
         if action in ("create", "update"):
@@ -64,10 +69,10 @@ def change_preset(data, path=PRESETS_FILE):
         elif action == "rename":
             entry["name"] = name
         elif action == "delete":
-            if len(entries) == 1:
+            if len(entries) == 1 and not negative:
                 raise ValueError("Оставьте хотя бы один набор.")
             entries.remove(entry)
-        selected_id = entries[0]["id"] if action == "delete" else entry["id"]
+        selected_id = entry["id"] if action != "delete" else (entries[0]["id"] if entries else None)
         path = Path(path)
         temporary = None
         try:
@@ -110,20 +115,43 @@ class MasterpieceMaster:
         return (quality_tags,)
 
 
+class NegativeMaster(MasterpieceMaster):
+    """The empty default leaves the user's negative prompt untouched."""
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        try:
+            presets = read_presets(NEGATIVE_FILE, negative=True)
+        except (OSError, ValueError):
+            presets = []
+        return {"required": {
+            "preset_name": (["Без негатива", *(item["name"] for item in presets)],),
+            "negative_tags": ("STRING", {"multiline": True, "default": "", "dynamicPrompts": False}),
+        }}
+
+    def run(self, preset_name, negative_tags):
+        return (negative_tags,)
+
+
 def register_masterpiece_routes(server):
-    @server.routes.get("/yp-utils/masterpiece-presets")
+    _register_library(server, "/yp-utils/masterpiece-presets", PRESETS_FILE, negative=False)
+    _register_library(server, "/yp-utils/negative-presets", NEGATIVE_FILE, negative=True)
+
+
+def _register_library(server, endpoint, path, *, negative):
+    @server.routes.get(endpoint)
     async def list_presets(request):
         try:
-            entries = await asyncio.to_thread(read_presets)
+            entries = await asyncio.to_thread(read_presets, path, negative=negative)
             return web.json_response({"presets": entries})
         except (OSError, ValueError) as error:
             return web.json_response({"error": str(error)}, status=500)
 
-    @server.routes.post("/yp-utils/masterpiece-presets")
+    @server.routes.post(endpoint)
     async def edit_preset(request):
         try:
             data = await request.json()
-            result = await asyncio.to_thread(change_preset, data)
+            result = await asyncio.to_thread(change_preset, data, path, negative=negative)
             return web.json_response(result)
         except (ValueError, TypeError) as error:
             return web.json_response({"error": str(error)}, status=400)

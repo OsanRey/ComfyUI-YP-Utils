@@ -1,0 +1,330 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "shade.cel",
+      "category": "shade",
+      "name_ru": "Ступенчатые тени",
+      "name_en": "cel shading",
+      "description_ru": "Чёткие пятна теней без градиентов",
+      "aliases": [
+        "сел шейдинг"
+      ],
+      "families": [
+        "a",
+        "m"
+      ],
+      "tags": [
+        "cel shading"
+      ],
+      "caption": "Separate light and shadow into crisp bands of flat color.",
+      "conflicts": [
+        "shade.soft"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "shade.soft",
+      "category": "shade",
+      "name_ru": "Мягкие тени",
+      "name_en": "soft shadows",
+      "description_ru": "Переход к тени растянут",
+      "aliases": [],
+      "families": [
+        "t",
+        "g",
+        "x",
+        "a"
+      ],
+      "tags": [
+        "soft shadows"
+      ],
+      "caption": "Let shadows fade gradually at the edges.",
+      "conflicts": [
+        "shade.cel"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "shade.pbr",
+      "category": "shade",
+      "name_ru": "Физические материалы",
+      "name_en": "physically based rendering",
+      "description_ru": "Блики зависят от материала",
+      "aliases": [
+        "pbr"
+      ],
+      "families": [
+        "g"
+      ],
+      "tags": [
+        "physically based rendering"
+      ],
+      "caption": "Let each material reflect light according to its physical properties.",
+      "conflicts": [
+        "shade.flat"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "shade.flat",
+      "category": "shade",
+      "name_ru": "Плоские заливки",
+      "name_en": "flat color fills",
+      "description_ru": "Ровные области одного тона",
+      "aliases": [],
+      "families": [
+        "s",
+        "v",
+        "m",
+        "x"
+      ],
+      "tags": [
+        "flat color fills"
+      ],
+      "caption": "Model the forms with flat color fills.",
+      "conflicts": [
+        "shade.pbr"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "shade.blend",
+      "category": "shade",
+      "name_ru": "Растушёвка",
+      "name_en": "blended tonal transitions",
+      "description_ru": "Границы полутонов стёрты",
+      "aliases": [],
+      "families": [
+        "t",
+        "r"
+      ],
+      "tags": [
+        "blended tonal transitions"
+      ],
+      "caption": "Model the forms with blended tonal transitions.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "shade.volume",
+      "category": "shade",
+      "name_ru": "Воздушный объём",
+      "name_en": "volumetric light scattering",
+      "description_ru": "Свет становится виден в воздухе",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "d",
+        "g"
+      ],
+      "tags": [
+        "volumetric light scattering"
+      ],
+      "caption": "Model the forms with volumetric light scattering.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "shade.facets",
+      "category": "shade",
+      "name_ru": "Грани",
+      "name_en": "low-poly faceted shading",
+      "description_ru": "Объём из плоских многоугольников",
+      "aliases": [],
+      "families": [
+        "g"
+      ],
+      "tags": [
+        "low-poly faceted shading"
+      ],
+      "caption": "Model the forms with distinct low-poly facets.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "shade.ambient",
+      "category": "shade",
+      "name_ru": "Контактные тени",
+      "name_en": "ambient occlusion",
+      "description_ru": "Щели и стыки темнее поверхности",
+      "aliases": [],
+      "families": [
+        "g",
+        "d"
+      ],
+      "tags": [
+        "ambient occlusion"
+      ],
+      "caption": "Model the forms with ambient occlusion.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "shade.bounce",
+      "category": "shade",
+      "name_ru": "Отражённый свет",
+      "name_en": "indirect bounce lighting",
+      "description_ru": "Рефлексы смягчают темноту",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "g"
+      ],
+      "tags": [
+        "indirect bounce lighting"
+      ],
+      "caption": "Model the forms with indirect bounce lighting.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "shade.matte",
+      "category": "shade",
+      "name_ru": "Матовый рендер",
+      "name_en": "matte shading",
+      "description_ru": "Широкие тусклые блики",
+      "aliases": [],
+      "families": [
+        "t",
+        "g"
+      ],
+      "tags": [
+        "matte shading"
+      ],
+      "caption": "Model the forms with matte shading.",
+      "conflicts": [
+        "shade.gloss"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "shade.gloss",
+      "category": "shade",
+      "name_ru": "Глянец",
+      "name_en": "glossy specular highlights",
+      "description_ru": "Яркие зеркальные блики",
+      "aliases": [],
+      "families": [
+        "p",
+        "g",
+        "x"
+      ],
+      "tags": [
+        "glossy specular highlights"
+      ],
+      "caption": "Model the forms with glossy specular highlights.",
+      "conflicts": [
+        "shade.matte"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "shade.sss",
+      "category": "shade",
+      "name_ru": "Просвечивание",
+      "name_en": "subsurface scattering",
+      "description_ru": "Мягкое свечение изнутри материала",
+      "aliases": [],
+      "families": [
+        "g"
+      ],
+      "tags": [
+        "subsurface scattering"
+      ],
+      "caption": "Model the forms with subsurface scattering.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "shade.gradient",
+      "category": "shade",
+      "name_ru": "Градиент",
+      "name_en": "smooth gradient shading",
+      "description_ru": "Тон меняется без ступенек",
+      "aliases": [],
+      "families": [
+        "d"
+      ],
+      "tags": [
+        "smooth gradient shading"
+      ],
+      "caption": "Model the forms with smooth gradient shading.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "shade.dither",
+      "category": "shade",
+      "name_ru": "Дизеринг",
+      "name_en": "pixel dithering",
+      "description_ru": "Смешение цветов чередованием пикселей",
+      "aliases": [],
+      "families": [
+        "v"
+      ],
+      "tags": [
+        "pixel dithering"
+      ],
+      "caption": "Model the forms with pixel dithering.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "shade.painted",
+      "category": "shade",
+      "name_ru": "Живописные тени",
+      "name_en": "painterly shading",
+      "description_ru": "Пятна мазков лепят форму",
+      "aliases": [],
+      "families": [
+        "d"
+      ],
+      "tags": [
+        "painterly shading"
+      ],
+      "caption": "Model the forms with painterly shading.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "shade.real",
+      "category": "shade",
+      "name_ru": "Реалистичная светотень",
+      "name_en": "realistic tonal modeling",
+      "description_ru": "Естественная градация света и тени",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "d",
+        "g"
+      ],
+      "tags": [
+        "realistic tonal modeling"
+      ],
+      "caption": "Model the forms with realistic tonal modeling.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "shade.block",
+      "category": "shade",
+      "name_ru": "Крупные плоскости",
+      "name_en": "blocked-in values",
+      "description_ru": "Объём намечен несколькими тонами",
+      "aliases": [],
+      "families": [
+        "d"
+      ],
+      "tags": [
+        "blocked-in values"
+      ],
+      "caption": "Model the forms with blocked-in values.",
+      "conflicts": [],
+      "validation": "untested"
+    }
+  ]
+}

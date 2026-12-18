@@ -248,8 +248,16 @@ function styleRenderedCanvasPreviews() {
         const current = canvasPreviewValues.get(element.getAttribute?.("data-yp-latent-key"));
         if (current != null && element.value !== current) element.value = current;
         const row = element.closest?.('[data-testid="node-widget"]');
-        const label = element.parentElement?.querySelector?.("label");
+        const container = element.parentElement;
+        const label = container?.querySelector?.("label");
         if (label) label.style.display = "none";
+        // Vue reserves a header row even with the label hidden. Float its
+        // hover controls so the diagram gets the full widget height.
+        const actions = container?.querySelector?.('[data-part="widget-textarea-actions"]');
+        const header = actions?.parentElement;
+        if (header && header.parentElement === container && !header.contains(element)) {
+            Object.assign(header.style, { position: "absolute", top: "0", right: "0", zIndex: "1" });
+        }
         const socket = row?.querySelector?.('[data-testid="slot-connection-dot"]')?.parentElement?.parentElement;
         if (socket) socket.style.opacity = "";
         if (element.dataset.ypPreviewValue === element.value && element.style.backgroundImage) continue;

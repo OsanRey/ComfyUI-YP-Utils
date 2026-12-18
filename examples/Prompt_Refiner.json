@@ -1,0 +1,208 @@
+{
+  "last_node_id": 4,
+  "last_link_id": 3,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "YP_PromptRefiner",
+      "pos": [
+        465,
+        50
+      ],
+      "size": [
+        465,
+        700
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "llm",
+          "type": "CLIP",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "final_prompt",
+          "type": "STRING",
+          "links": [
+            1
+          ]
+        },
+        {
+          "name": "original",
+          "type": "STRING",
+          "links": [
+            2
+          ]
+        },
+        {
+          "name": "thinking",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "YP_PromptRefiner"
+      },
+      "widgets_values": [
+        "Красный трамвай едет по мосту под дождём",
+        true,
+        "Universal",
+        512,
+        false,
+        0,
+        "",
+        "",
+        0.7,
+        "on",
+        64,
+        0.95,
+        0.05,
+        1.05,
+        0.0,
+        true,
+        "auto",
+        "auto"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "YP_PromptMonitor",
+      "pos": [
+        985,
+        50
+      ],
+      "size": [
+        460,
+        230
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "YP_PromptMonitor"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "title": "Улучшенный промпт"
+    },
+    {
+      "id": 3,
+      "type": "YP_PromptMonitor",
+      "pos": [
+        985,
+        390
+      ],
+      "size": [
+        460,
+        230
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "YP_PromptMonitor"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "title": "Исходный промпт"
+    },
+    {
+      "id": 4,
+      "type": "CLIPLoader",
+      "title": "LLM · Load CLIP",
+      "pos": [
+        10,
+        50
+      ],
+      "size": [
+        405,
+        130
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3.5_9b_int8_convrot.safetensors",
+        "stable_diffusion",
+        "default"
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "STRING"
+    ],
+    [
+      2,
+      1,
+      1,
+      3,
+      0,
+      "STRING"
+    ],
+    [
+      3,
+      4,
+      0,
+      1,
+      0,
+      "CLIP"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

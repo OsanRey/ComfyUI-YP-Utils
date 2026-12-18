@@ -1,0 +1,399 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "finish.fine",
+      "category": "finish",
+      "name_ru": "Тонкая детализация",
+      "name_en": "fine surface details",
+      "description_ru": "Различимы мелкие элементы фактуры",
+      "aliases": [],
+      "families": [
+        "d",
+        "g",
+        "a",
+        "p",
+        "c",
+        "m",
+        "t",
+        "r",
+        "s",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "fine surface details"
+      ],
+      "caption": "Preserve fine surface details.",
+      "conflicts": [
+        "finish.minimal"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "finish.minimal",
+      "category": "finish",
+      "name_ru": "Минимализм",
+      "name_en": "minimal detail",
+      "description_ru": "Остаются только главные формы",
+      "aliases": [],
+      "families": [
+        "v",
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "s",
+        "g",
+        "x"
+      ],
+      "tags": [
+        "minimal detail"
+      ],
+      "caption": "Preserve minimal detail.",
+      "conflicts": [
+        "finish.fine"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "finish.natural",
+      "category": "finish",
+      "name_ru": "Натуральные материалы",
+      "name_en": "realistic material textures",
+      "description_ru": "Различим характер каждой поверхности",
+      "aliases": [],
+      "families": [
+        "c",
+        "g",
+        "p",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "s",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "realistic material textures"
+      ],
+      "caption": "Preserve realistic material textures.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "finish.rough",
+      "category": "finish",
+      "name_ru": "Грубая отделка",
+      "name_en": "rough edges",
+      "description_ru": "Неровные края сохраняют след руки",
+      "aliases": [],
+      "families": [
+        "x",
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v"
+      ],
+      "tags": [
+        "rough edges"
+      ],
+      "caption": "Preserve rough edges.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "finish.polish",
+      "category": "finish",
+      "name_ru": "Полировка",
+      "name_en": "a polished finish",
+      "description_ru": "Гладкая выверенная отделка",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "a polished finish"
+      ],
+      "caption": "Preserve a polished finish.",
+      "conflicts": [
+        "finish.unfinished"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "finish.unfinished",
+      "category": "finish",
+      "name_ru": "Незавершённость",
+      "name_en": "unfinished passages",
+      "description_ru": "Часть формы остаётся наброском",
+      "aliases": [],
+      "families": [
+        "r",
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "unfinished passages"
+      ],
+      "caption": "Preserve unfinished passages.",
+      "conflicts": [
+        "finish.polish"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "finish.crisp",
+      "category": "finish",
+      "name_ru": "Резкость",
+      "name_en": "crisp edges",
+      "description_ru": "Мелкие границы хорошо читаются",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "crisp edges"
+      ],
+      "caption": "Preserve crisp edges.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "finish.lost",
+      "category": "finish",
+      "name_ru": "Потерянные края",
+      "name_en": "lost and found edges",
+      "description_ru": "Контур местами растворяется в фоне",
+      "aliases": [],
+      "families": [
+        "t",
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "lost and found edges"
+      ],
+      "caption": "Preserve lost and found edges.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "finish.coarse",
+      "category": "finish",
+      "name_ru": "Крупный мазок",
+      "name_en": "broad visible strokes",
+      "description_ru": "Сохраняется движение кисти",
+      "aliases": [],
+      "families": [
+        "d",
+        "t",
+        "p",
+        "c",
+        "a",
+        "m",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "broad visible strokes"
+      ],
+      "caption": "Preserve broad visible strokes.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "finish.micro",
+      "category": "finish",
+      "name_ru": "Микроконтраст",
+      "name_en": "local microcontrast",
+      "description_ru": "Усилен рельеф мелких деталей",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "local microcontrast"
+      ],
+      "caption": "Preserve local microcontrast.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "finish.air",
+      "category": "finish",
+      "name_ru": "Воздушная перспектива",
+      "name_en": "atmospheric perspective",
+      "description_ru": "Дальние формы светлее и мягче",
+      "aliases": [],
+      "families": [
+        "d",
+        "p",
+        "c",
+        "a",
+        "m",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "atmospheric perspective"
+      ],
+      "caption": "Preserve atmospheric perspective.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "finish.skin",
+      "category": "finish",
+      "name_ru": "Фактура кожи",
+      "name_en": "natural skin texture",
+      "description_ru": "Видны поры без ретуши, для портрета",
+      "aliases": [],
+      "families": [
+        "p",
+        "c"
+      ],
+      "tags": [
+        "natural skin texture"
+      ],
+      "caption": "Keep the natural texture of the skin visible.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "finish.simplify",
+      "category": "finish",
+      "name_ru": "Упрощённые формы",
+      "name_en": "simplified silhouettes",
+      "description_ru": "Форма узнаваема по силуэту",
+      "aliases": [],
+      "families": [
+        "g",
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "s",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "simplified silhouettes"
+      ],
+      "caption": "Preserve simplified silhouettes.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "finish.hand",
+      "category": "finish",
+      "name_ru": "Ручная работа",
+      "name_en": "handmade imperfections",
+      "description_ru": "Небольшие неровности ручной работы",
+      "aliases": [],
+      "families": [
+        "x",
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v"
+      ],
+      "tags": [
+        "handmade imperfections"
+      ],
+      "caption": "Preserve handmade imperfections.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "finish.sharp",
+      "category": "finish",
+      "name_ru": "Пиксельный край",
+      "name_en": "sharp pixel clusters",
+      "description_ru": "Чёткие группы пикселей без сглаживания",
+      "aliases": [],
+      "families": [
+        "v"
+      ],
+      "tags": [
+        "sharp pixel clusters"
+      ],
+      "caption": "Preserve sharp pixel clusters.",
+      "conflicts": [],
+      "validation": "untested"
+    }
+  ]
+}

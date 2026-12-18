@@ -6,8 +6,10 @@ import comfy.model_management as mm
 from .signal_link import Signal, SignalControlPanel, inject_signal_links, install_signal_metadata_filter
 from .camera_stage import CameraStage, ApplyCameraStage, register_stage_routes
 from .prompt_translator import PromptTranslator
+from .prompt_refiner import PromptRefiner
 from .latent_canvas import LatentCanvas
-from .masterpiece_master import MasterpieceMaster, register_masterpiece_routes
+from .masterpiece_master import MasterpieceMaster, NegativeMaster, register_masterpiece_routes
+from .moss_style import MOSSStyleBuilder, register_moss_routes
 
 
 CATEGORY = "YP Utils"
@@ -465,7 +467,10 @@ class CameraAngle:
 
 
 NODE_CLASS_MAPPINGS = {
+    "YP_PromptRefiner": PromptRefiner,
+    "YP_MOSSStyleBuilder": MOSSStyleBuilder,
     "YP_MasterpieceMaster": MasterpieceMaster,
+    "YP_NegativeMaster": NegativeMaster,
     "YP_LatentCanvas": LatentCanvas,
     "YP_PromptTranslator": PromptTranslator,
     "YP_CameraStage": CameraStage,
@@ -480,7 +485,10 @@ NODE_CLASS_MAPPINGS = {
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
+    "YP_PromptRefiner": "Prompt Refiner",
+    "YP_MOSSStyleBuilder": "MOSS Style Builder",
     "YP_MasterpieceMaster": "Masterpiece Master",
+    "YP_NegativeMaster": "Negative Master",
     "YP_LatentCanvas": "Latent Canvas",
     "YP_PromptTranslator": "Prompt Translator",
     "YP_CameraStage": "Camera Stage (Experimental)",
@@ -505,4 +513,5 @@ if PromptServer.instance is not None:
     register_masterpiece_routes(PromptServer.instance)
     register_gallery_routes(PromptServer.instance)
     register_stage_routes(PromptServer.instance)
+    register_moss_routes(PromptServer.instance)
     install_signal_metadata_filter()

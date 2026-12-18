@@ -97,6 +97,16 @@ function element() { return { children: [], style: { setProperty() {} }, dataset
     append(...els) { this.children.push(...els); }, replaceChildren(...els) { this.children=els; } }; }
 const panel = { getBoundingClientRect: () => ({ left: 64, top: 98, bottom: 712, width: 1208, height: 614 }) };
 context.document = { title: 'Test workflow - ComfyUI', createElement: element, head: element(), body: element(), querySelector: () => panel, querySelectorAll: () => [] };
+// HTMLDocument.title collapses ASCII whitespace even when the setter kept it.
+let tabTitle = context.document.title, writes = 0, onTitleChange;
+Object.defineProperty(context.document, 'title', {
+    get: () => tabTitle.replace(/[\t\n\f\r ]+/g, ' ').trim(),
+    set(value) { tabTitle = value; writes++; },
+});
+context.MutationObserver = class {
+    constructor(callback) { this.callback = callback; }
+    observe(target) { if (target === panel) onTitleChange = this.callback; }
+};
 context.localStorage = { getItem: () => null, setItem(k,v) { stored.set(k,v); } };
 context.requestAnimationFrame = fn => fn(); context.cancelAnimationFrame = () => {};
 context.setTimeout = setTimeout; context.clearTimeout = clearTimeout; context.setInterval = () => 1; context.window = { addEventListener() {} };
@@ -110,6 +120,15 @@ context.api.addEventListener = (name, fn) => { events[name]=fn; };
     const send = (name, detail) => events[name]({ detail });
     send('execution_start', { prompt_id: 'job' });
     send('execution_cached', { prompt_id: 'job', nodes: ['1'] });
+    context.app.rootGraph = { getNodeById: () => ({ subgraph: {
+        getNodeById: () => ({ title: '01  Введите промпт • Krea' }),
+    } }) };
+    send('executing', '20:2');
+    assert.match(context.document.title, /01 Введите промпт • Krea/);
+    const before = writes;
+    onTitleChange?.();
+    assert.equal(writes, before, 'title observer must not trigger another title mutation');
+    delete context.app.rootGraph;
     send('executing', '20:2');
     send('progress', { prompt_id: 'job', node: '20:2', value: 3, max: 10 });
     assert.match(context.document.body.children[0].attrs['aria-valuetext'], /Sampler · 30%/);

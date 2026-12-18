@@ -1,0 +1,653 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "color.muted",
+      "category": "color",
+      "name_ru": "Приглушённая",
+      "name_en": "muted color grading",
+      "description_ru": "Меньше насыщенности без потери оттенков",
+      "aliases": [],
+      "families": [
+        "c",
+        "x",
+        "p",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v"
+      ],
+      "tags": [
+        "muted color grading"
+      ],
+      "caption": "Tie the image together with muted color grading.",
+      "conflicts": [
+        "color.bright",
+        "color.neon"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "color.mono",
+      "category": "color",
+      "name_ru": "Чёрно-белая",
+      "name_en": "black and white palette",
+      "description_ru": "Только градации серого",
+      "aliases": [
+        "монохром",
+        "чб"
+      ],
+      "families": [
+        "c",
+        "m",
+        "r",
+        "s",
+        "p",
+        "a",
+        "d",
+        "t",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "black and white palette"
+      ],
+      "caption": "Restrict the palette to black, white and shades of gray.",
+      "conflicts": [
+        "color.bright",
+        "color.warm",
+        "color.cool",
+        "color.neon",
+        "color.teal",
+        "color.jewel",
+        "color.pastel",
+        "color.naturalcolor",
+        "color.complement",
+        "color.earth"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "color.bright",
+      "category": "color",
+      "name_ru": "Яркая",
+      "name_en": "vivid colors",
+      "description_ru": "Насыщенные цветовые акценты",
+      "aliases": [],
+      "families": [
+        "a",
+        "p",
+        "m",
+        "t",
+        "s",
+        "c",
+        "d",
+        "r",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "vivid colors"
+      ],
+      "caption": "Tie the image together with vivid colors.",
+      "conflicts": [
+        "color.muted",
+        "color.faded",
+        "color.mono"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "color.faded",
+      "category": "color",
+      "name_ru": "Выцветшая",
+      "name_en": "faded colors",
+      "description_ru": "Краски словно выгорели на солнце",
+      "aliases": [],
+      "families": [
+        "m",
+        "a",
+        "p",
+        "c",
+        "d",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "faded colors"
+      ],
+      "caption": "Tie the image together with faded colors.",
+      "conflicts": [
+        "color.bright"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "color.limited",
+      "category": "color",
+      "name_ru": "Ограниченная",
+      "name_en": "limited color palette",
+      "description_ru": "Повторяется несколько основных цветов",
+      "aliases": [],
+      "families": [
+        "s",
+        "v",
+        "g",
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "x"
+      ],
+      "tags": [
+        "limited color palette"
+      ],
+      "caption": "Keep the palette to a small set of recurring colors.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "color.warm",
+      "category": "color",
+      "name_ru": "Тёплая",
+      "name_en": "warm hues",
+      "description_ru": "Преобладают охра и янтарь",
+      "aliases": [],
+      "families": [
+        "t",
+        "c",
+        "d",
+        "g",
+        "p",
+        "a",
+        "m",
+        "r",
+        "s",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "warm hues"
+      ],
+      "caption": "Tie the image together with warm hues.",
+      "conflicts": [
+        "color.cool",
+        "color.mono"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "color.cool",
+      "category": "color",
+      "name_ru": "Холодная",
+      "name_en": "cool hues",
+      "description_ru": "Преобладают голубые и стальные оттенки",
+      "aliases": [],
+      "families": [
+        "d",
+        "c",
+        "p",
+        "a",
+        "m",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "cool hues"
+      ],
+      "caption": "Tie the image together with cool hues.",
+      "conflicts": [
+        "color.warm",
+        "color.mono"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "color.pastel",
+      "category": "color",
+      "name_ru": "Пастельные тона",
+      "name_en": "soft pastel colors",
+      "description_ru": "Светлые разбелённые оттенки",
+      "aliases": [],
+      "families": [
+        "a",
+        "d",
+        "t",
+        "g",
+        "p",
+        "c",
+        "m",
+        "r",
+        "s",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "soft pastel colors"
+      ],
+      "caption": "Soften the palette with light pastel colors.",
+      "conflicts": [
+        "color.neon",
+        "color.mono"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "color.earth",
+      "category": "color",
+      "name_ru": "Землистая",
+      "name_en": "earth tones",
+      "description_ru": "Охра и натуральные коричневые",
+      "aliases": [],
+      "families": [
+        "m",
+        "t",
+        "p",
+        "c",
+        "a",
+        "d",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "earth tones"
+      ],
+      "caption": "Tie the image together with earth tones.",
+      "conflicts": [
+        "color.mono"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "color.neon",
+      "category": "color",
+      "name_ru": "Неон",
+      "name_en": "fluorescent neon colors",
+      "description_ru": "Яркие почти светящиеся тона",
+      "aliases": [],
+      "families": [
+        "d",
+        "p",
+        "c",
+        "a",
+        "m",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "fluorescent neon colors"
+      ],
+      "caption": "Tie the image together with fluorescent neon colors.",
+      "conflicts": [
+        "color.mono",
+        "color.muted",
+        "color.pastel"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "color.teal",
+      "category": "color",
+      "name_ru": "Бирюза и оранжевый",
+      "name_en": "teal shadows and orange highlights",
+      "description_ru": "Контраст холодных теней и тёплого света",
+      "aliases": [],
+      "families": [
+        "c",
+        "p",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "teal shadows and orange highlights"
+      ],
+      "caption": "Balance teal shadows with warm orange highlights.",
+      "conflicts": [
+        "color.mono"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "color.sepia",
+      "category": "color",
+      "name_ru": "Сепия",
+      "name_en": "sepia toning",
+      "description_ru": "Коричневый тон архивного фото",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "sepia toning"
+      ],
+      "caption": "Tie the image together with sepia toning.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "color.jewel",
+      "category": "color",
+      "name_ru": "Самоцветы",
+      "name_en": "deep jewel tones",
+      "description_ru": "Глубокие изумрудные и рубиновые тона",
+      "aliases": [],
+      "families": [
+        "x",
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v"
+      ],
+      "tags": [
+        "deep jewel tones"
+      ],
+      "caption": "Tie the image together with deep jewel tones.",
+      "conflicts": [
+        "color.mono"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "color.high",
+      "category": "color",
+      "name_ru": "Высокий ключ",
+      "name_en": "high-key tones",
+      "description_ru": "Преобладают светлые значения",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "high-key tones"
+      ],
+      "caption": "Tie the image together with high-key tones.",
+      "conflicts": [
+        "color.low"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "color.low",
+      "category": "color",
+      "name_ru": "Низкий ключ",
+      "name_en": "low-key tones",
+      "description_ru": "Преобладают тёмные значения",
+      "aliases": [],
+      "families": [
+        "c",
+        "d",
+        "p",
+        "a",
+        "m",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "low-key tones"
+      ],
+      "caption": "Tie the image together with low-key tones.",
+      "conflicts": [
+        "color.high"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "color.accent",
+      "category": "color",
+      "name_ru": "Один акцент",
+      "name_en": "a single color accent",
+      "description_ru": "Одно яркое пятно на нейтральном фоне",
+      "aliases": [],
+      "families": [
+        "v",
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "s",
+        "g",
+        "x"
+      ],
+      "tags": [
+        "a single color accent"
+      ],
+      "caption": "Set a single color accent against neutral tones.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "color.complement",
+      "category": "color",
+      "name_ru": "Дополнительные цвета",
+      "name_en": "complementary colors",
+      "description_ru": "Противоположные цвета усиливают друг друга",
+      "aliases": [],
+      "families": [
+        "t",
+        "x",
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "r",
+        "s",
+        "g",
+        "v"
+      ],
+      "tags": [
+        "complementary colors"
+      ],
+      "caption": "Tie the image together with complementary colors.",
+      "conflicts": [
+        "color.mono"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "color.analog",
+      "category": "color",
+      "name_ru": "Родственные оттенки",
+      "name_en": "analogous hues",
+      "description_ru": "Соседние тона плавно сочетаются",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "analogous hues"
+      ],
+      "caption": "Tie the image together with analogous hues.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "color.silver",
+      "category": "color",
+      "name_ru": "Серебристая",
+      "name_en": "silvery gray tones",
+      "description_ru": "Светлые серые с тонкими переходами",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "silvery gray tones"
+      ],
+      "caption": "Tie the image together with silvery gray tones.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "color.naturalcolor",
+      "category": "color",
+      "name_ru": "Верные цвета",
+      "name_en": "true-to-life colors",
+      "description_ru": "Цвета без заметной тонировки",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "true-to-life colors"
+      ],
+      "caption": "Tie the image together with true-to-life colors.",
+      "conflicts": [
+        "color.mono"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "color.black",
+      "category": "color",
+      "name_ru": "Плотный чёрный",
+      "name_en": "deep blacks",
+      "description_ru": "Насыщенные тёмные участки",
+      "aliases": [],
+      "families": [
+        "r",
+        "v",
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "s",
+        "g",
+        "x"
+      ],
+      "tags": [
+        "deep blacks"
+      ],
+      "caption": "Keep the deepest shadows rich and black.",
+      "conflicts": [
+        "color.lift"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "color.lift",
+      "category": "color",
+      "name_ru": "Приподнятые тени",
+      "name_en": "lifted blacks",
+      "description_ru": "Чёрный смягчён до серого",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "lifted blacks"
+      ],
+      "caption": "Tie the image together with lifted blacks.",
+      "conflicts": [
+        "color.black"
+      ],
+      "validation": "untested"
+    }
+  ]
+}

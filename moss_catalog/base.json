@@ -1,0 +1,330 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "base.photo",
+      "category": "base",
+      "name_ru": "Фотография",
+      "name_en": "natural photography",
+      "description_ru": "Правдоподобные материалы и свет",
+      "aliases": [],
+      "families": [
+        "p"
+      ],
+      "tags": [
+        "natural photography"
+      ],
+      "caption": "Render the scene as a natural photograph.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "base.film",
+      "category": "base",
+      "name_ru": "Кинокадр",
+      "name_en": "cinematic still",
+      "description_ru": "Свет и цвет как в игровом кино",
+      "aliases": [],
+      "families": [
+        "c"
+      ],
+      "tags": [
+        "cinematic still"
+      ],
+      "caption": "Make the scene look like a still from a feature film.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "base.anime",
+      "category": "base",
+      "name_ru": "Аниме",
+      "name_en": "2D anime artwork",
+      "description_ru": "Рисованные формы японской анимации",
+      "aliases": [],
+      "families": [
+        "a"
+      ],
+      "tags": [
+        "2D anime artwork"
+      ],
+      "caption": "Draw the scene as a frame of hand-drawn 2D anime.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "base.comic",
+      "category": "base",
+      "name_ru": "Комикс",
+      "name_en": "comic book illustration",
+      "description_ru": "Графичные формы читаются как отдельная панель",
+      "aliases": [],
+      "families": [
+        "m"
+      ],
+      "tags": [
+        "comic book illustration"
+      ],
+      "caption": "Create the image in the style of comic book illustration.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "base.digital",
+      "category": "base",
+      "name_ru": "Цифровая иллюстрация",
+      "name_en": "digital illustration",
+      "description_ru": "Слои цвета и управляемые края",
+      "aliases": [],
+      "families": [
+        "d"
+      ],
+      "tags": [
+        "digital illustration"
+      ],
+      "caption": "Create a digital illustration of the scene.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "base.paint",
+      "category": "base",
+      "name_ru": "Живопись",
+      "name_en": "traditional painting",
+      "description_ru": "Форму создают мазки краски",
+      "aliases": [],
+      "families": [
+        "t",
+        "x"
+      ],
+      "tags": [
+        "traditional painting"
+      ],
+      "caption": "Give the scene the appearance of a traditional painting.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "base.drawing",
+      "category": "base",
+      "name_ru": "Рисунок",
+      "name_en": "hand drawing",
+      "description_ru": "След инструмента остаётся видимым",
+      "aliases": [],
+      "families": [
+        "r",
+        "x"
+      ],
+      "tags": [
+        "hand drawing"
+      ],
+      "caption": "Draw the scene by hand.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "base.poster",
+      "category": "base",
+      "name_ru": "Плакат",
+      "name_en": "graphic poster design",
+      "description_ru": "Крупные формы читаются издалека",
+      "aliases": [],
+      "families": [
+        "s"
+      ],
+      "tags": [
+        "graphic poster design"
+      ],
+      "caption": "Arrange the scene as a graphic poster.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "base.cg",
+      "category": "base",
+      "name_ru": "Трёхмерная графика",
+      "name_en": "3D rendering",
+      "description_ru": "Объёмные поверхности и пространственный свет",
+      "aliases": [],
+      "families": [
+        "g"
+      ],
+      "tags": [
+        "3D rendering"
+      ],
+      "caption": "Render the scene in three dimensions.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "base.vector",
+      "category": "base",
+      "name_ru": "Вектор",
+      "name_en": "vector illustration",
+      "description_ru": "Чёткие геометрические границы",
+      "aliases": [],
+      "families": [
+        "v"
+      ],
+      "tags": [
+        "vector illustration"
+      ],
+      "caption": "Construct the illustration from clean vector shapes.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "base.surreal",
+      "category": "base",
+      "name_ru": "Сюрреализм",
+      "name_en": "surrealist art",
+      "description_ru": "Нарушение привычной логики пространства",
+      "aliases": [],
+      "families": [
+        "x"
+      ],
+      "tags": [
+        "surrealist art"
+      ],
+      "caption": "Reimagine the scene as a work of surrealist art.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "base.pixel",
+      "category": "base",
+      "name_ru": "Пиксель-арт",
+      "name_en": "pixel art",
+      "description_ru": "Формы из различимых квадратных точек",
+      "aliases": [],
+      "families": [
+        "v"
+      ],
+      "tags": [
+        "pixel art"
+      ],
+      "caption": "Build the scene from individual pixels.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "base.doc",
+      "category": "base",
+      "name_ru": "Документальная съёмка",
+      "name_en": "candid documentary photography",
+      "description_ru": "Впечатление непостановочного снимка",
+      "aliases": [],
+      "families": [
+        "p"
+      ],
+      "tags": [
+        "candid documentary photography"
+      ],
+      "caption": "Capture the scene as a candid documentary photograph.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "base.editorial",
+      "category": "base",
+      "name_ru": "Журнальная съёмка",
+      "name_en": "editorial photography",
+      "description_ru": "Тщательная постановка света и цвета",
+      "aliases": [],
+      "families": [
+        "p"
+      ],
+      "tags": [
+        "editorial photography"
+      ],
+      "caption": "Light and compose the scene for an editorial photograph.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "base.concept",
+      "category": "base",
+      "name_ru": "Концепт-арт",
+      "name_en": "environmental concept art",
+      "description_ru": "Общая форма важнее мелких деталей",
+      "aliases": [],
+      "families": [
+        "d"
+      ],
+      "tags": [
+        "environmental concept art"
+      ],
+      "caption": "Explore the setting through a piece of environmental concept art.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "base.cut",
+      "category": "base",
+      "name_ru": "Коллаж",
+      "name_en": "cut paper collage",
+      "description_ru": "Сцена собрана из вырезанных слоёв",
+      "aliases": [],
+      "families": [
+        "x"
+      ],
+      "tags": [
+        "cut paper collage"
+      ],
+      "caption": "Build up the scene from layers of cut paper.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "base.abstract",
+      "category": "base",
+      "name_ru": "Абстракция",
+      "name_en": "abstract art",
+      "description_ru": "Предметы сведены к ритму пятен",
+      "aliases": [],
+      "families": [
+        "x"
+      ],
+      "tags": [
+        "abstract art"
+      ],
+      "caption": "Reduce the scene to an abstract arrangement of shapes.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "base.iso",
+      "category": "base",
+      "name_ru": "Изометрия",
+      "name_en": "isometric illustration",
+      "description_ru": "Параллельные линии не сходятся вдали",
+      "aliases": [],
+      "families": [
+        "v"
+      ],
+      "tags": [
+        "isometric illustration"
+      ],
+      "caption": "Show the scene in isometric projection.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "base.mini",
+      "category": "base",
+      "name_ru": "Диорама",
+      "name_en": "miniature diorama photography",
+      "description_ru": "Сцена выглядит как макет",
+      "aliases": [],
+      "families": [
+        "g"
+      ],
+      "tags": [
+        "miniature diorama photography"
+      ],
+      "caption": "Photograph the scene as a miniature diorama.",
+      "conflicts": [],
+      "validation": "untested"
+    }
+  ]
+}

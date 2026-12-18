@@ -1,0 +1,139 @@
+{
+  "last_node_id": 3,
+  "last_link_id": 2,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "YP_MOSSStyleBuilder",
+      "pos": [
+        40,
+        160
+      ],
+      "size": [
+        460,
+        350
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "style_prompt",
+          "type": "STRING",
+          "links": [
+            1
+          ]
+        },
+        {
+          "name": "full_prompt",
+          "type": "STRING",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "YP_MOSSStyleBuilder"
+      },
+      "widgets_values": [
+        true,
+        "Теги",
+        "{\"version\": 1, \"items\": [{\"id\": \"base.comic\", \"tags\": [\"comic book illustration\"], \"caption\": \"Create the image in the style of comic book illustration.\"}, {\"id\": \"line.bold\", \"tags\": [\"bold ink outlines\"], \"caption\": \"Trace the silhouettes in bold strokes of ink.\"}, {\"id\": \"hatch.cross\", \"tags\": [\"cross-hatching\"], \"caption\": \"Shadows are rendered with intersecting ink strokes and cross-hatching.\"}, {\"id\": \"shade.cel\", \"tags\": [\"cel shading\"], \"caption\": \"Separate light and shadow into crisp bands of flat color.\"}, {\"id\": \"print.half\", \"tags\": [\"halftone dots\"], \"caption\": \"Vary the size of printed dots to reproduce tonal gradients.\"}, {\"id\": \"print.offset\", \"tags\": [\"vintage offset printing\"], \"caption\": \"Reproduce the look of vintage offset printing.\"}, {\"id\": \"surface.print\", \"tags\": [\"print grain\"], \"caption\": \"Fine variations in ink density give the print a grainy texture.\"}, {\"id\": \"surface.old\", \"tags\": [\"distressed paper texture\"], \"caption\": \"The paper looks worn and creased.\"}, {\"id\": \"color.faded\", \"tags\": [\"faded colors\"], \"caption\": \"Tie the image together with faded colors.\"}], \"locks\": [], \"extra\": \"\", \"name\": \"Винтажный комикс\", \"preset\": \"preset.vintage\"}",
+        "A red tram crossing a bridge in the rain"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "YP_PromptMonitor",
+      "pos": [
+        580,
+        40
+      ],
+      "size": [
+        460,
+        230
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "YP_PromptMonitor"
+      },
+      "widgets_values": [
+        ""
+      ]
+    },
+    {
+      "id": 3,
+      "type": "YP_PromptMonitor",
+      "pos": [
+        580,
+        340
+      ],
+      "size": [
+        460,
+        230
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "YP_PromptMonitor"
+      },
+      "widgets_values": [
+        ""
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "STRING"
+    ],
+    [
+      2,
+      1,
+      1,
+      3,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

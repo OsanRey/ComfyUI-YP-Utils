@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "hatch.cross",
+      "category": "hatch",
+      "name_ru": "Перекрёстная штриховка",
+      "name_en": "cross-hatching",
+      "description_ru": "Сетка пересекающихся штрихов затемняет форму",
+      "aliases": [
+        "штриховка крест-накрест",
+        "ink hatching"
+      ],
+      "families": [
+        "m",
+        "r",
+        "s"
+      ],
+      "tags": [
+        "cross-hatching"
+      ],
+      "caption": "Shadows are rendered with intersecting ink strokes and cross-hatching.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "hatch.parallel",
+      "category": "hatch",
+      "name_ru": "Параллельная",
+      "name_en": "parallel hatching",
+      "description_ru": "Тени из рядов наклонных линий",
+      "aliases": [],
+      "families": [
+        "r",
+        "m",
+        "s"
+      ],
+      "tags": [
+        "parallel hatching"
+      ],
+      "caption": "Build up the shadows with parallel hatching.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "hatch.dots",
+      "category": "hatch",
+      "name_ru": "Точечная",
+      "name_en": "stippling",
+      "description_ru": "Объём создаёт густота отдельных точек",
+      "aliases": [],
+      "families": [
+        "m",
+        "r",
+        "s"
+      ],
+      "tags": [
+        "stippling"
+      ],
+      "caption": "Build up the shadows with stippling.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "hatch.curve",
+      "category": "hatch",
+      "name_ru": "По форме",
+      "name_en": "contour hatching",
+      "description_ru": "Штрихи огибают объём",
+      "aliases": [],
+      "families": [
+        "r",
+        "m",
+        "s"
+      ],
+      "tags": [
+        "contour hatching"
+      ],
+      "caption": "Build up the shadows with contour hatching.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "hatch.scribble",
+      "category": "hatch",
+      "name_ru": "Каракули",
+      "name_en": "scribble shading",
+      "description_ru": "Тени из спутанных линий",
+      "aliases": [],
+      "families": [
+        "r",
+        "m",
+        "s"
+      ],
+      "tags": [
+        "scribble shading"
+      ],
+      "caption": "Build up the shadows with scribble shading.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "hatch.dense",
+      "category": "hatch",
+      "name_ru": "Плотная",
+      "name_en": "dense fine hatching",
+      "description_ru": "В тёмных местах почти нет просветов",
+      "aliases": [],
+      "families": [
+        "m",
+        "r",
+        "s"
+      ],
+      "tags": [
+        "dense fine hatching"
+      ],
+      "caption": "Build up the shadows with dense fine hatching.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "hatch.short",
+      "category": "hatch",
+      "name_ru": "Короткая",
+      "name_en": "short rhythmic strokes",
+      "description_ru": "Ритмичные группы штрихов",
+      "aliases": [],
+      "families": [
+        "m",
+        "r",
+        "s"
+      ],
+      "tags": [
+        "short rhythmic strokes"
+      ],
+      "caption": "Build up the shadows with short rhythmic strokes.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "hatch.white",
+      "category": "hatch",
+      "name_ru": "Световой штрих",
+      "name_en": "white highlights on dark ground",
+      "description_ru": "Свет вырезан из темноты",
+      "aliases": [],
+      "families": [
+        "r",
+        "m",
+        "s"
+      ],
+      "tags": [
+        "white highlights on dark ground"
+      ],
+      "caption": "Build up the shadows with white highlights on dark ground.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "hatch.dash",
+      "category": "hatch",
+      "name_ru": "Пунктирная",
+      "name_en": "dashed hatching",
+      "description_ru": "Штрих прерывается через равные интервалы",
+      "aliases": [],
+      "families": [
+        "m",
+        "r",
+        "s"
+      ],
+      "tags": [
+        "dashed hatching"
+      ],
+      "caption": "Build up the shadows with dashed hatching.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "hatch.radial",
+      "category": "hatch",
+      "name_ru": "Лучевая",
+      "name_en": "radial hatching",
+      "description_ru": "Линии расходятся от центра",
+      "aliases": [],
+      "families": [
+        "m",
+        "r",
+        "s"
+      ],
+      "tags": [
+        "radial hatching"
+      ],
+      "caption": "Build up the shadows with radial hatching.",
+      "conflicts": [],
+      "validation": "untested"
+    }
+  ]
+}

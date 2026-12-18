@@ -8,12 +8,14 @@
 
 # YP Utils
 
+[MOSS Style Builder](examples/MOSS_Style_Builder.md) adds an offline Russian-language style picker with 66 presets and 212 techniques. Connect `full_prompt` to a positive text encoder or use `style_prompt` with String Function +.
+
 Prompt tools, image browsing, resolution controls and workflow utilities for ComfyUI.
 
 ## Highlights
 
 - **Output gallery:** browse folders, select multiple images, drag images between folders and inspect embedded workflow metadata.
-- **Prompt editing:** combine text with reorderable inputs and keep named quality-tag presets with autosave.
+- **Prompt editing** combines reorderable inputs with a searchable quality tag builder.
 - **Latent Canvas:** choose an aspect ratio and target area, enter dimensions manually, swap orientation and preview the resulting canvas.
 - **Signal routing:** share typed values through named channels and control processing branches from one panel.
 - **Generation progress:** a compact progress display with the current executing node, including nodes inside Subgraphs.
@@ -22,7 +24,10 @@ Prompt tools, image browsing, resolution controls and workflow utilities for Com
 
 | Node | Purpose |
 | --- | --- |
-| **Masterpiece Master** | Named tag presets, editable multiline text, autosave and a STRING output. |
+| [Prompt Refiner](examples/Prompt_Refiner.json) | Refine text with a language model and access the result, original input and reasoning separately. |
+| [MOSS Style Builder](examples/MOSS_Style_Builder.md) | Build a style and save the selection in the workflow. |
+| **Masterpiece Master** | 11 quality presets, 11 model examples, 54 detail boosters, 312 tags, individual weights and a shared personal library. |
+| **[Negative Master](examples/Negative_Master.md)** | Compose negative prompts with 10 bases, 61 filters and 234 tags. Route text to the negative text encoder or String Function +. |
 | **String Function +** | Route up to 24 draggable rows to positive and negative prompts. Outputs separate text and optional CLIP conditioning for each. |
 | **Prompt Monitor** | Display text flowing through a workflow. |
 | **Prompt Translator** | Local Russian-to-English translation using OPUS or NLLB on the CPU. |
@@ -54,10 +59,10 @@ PyTorch, NumPy, Pillow and the ComfyUI runtime are supplied by your ComfyUI inst
 ### Named quality presets
 
 1. Add **Masterpiece Master** and connect its `text` output to a prompt input or **String Function +**.
-2. Press **+**, give the preset a name and enter its tags.
-3. Edits save automatically after a short pause. Switch presets in the dropdown.
+2. Open **Конструктор**, choose a preset and edit tags. Expand **Примеры** under **Качество** for model-specific examples.
+3. **Применить** updates the graph. Use **Сохранить как…** to create a personal preset. Overwriting requires confirmation.
 
-The compact toolbar keeps **+** beside the preset selector. Rename, delete and save retry are in **⋯**. When the selector is promoted to a Subgraph, the inner node keeps a local selector synchronized with the outer field in both directions, including nested Subgraphs. Creating, renaming or deleting a preset also updates the outer field.
+Promote `quality_actions` for the toolbar and `quality_preview` for the title and collapsible text. See the [Russian guide](examples/Masterpiece_Master.md).
 
 Presets are shared by nodes in the same installation. The library is created as `masterpiece_master_presets.json`; it is user data and is not included in this repository. Workflows also retain their tag text.
 
@@ -87,6 +92,12 @@ ComfyUI/models/kkTranslator/
 
 Model identifiers: `Helsinki-NLP/opus-mt-ru-en` and `facebook/nllb-200-distilled-600M`.
 Choose the installed model in **Prompt Translator**. Loading is local-only and inference uses the CPU. Blank lines separate paragraphs; overly long paragraphs produce an error rather than being silently truncated. Add generation tags and weights after translation.
+
+## Prompt Refiner and VRAM cleanup
+
+Open the [example workflow](examples/Prompt_Refiner.json), select an installed Generate Text compatible model in Load CLIP and connect it to `llm`. Generation requires ComfyUI with `TextGenerateV2`. Turn off `enabled` to skip model inference and pass through the input with the optional suffix.
+
+Click **Очистить VRAM** on the toolbar or in Conditional Clean VRAM to request model unloading without running the graph. Cleanup waits for the current generation to finish.
 
 ## Notes
 

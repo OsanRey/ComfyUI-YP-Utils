@@ -50,5 +50,50 @@ class MasterpieceTests(unittest.TestCase):
         self.assertIs(m.MasterpieceMaster.VALIDATE_INPUTS('Only on another PC'), True)
         self.assertEqual(m.MasterpieceMaster.RETURN_TYPES, ('STRING',))
 
+class NegativeTests(unittest.TestCase):
+    def test_blank_default_and_portable_text(self):
+        inputs = m.NegativeMaster.INPUT_TYPES()["required"]
+        self.assertEqual(inputs["preset_name"][0][0], "Без негатива")
+        self.assertEqual(inputs["negative_tags"][1]["default"], "")
+        self.assertIs(m.NegativeMaster.VALIDATE_INPUTS("Imported"), True)
+        text = "(blurry:1.15),\nextra fingers, "
+        self.assertEqual(m.NegativeMaster().run("Imported", text), (text,))
+        self.assertEqual(m.NegativeMaster().run("Без негатива", ""), ("",))
+
+    def test_isolated_negative_routes(self):
+        import asyncio
+        from types import SimpleNamespace
+        from unittest.mock import patch
+
+        async def exercise(folder):
+            positive, negative = Path(folder)/"pos.json", Path(folder)/"neg.json"
+            routes = m.web.RouteTableDef()
+            with patch.object(m, "PRESETS_FILE", positive), patch.object(m, "NEGATIVE_FILE", negative):
+                m.register_masterpiece_routes(SimpleNamespace(routes=routes))
+                handlers = {(r.method,r.path):r.handler for r in routes}
+                get = handlers["GET","/yp-utils/negative-presets"]
+                edit = handlers["POST","/yp-utils/negative-presets"]
+                async def post(**data):
+                    async def payload():
+                        return data
+                    return await edit(SimpleNamespace(json=payload))
+                self.assertEqual(m.json.loads((await get(None)).text)["presets"], [])
+                self.assertFalse(negative.exists())
+                response = await post(action="create",name="Базовый",text="extra fingers")
+                key = m.json.loads(response.text)["selected_id"]
+                self.assertEqual(m.NegativeMaster.INPUT_TYPES()["required"]["preset_name"][0], ["Без негатива","Базовый"])
+                await post(action="rename",id=key,name="Hands")
+                await post(action="update",id=key,text="bad hands")
+                self.assertEqual(m.json.loads((await get(None)).text)["presets"],[dict(id=key,name="Hands",text="bad hands")])
+                self.assertEqual((await post(action="create",name="Без негатива",text="")).status,400)
+                self.assertEqual((await post(action="delete",id=key)).status,200)
+                self.assertEqual(m.read_presets(negative,negative=True),[])
+                self.assertFalse(positive.exists())
+                response = await handlers["GET","/yp-utils/masterpiece-presets"](None)
+                self.assertEqual(m.json.loads(response.text)["presets"][0]["text"],m.DEFAULT_TAGS)
+        with tempfile.TemporaryDirectory() as folder:
+            asyncio.run(exercise(folder))
+
+
 if __name__ == '__main__':
     unittest.main()

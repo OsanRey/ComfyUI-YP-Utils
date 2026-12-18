@@ -1,0 +1,341 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "frame.close",
+      "category": "frame",
+      "name_ru": "Крупный план",
+      "name_en": "close-up framing",
+      "description_ru": "Малая часть сцены занимает кадр",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "close-up framing"
+      ],
+      "caption": "Compose the image with close-up framing.",
+      "conflicts": [
+        "frame.wide"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "frame.wide",
+      "category": "frame",
+      "name_ru": "Общий план",
+      "name_en": "wide establishing shot",
+      "description_ru": "Видно окружение целиком",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "wide establishing shot"
+      ],
+      "caption": "Compose the image with wide establishing shot.",
+      "conflicts": [
+        "frame.close"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "frame.sym",
+      "category": "frame",
+      "name_ru": "Симметрия",
+      "name_en": "symmetrical composition",
+      "description_ru": "Баланс по обе стороны оси",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "symmetrical composition"
+      ],
+      "caption": "Balance the composition around a central axis.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "frame.lowangle",
+      "category": "frame",
+      "name_ru": "Снизу",
+      "name_en": "low camera angle",
+      "description_ru": "Взгляд снизу вверх",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "low camera angle"
+      ],
+      "caption": "Compose the image with low camera angle.",
+      "conflicts": [
+        "frame.top"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "frame.top",
+      "category": "frame",
+      "name_ru": "Сверху",
+      "name_en": "overhead view",
+      "description_ru": "Взгляд вертикально вниз",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "overhead view"
+      ],
+      "caption": "Compose the image with overhead view.",
+      "conflicts": [
+        "frame.lowangle"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "frame.thirds",
+      "category": "frame",
+      "name_ru": "Правило третей",
+      "name_en": "rule-of-thirds composition",
+      "description_ru": "Акценты на пересечениях третей",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "rule-of-thirds composition"
+      ],
+      "caption": "Place the main accents along the thirds of the frame.",
+      "conflicts": [
+        "frame.center"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "frame.negative",
+      "category": "frame",
+      "name_ru": "Свободное место",
+      "name_en": "generous negative space",
+      "description_ru": "Крупный пустой участок уравновешивает форму",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "generous negative space"
+      ],
+      "caption": "Compose the image with generous negative space.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "frame.diagonal",
+      "category": "frame",
+      "name_ru": "Диагональ",
+      "name_en": "diagonal composition",
+      "description_ru": "Наклонные оси создают движение",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "diagonal composition"
+      ],
+      "caption": "Arrange the main shapes along a diagonal.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "frame.center",
+      "category": "frame",
+      "name_ru": "По центру",
+      "name_en": "centered framing",
+      "description_ru": "Главный акцент в середине",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "centered framing"
+      ],
+      "caption": "Compose the image with centered framing.",
+      "conflicts": [
+        "frame.thirds"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "frame.layers",
+      "category": "frame",
+      "name_ru": "Несколько планов",
+      "name_en": "layered depth",
+      "description_ru": "Передний и дальний планы хорошо отделены",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "layered depth"
+      ],
+      "caption": "Compose the image with layered depth.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "frame.dutch",
+      "category": "frame",
+      "name_ru": "Наклон горизонта",
+      "name_en": "Dutch angle",
+      "description_ru": "Кадр намеренно завален",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "Dutch angle"
+      ],
+      "caption": "Compose the image with Dutch angle.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "frame.edge",
+      "category": "frame",
+      "name_ru": "Навылет",
+      "name_en": "edge-to-edge framing",
+      "description_ru": "Формы обрезаны границей кадра",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "a",
+        "m",
+        "d",
+        "t",
+        "r",
+        "s",
+        "g",
+        "v",
+        "x"
+      ],
+      "tags": [
+        "edge-to-edge framing"
+      ],
+      "caption": "Compose the image with edge-to-edge framing.",
+      "conflicts": [],
+      "validation": "untested"
+    }
+  ]
+}

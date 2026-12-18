@@ -1,0 +1,346 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "surface.film",
+      "category": "surface",
+      "name_ru": "Плёночное зерно",
+      "name_en": "subtle analog film grain",
+      "description_ru": "Случайные крупинки в фотослое",
+      "aliases": [
+        "шум пленки"
+      ],
+      "families": [
+        "c",
+        "p"
+      ],
+      "tags": [
+        "subtle analog film grain"
+      ],
+      "caption": "A subtle layer of analog film grain runs through the image.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "surface.print",
+      "category": "surface",
+      "name_ru": "Печатное зерно",
+      "name_en": "print grain",
+      "description_ru": "Неоднородная плотность краски в оттиске",
+      "aliases": [],
+      "families": [
+        "m",
+        "s"
+      ],
+      "tags": [
+        "print grain"
+      ],
+      "caption": "Fine variations in ink density give the print a grainy texture.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "surface.paper",
+      "category": "surface",
+      "name_ru": "Акварельная бумага",
+      "name_en": "textured watercolor paper",
+      "description_ru": "Рельеф волокон виден под краской",
+      "aliases": [],
+      "families": [
+        "t",
+        "d"
+      ],
+      "tags": [
+        "textured watercolor paper"
+      ],
+      "caption": "The grain of watercolor paper shows through the paint.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "surface.old",
+      "category": "surface",
+      "name_ru": "Потёртая бумага",
+      "name_en": "distressed paper texture",
+      "description_ru": "Сгибы и износ старого листа",
+      "aliases": [],
+      "families": [
+        "m",
+        "s"
+      ],
+      "tags": [
+        "distressed paper texture"
+      ],
+      "caption": "The paper looks worn and creased.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "surface.canvas",
+      "category": "surface",
+      "name_ru": "Холст",
+      "name_en": "visible canvas weave",
+      "description_ru": "Сетка переплетённых нитей",
+      "aliases": [],
+      "families": [
+        "t"
+      ],
+      "tags": [
+        "visible canvas weave"
+      ],
+      "caption": "Let the weave of the canvas show through the brushwork.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "surface.noise",
+      "category": "surface",
+      "name_ru": "Цифровой шум",
+      "name_en": "fine digital noise",
+      "description_ru": "Мелкая случайная рябь пикселей",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "d",
+        "g"
+      ],
+      "tags": [
+        "fine digital noise"
+      ],
+      "caption": "Give the surface the texture of fine digital noise.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "surface.dust",
+      "category": "surface",
+      "name_ru": "Пыль на плёнке",
+      "name_en": "film dust specks",
+      "description_ru": "Светлые точки старого скана",
+      "aliases": [],
+      "families": [
+        "p"
+      ],
+      "tags": [
+        "film dust specks"
+      ],
+      "caption": "Give the surface the texture of film dust specks.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "surface.scratch",
+      "category": "surface",
+      "name_ru": "Царапины",
+      "name_en": "fine emulsion scratches",
+      "description_ru": "Узкие полосы на фотослое",
+      "aliases": [],
+      "families": [
+        "p",
+        "c"
+      ],
+      "tags": [
+        "fine emulsion scratches"
+      ],
+      "caption": "Give the surface the texture of fine emulsion scratches.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "surface.fiber",
+      "category": "surface",
+      "name_ru": "Волокна",
+      "name_en": "raw paper fibers",
+      "description_ru": "Заметны отдельные волокна листа",
+      "aliases": [],
+      "families": [
+        "r",
+        "s",
+        "x"
+      ],
+      "tags": [
+        "raw paper fibers"
+      ],
+      "caption": "Give the surface the texture of raw paper fibers.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "surface.impasto",
+      "category": "surface",
+      "name_ru": "Рельеф мазков",
+      "name_en": "thick impasto ridges",
+      "description_ru": "Краска выступает над холстом",
+      "aliases": [],
+      "families": [
+        "t"
+      ],
+      "tags": [
+        "thick impasto ridges"
+      ],
+      "caption": "Give the surface the texture of thick impasto ridges.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "surface.cracks",
+      "category": "surface",
+      "name_ru": "Кракелюр",
+      "name_en": "fine paint crackle",
+      "description_ru": "Сетка трещинок старой краски",
+      "aliases": [],
+      "families": [
+        "t"
+      ],
+      "tags": [
+        "fine paint crackle"
+      ],
+      "caption": "Give the surface the texture of fine paint crackle.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "surface.granule",
+      "category": "surface",
+      "name_ru": "Грануляция",
+      "name_en": "pigment granulation",
+      "description_ru": "Пигмент собирается в углублениях",
+      "aliases": [],
+      "families": [
+        "t"
+      ],
+      "tags": [
+        "pigment granulation"
+      ],
+      "caption": "Fine pigment settles into the grain of the paper.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "surface.pool",
+      "category": "surface",
+      "name_ru": "Скопления краски",
+      "name_en": "uneven color pooling",
+      "description_ru": "Тёмные кромки высохших лужиц",
+      "aliases": [],
+      "families": [
+        "t"
+      ],
+      "tags": [
+        "uneven color pooling"
+      ],
+      "caption": "Allow pigment to collect at the edges of drying washes.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "surface.tooth",
+      "category": "surface",
+      "name_ru": "Зерно бумаги",
+      "name_en": "coarse paper tooth",
+      "description_ru": "Белые точки в сухом штрихе",
+      "aliases": [],
+      "families": [
+        "t",
+        "r"
+      ],
+      "tags": [
+        "coarse paper tooth"
+      ],
+      "caption": "Give the surface the texture of coarse paper tooth.",
+      "conflicts": [
+        "surface.smooth"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "surface.smooth",
+      "category": "surface",
+      "name_ru": "Гладкая бумага",
+      "name_en": "smooth coated paper",
+      "description_ru": "Почти нет следов волокон",
+      "aliases": [],
+      "families": [
+        "s"
+      ],
+      "tags": [
+        "smooth coated paper"
+      ],
+      "caption": "Give the surface the texture of smooth coated paper.",
+      "conflicts": [
+        "surface.tooth"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "surface.vhs",
+      "category": "surface",
+      "name_ru": "Аналоговое видео",
+      "name_en": "VHS scan lines",
+      "description_ru": "Горизонтальные полосы старого экрана",
+      "aliases": [],
+      "families": [
+        "a"
+      ],
+      "tags": [
+        "VHS scan lines"
+      ],
+      "caption": "Give the surface the texture of VHS scan lines.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "surface.woven",
+      "category": "surface",
+      "name_ru": "Тканое полотно",
+      "name_en": "woven textile texture",
+      "description_ru": "Мягкая поверхность с рядами нитей",
+      "aliases": [],
+      "families": [
+        "x"
+      ],
+      "tags": [
+        "woven textile texture"
+      ],
+      "caption": "Give the surface the texture of woven textile texture.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "surface.torn",
+      "category": "surface",
+      "name_ru": "Рваный край",
+      "name_en": "torn paper edges",
+      "description_ru": "Белая бахрома по краям слоёв",
+      "aliases": [],
+      "families": [
+        "x"
+      ],
+      "tags": [
+        "torn paper edges"
+      ],
+      "caption": "Give the surface the texture of torn paper edges.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "surface.finger",
+      "category": "surface",
+      "name_ru": "Отпечатки",
+      "name_en": "fingerprint impressions",
+      "description_ru": "Следы пальцев на мягком материале",
+      "aliases": [],
+      "families": [
+        "g",
+        "x"
+      ],
+      "tags": [
+        "fingerprint impressions"
+      ],
+      "caption": "Give the surface the texture of fingerprint impressions.",
+      "conflicts": [],
+      "validation": "untested"
+    }
+  ]
+}

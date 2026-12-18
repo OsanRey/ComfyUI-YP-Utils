@@ -1,0 +1,126 @@
+{
+  "1": {
+    "class_type": "YP_MOSSStyleBuilder",
+    "inputs": {
+      "enabled": true,
+      "format": "Теги",
+      "style_config": "{\"version\": 1, \"items\": [{\"id\": \"base.comic\", \"tags\": [\"comic book illustration\"], \"caption\": \"Create the image in the style of comic book illustration.\"}, {\"id\": \"line.bold\", \"tags\": [\"bold ink outlines\"], \"caption\": \"Trace the silhouettes in bold strokes of ink.\"}, {\"id\": \"hatch.cross\", \"tags\": [\"cross-hatching\"], \"caption\": \"Shadows are rendered with intersecting ink strokes and cross-hatching.\"}, {\"id\": \"shade.cel\", \"tags\": [\"cel shading\"], \"caption\": \"Separate light and shadow into crisp bands of flat color.\"}, {\"id\": \"print.half\", \"tags\": [\"halftone dots\"], \"caption\": \"Vary the size of printed dots to reproduce tonal gradients.\"}, {\"id\": \"print.offset\", \"tags\": [\"vintage offset printing\"], \"caption\": \"Reproduce the look of vintage offset printing.\"}, {\"id\": \"surface.print\", \"tags\": [\"print grain\"], \"caption\": \"Fine variations in ink density give the print a grainy texture.\"}, {\"id\": \"surface.old\", \"tags\": [\"distressed paper texture\"], \"caption\": \"The paper looks worn and creased.\"}, {\"id\": \"color.faded\", \"tags\": [\"faded colors\"], \"caption\": \"Tie the image together with faded colors.\"}], \"locks\": [], \"extra\": \"\", \"name\": \"Винтажный комикс\", \"preset\": \"preset.vintage\"}",
+      "base_prompt": "A red tram crossing a bridge in the rain"
+    }
+  },
+  "2": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "moss_image_sft_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "3": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3.5_9b_int8_convrot.safetensors",
+      "type": "moss_image",
+      "device": "default"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "flux2-vae_small.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "SkipLayerGuidanceDiTSimple",
+    "inputs": {
+      "model": [
+        "2",
+        0
+      ],
+      "double_layers": "",
+      "single_layers": "22",
+      "start_percent": 0.0,
+      "end_percent": 0.5
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "3",
+        0
+      ],
+      "text": [
+        "1",
+        1
+      ]
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "3",
+        0
+      ],
+      "text": ""
+    }
+  },
+  "8": {
+    "class_type": "EmptyFlux2LatentImage",
+    "inputs": {
+      "width": 640,
+      "height": 640,
+      "batch_size": 1
+    }
+  },
+  "9": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "5",
+        0
+      ],
+      "seed": 42,
+      "steps": 20,
+      "cfg": 2.5,
+      "sampler_name": "er_sde",
+      "scheduler": "simple",
+      "positive": [
+        "6",
+        0
+      ],
+      "negative": [
+        "7",
+        0
+      ],
+      "latent_image": [
+        "8",
+        0
+      ],
+      "denoise": 1.0
+    }
+  },
+  "10": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "9",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ]
+    }
+  },
+  "11": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "10",
+        0
+      ],
+      "filename_prefix": "MOSS_Style_AB"
+    }
+  }
+}

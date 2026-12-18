@@ -1,0 +1,368 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "medium.oil",
+      "category": "medium",
+      "name_ru": "Масло",
+      "name_en": "oil paint",
+      "description_ru": "Глубокий цвет с плавными переходами",
+      "aliases": [],
+      "families": [
+        "t"
+      ],
+      "tags": [
+        "oil paint"
+      ],
+      "caption": "Build up the forms in layers of oil paint.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "medium.water",
+      "category": "medium",
+      "name_ru": "Акварель",
+      "name_en": "transparent watercolor washes",
+      "description_ru": "Бумага просвечивает через цвет",
+      "aliases": [],
+      "families": [
+        "t",
+        "m",
+        "x"
+      ],
+      "tags": [
+        "transparent watercolor washes"
+      ],
+      "caption": "Let the paper show through transparent washes of watercolor.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "medium.ink",
+      "category": "medium",
+      "name_ru": "Тушь",
+      "name_en": "black ink drawing",
+      "description_ru": "Контрастные следы пера или кисти",
+      "aliases": [],
+      "families": [
+        "t",
+        "m",
+        "r",
+        "x"
+      ],
+      "tags": [
+        "black ink drawing"
+      ],
+      "caption": "Work with black ink drawing.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "medium.pencil",
+      "category": "medium",
+      "name_ru": "Графит",
+      "name_en": "graphite pencil",
+      "description_ru": "Мягкий серый след с разным нажимом",
+      "aliases": [],
+      "families": [
+        "r"
+      ],
+      "tags": [
+        "graphite pencil"
+      ],
+      "caption": "Work with graphite pencil.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "medium.clay",
+      "category": "medium",
+      "name_ru": "Пластилин",
+      "name_en": "hand-shaped clay",
+      "description_ru": "Слегка неровная лепная поверхность",
+      "aliases": [],
+      "families": [
+        "g",
+        "x"
+      ],
+      "tags": [
+        "hand-shaped clay"
+      ],
+      "caption": "Work with hand-shaped clay.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "medium.gouache",
+      "category": "medium",
+      "name_ru": "Гуашь",
+      "name_en": "opaque gouache",
+      "description_ru": "Плотное матовое покрытие",
+      "aliases": [],
+      "families": [
+        "t"
+      ],
+      "tags": [
+        "opaque gouache"
+      ],
+      "caption": "Work with opaque gouache.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "medium.acrylic",
+      "category": "medium",
+      "name_ru": "Акрил",
+      "name_en": "acrylic paint",
+      "description_ru": "Яркие перекрывающие слои",
+      "aliases": [],
+      "families": [
+        "t"
+      ],
+      "tags": [
+        "acrylic paint"
+      ],
+      "caption": "Work with acrylic paint.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "medium.pastel",
+      "category": "medium",
+      "name_ru": "Пастель",
+      "name_en": "soft pastel sticks",
+      "description_ru": "Бархатистые переходы сухого пигмента",
+      "aliases": [],
+      "families": [
+        "t"
+      ],
+      "tags": [
+        "soft pastel sticks"
+      ],
+      "caption": "Work with soft pastel sticks.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "medium.coal",
+      "category": "medium",
+      "name_ru": "Уголь",
+      "name_en": "willow charcoal",
+      "description_ru": "Глубокий рыхлый чёрный след",
+      "aliases": [],
+      "families": [
+        "r"
+      ],
+      "tags": [
+        "willow charcoal"
+      ],
+      "caption": "Work with willow charcoal.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "medium.etch",
+      "category": "medium",
+      "name_ru": "Офорт",
+      "name_en": "etched copperplate lines",
+      "description_ru": "Тонкие бороздки с чернилами",
+      "aliases": [],
+      "families": [
+        "r"
+      ],
+      "tags": [
+        "etched copperplate lines"
+      ],
+      "caption": "Work with etched copperplate lines.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "medium.wood",
+      "category": "medium",
+      "name_ru": "Ксилография",
+      "name_en": "woodblock carving",
+      "description_ru": "Резкие выемки на тёмном фоне",
+      "aliases": [],
+      "families": [
+        "r"
+      ],
+      "tags": [
+        "woodblock carving"
+      ],
+      "caption": "Work with woodblock carving.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "medium.marker",
+      "category": "medium",
+      "name_ru": "Маркер",
+      "name_en": "alcohol markers",
+      "description_ru": "Полосы прозрачного цвета перекрываются",
+      "aliases": [],
+      "families": [
+        "a"
+      ],
+      "tags": [
+        "alcohol markers"
+      ],
+      "caption": "Work with alcohol markers.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "medium.chalk",
+      "category": "medium",
+      "name_ru": "Мел",
+      "name_en": "colored chalk",
+      "description_ru": "Пыльный штрих с просветами",
+      "aliases": [],
+      "families": [
+        "x"
+      ],
+      "tags": [
+        "colored chalk"
+      ],
+      "caption": "Work with colored chalk.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "medium.wax",
+      "category": "medium",
+      "name_ru": "Восковой мелок",
+      "name_en": "wax crayons",
+      "description_ru": "Жирный след поверх зерна листа",
+      "aliases": [],
+      "families": [
+        "x"
+      ],
+      "tags": [
+        "wax crayons"
+      ],
+      "caption": "Work with wax crayons.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "medium.knife",
+      "category": "medium",
+      "name_ru": "Мастихин",
+      "name_en": "palette knife strokes",
+      "description_ru": "Плоские гребни густой краски",
+      "aliases": [],
+      "families": [
+        "t"
+      ],
+      "tags": [
+        "palette knife strokes"
+      ],
+      "caption": "Work with palette knife strokes.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "medium.glaze",
+      "category": "medium",
+      "name_ru": "Лессировка",
+      "name_en": "translucent paint glazes",
+      "description_ru": "Глубина из прозрачных слоёв",
+      "aliases": [],
+      "families": [
+        "t"
+      ],
+      "tags": [
+        "translucent paint glazes"
+      ],
+      "caption": "Work with translucent paint glazes.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "medium.dry",
+      "category": "medium",
+      "name_ru": "Сухая кисть",
+      "name_en": "dry brush strokes",
+      "description_ru": "Щетинки оставляют прерывистый след",
+      "aliases": [],
+      "families": [
+        "r"
+      ],
+      "tags": [
+        "dry brush strokes"
+      ],
+      "caption": "Work with dry brush strokes.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "medium.wet",
+      "category": "medium",
+      "name_ru": "По мокрому",
+      "name_en": "wet-on-wet painting",
+      "description_ru": "Краски свободно перетекают друг в друга",
+      "aliases": [],
+      "families": [
+        "t"
+      ],
+      "tags": [
+        "wet-on-wet painting"
+      ],
+      "caption": "Work with wet-on-wet painting.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "medium.gold",
+      "category": "medium",
+      "name_ru": "Поталь",
+      "name_en": "gold leaf accents",
+      "description_ru": "Блики плоского листового золота",
+      "aliases": [],
+      "families": [
+        "x"
+      ],
+      "tags": [
+        "gold leaf accents"
+      ],
+      "caption": "Work with gold leaf accents.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "medium.mosaic",
+      "category": "medium",
+      "name_ru": "Мозаика",
+      "name_en": "mosaic tiles",
+      "description_ru": "Маленькие фрагменты с видимыми швами",
+      "aliases": [],
+      "families": [
+        "x"
+      ],
+      "tags": [
+        "mosaic tiles"
+      ],
+      "caption": "Work with mosaic tiles.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "medium.fabric",
+      "category": "medium",
+      "name_ru": "Аппликация",
+      "name_en": "layered fabric appliqué",
+      "description_ru": "Материя накладывается кусочками",
+      "aliases": [],
+      "families": [
+        "x"
+      ],
+      "tags": [
+        "layered fabric appliqué"
+      ],
+      "caption": "Work with layered fabric appliqué.",
+      "conflicts": [],
+      "validation": "untested"
+    }
+  ]
+}

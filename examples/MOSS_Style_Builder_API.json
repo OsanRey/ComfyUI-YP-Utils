@@ -1,0 +1,43 @@
+{
+  "1": {
+    "class_type": "YP_MOSSStyleBuilder",
+    "inputs": {
+      "enabled": true,
+      "format": "Теги",
+      "style_config": "{\"version\": 1, \"items\": [{\"id\": \"base.comic\", \"tags\": [\"comic book illustration\"], \"caption\": \"Create the image in the style of comic book illustration.\"}, {\"id\": \"line.bold\", \"tags\": [\"bold ink outlines\"], \"caption\": \"Trace the silhouettes in bold strokes of ink.\"}, {\"id\": \"hatch.cross\", \"tags\": [\"cross-hatching\"], \"caption\": \"Shadows are rendered with intersecting ink strokes and cross-hatching.\"}, {\"id\": \"shade.cel\", \"tags\": [\"cel shading\"], \"caption\": \"Separate light and shadow into crisp bands of flat color.\"}, {\"id\": \"print.half\", \"tags\": [\"halftone dots\"], \"caption\": \"Vary the size of printed dots to reproduce tonal gradients.\"}, {\"id\": \"print.offset\", \"tags\": [\"vintage offset printing\"], \"caption\": \"Reproduce the look of vintage offset printing.\"}, {\"id\": \"surface.print\", \"tags\": [\"print grain\"], \"caption\": \"Fine variations in ink density give the print a grainy texture.\"}, {\"id\": \"surface.old\", \"tags\": [\"distressed paper texture\"], \"caption\": \"The paper looks worn and creased.\"}, {\"id\": \"color.faded\", \"tags\": [\"faded colors\"], \"caption\": \"Tie the image together with faded colors.\"}], \"locks\": [], \"extra\": \"\", \"name\": \"Винтажный комикс\", \"preset\": \"preset.vintage\"}",
+      "base_prompt": "A red tram crossing a bridge in the rain"
+    }
+  },
+  "2": {
+    "class_type": "YP_StringFunctionPlus",
+    "inputs": {
+      "prompt_count": 2,
+      "separator": "comma",
+      "prompt_1": "A red tram crossing a bridge in the rain",
+      "prompt_2": [
+        "1",
+        0
+      ]
+    }
+  },
+  "3": {
+    "class_type": "YP_PromptMonitor",
+    "inputs": {
+      "final_prompt": "",
+      "text": [
+        "2",
+        0
+      ]
+    }
+  },
+  "4": {
+    "class_type": "YP_PromptMonitor",
+    "inputs": {
+      "final_prompt": "",
+      "text": [
+        "1",
+        1
+      ]
+    }
+  }
+}

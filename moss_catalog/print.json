@@ -1,0 +1,287 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "print.half",
+      "category": "print",
+      "name_ru": "Печатные точки",
+      "name_en": "halftone dots",
+      "description_ru": "Регулярные точки меняют размер в тенях",
+      "aliases": [
+        "растр",
+        "полутон"
+      ],
+      "families": [
+        "m",
+        "s"
+      ],
+      "tags": [
+        "halftone dots"
+      ],
+      "caption": "Vary the size of printed dots to reproduce tonal gradients.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "print.offset",
+      "category": "print",
+      "name_ru": "Винтажный офсет",
+      "name_en": "vintage offset printing",
+      "description_ru": "Многослойный цвет старых тиражей",
+      "aliases": [],
+      "families": [
+        "m"
+      ],
+      "tags": [
+        "vintage offset printing"
+      ],
+      "caption": "Reproduce the look of vintage offset printing.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "print.screen",
+      "category": "print",
+      "name_ru": "Манга-растр",
+      "name_en": "screentone patterns",
+      "description_ru": "Готовые узоры заменяют серые заливки",
+      "aliases": [],
+      "families": [
+        "m"
+      ],
+      "tags": [
+        "screentone patterns"
+      ],
+      "caption": "Reproduce the look of screentone patterns.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "print.riso",
+      "category": "print",
+      "name_ru": "Ризография",
+      "name_en": "risograph printing",
+      "description_ru": "Полупрозрачные слои ярких чернил",
+      "aliases": [],
+      "families": [
+        "s"
+      ],
+      "tags": [
+        "risograph printing"
+      ],
+      "caption": "Reproduce the look of risograph printing.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "print.silk",
+      "category": "print",
+      "name_ru": "Шелкография",
+      "name_en": "screen printing",
+      "description_ru": "Плотные слои трафаретной краски",
+      "aliases": [],
+      "families": [
+        "s"
+      ],
+      "tags": [
+        "screen printing"
+      ],
+      "caption": "Reproduce the look of screen printing.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "print.shift",
+      "category": "print",
+      "name_ru": "Сдвиг красок",
+      "name_en": "ink misregistration",
+      "description_ru": "Цветные края не совпадают",
+      "aliases": [
+        "несовмещение"
+      ],
+      "families": [
+        "s"
+      ],
+      "tags": [
+        "ink misregistration"
+      ],
+      "caption": "Reproduce the look of ink misregistration.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "print.bleed",
+      "category": "print",
+      "name_ru": "Растекание чернил",
+      "name_en": "ink bleed",
+      "description_ru": "Краска выходит за край линии",
+      "aliases": [],
+      "families": [
+        "s"
+      ],
+      "tags": [
+        "ink bleed"
+      ],
+      "caption": "Reproduce the look of ink bleed.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "print.news",
+      "category": "print",
+      "name_ru": "Газетная печать",
+      "name_en": "newsprint reproduction",
+      "description_ru": "Рыхлый малоконтрастный оттиск",
+      "aliases": [],
+      "families": [
+        "s"
+      ],
+      "tags": [
+        "newsprint reproduction"
+      ],
+      "caption": "Reproduce the look of newsprint reproduction.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "print.duo",
+      "category": "print",
+      "name_ru": "Две краски",
+      "name_en": "duotone printing",
+      "description_ru": "Тени и свет напечатаны разными красками",
+      "aliases": [],
+      "families": [
+        "s"
+      ],
+      "tags": [
+        "duotone printing"
+      ],
+      "caption": "Reproduce the look of duotone printing.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "print.cmyk",
+      "category": "print",
+      "name_ru": "Цветоделение",
+      "name_en": "CMYK rosettes",
+      "description_ru": "Цветные точки образуют розетки",
+      "aliases": [],
+      "families": [
+        "s"
+      ],
+      "tags": [
+        "CMYK rosettes"
+      ],
+      "caption": "Reproduce the look of CMYK rosettes.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "print.press",
+      "category": "print",
+      "name_ru": "Высокая печать",
+      "name_en": "letterpress impressions",
+      "description_ru": "Вдавленные края оттиска",
+      "aliases": [],
+      "families": [
+        "m",
+        "s"
+      ],
+      "tags": [
+        "letterpress impressions"
+      ],
+      "caption": "Reproduce the look of letterpress impressions.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "print.litho",
+      "category": "print",
+      "name_ru": "Литография",
+      "name_en": "stone lithography",
+      "description_ru": "Мягкие зернистые полутона камня",
+      "aliases": [],
+      "families": [
+        "m",
+        "s"
+      ],
+      "tags": [
+        "stone lithography"
+      ],
+      "caption": "Reproduce the look of stone lithography.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "print.cyan",
+      "category": "print",
+      "name_ru": "Цианотипия",
+      "name_en": "cyanotype printing",
+      "description_ru": "Насыщенный синий с белыми просветами",
+      "aliases": [],
+      "families": [
+        "s"
+      ],
+      "tags": [
+        "cyanotype printing"
+      ],
+      "caption": "Reproduce the look of cyanotype printing.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "print.stamp",
+      "category": "print",
+      "name_ru": "Штамп",
+      "name_en": "rubber stamp impressions",
+      "description_ru": "Неравномерно прокрашенные пятна",
+      "aliases": [],
+      "families": [
+        "m",
+        "s"
+      ],
+      "tags": [
+        "rubber stamp impressions"
+      ],
+      "caption": "Reproduce the look of rubber stamp impressions.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "print.xerox",
+      "category": "print",
+      "name_ru": "Ксерокопия",
+      "name_en": "high contrast photocopy",
+      "description_ru": "Провалы чёрного и пыль тонера",
+      "aliases": [],
+      "families": [
+        "m",
+        "s"
+      ],
+      "tags": [
+        "high contrast photocopy"
+      ],
+      "caption": "Reproduce the look of high contrast photocopy.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "print.foil",
+      "category": "print",
+      "name_ru": "Фольгирование",
+      "name_en": "metallic foil stamping",
+      "description_ru": "Металлические участки ловят свет",
+      "aliases": [],
+      "families": [
+        "v"
+      ],
+      "tags": [
+        "metallic foil stamping"
+      ],
+      "caption": "Reproduce the look of metallic foil stamping.",
+      "conflicts": [],
+      "validation": "untested"
+    }
+  ]
+}

@@ -1,0 +1,1002 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "preset.portrait",
+      "family": "p",
+      "name_ru": "Естественный портрет",
+      "name_en": "Natural portrait",
+      "description_ru": "Мягкий объём и расфокус",
+      "items": [
+        "base.photo",
+        "light.side",
+        "optics.bokeh",
+        "finish.skin"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.cinema",
+      "family": "c",
+      "name_ru": "Кинематографичная плёнка",
+      "name_en": "Film still",
+      "description_ru": "Сдержанные цвета и ореолы у света",
+      "items": [
+        "base.film",
+        "surface.film",
+        "color.muted",
+        "light.side",
+        "optics.halo",
+        "finish.natural"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.noir",
+      "family": "c",
+      "name_ru": "Нуар",
+      "name_en": "Noir",
+      "description_ru": "Глубокие чёрные тени и напряжение",
+      "items": [
+        "base.film",
+        "color.mono",
+        "light.drama",
+        "mood.tense"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.classic",
+      "family": "a",
+      "name_ru": "Классическое аниме",
+      "name_en": "Classic anime",
+      "description_ru": "Чистые линии и чёткие тени",
+      "items": [
+        "base.anime",
+        "line.clean",
+        "shade.cel",
+        "color.bright"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.manga",
+      "family": "m",
+      "name_ru": "Чёрно-белая манга",
+      "name_en": "Monochrome manga",
+      "description_ru": "Тонкое перо и растровые тени",
+      "items": [
+        "base.comic",
+        "line.thin",
+        "print.screen",
+        "color.mono"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.vintage",
+      "family": "m",
+      "name_ru": "Винтажный комикс",
+      "name_en": "Vintage comic",
+      "description_ru": "Печатные точки на потёртой бумаге",
+      "items": [
+        "base.comic",
+        "line.bold",
+        "hatch.cross",
+        "shade.cel",
+        "print.half",
+        "print.offset",
+        "surface.print",
+        "surface.old",
+        "color.faded"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.fantasy",
+      "family": "d",
+      "name_ru": "Тёмное фэнтези",
+      "name_en": "Dark fantasy",
+      "description_ru": "Холодные блики в глубоких тенях",
+      "items": [
+        "base.digital",
+        "color.cool",
+        "light.drama",
+        "finish.fine",
+        "mood.tense"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.wash",
+      "family": "t",
+      "name_ru": "Тушь и акварель",
+      "name_en": "Ink and watercolor",
+      "description_ru": "Тонкая линия под прозрачным цветом",
+      "items": [
+        "base.paint",
+        "medium.water",
+        "medium.ink",
+        "line.thin",
+        "surface.paper",
+        "surface.granule",
+        "surface.pool"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.oil",
+      "family": "t",
+      "name_ru": "Масляная живопись",
+      "name_en": "Oil painting",
+      "description_ru": "Мягкие тени на тёплом холсте",
+      "items": [
+        "base.paint",
+        "medium.oil",
+        "shade.soft",
+        "surface.canvas",
+        "color.warm"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.graphite",
+      "family": "r",
+      "name_ru": "Графитовый рисунок",
+      "name_en": "Graphite sketch",
+      "description_ru": "Серебристая карандашная штриховка",
+      "items": [
+        "base.drawing",
+        "medium.pencil",
+        "hatch.parallel",
+        "color.mono"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.riso",
+      "family": "s",
+      "name_ru": "Ризография",
+      "name_en": "Risograph",
+      "description_ru": "Яркие слои зернистой печати",
+      "items": [
+        "base.poster",
+        "shade.flat",
+        "print.riso",
+        "surface.print",
+        "color.limited"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.clay",
+      "family": "g",
+      "name_ru": "Пластилиновый мир",
+      "name_en": "Clay render",
+      "description_ru": "Мягкий свет на лепных формах",
+      "items": [
+        "base.cg",
+        "medium.clay",
+        "shade.soft",
+        "light.soft",
+        "finish.fine"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.vector",
+      "family": "v",
+      "name_ru": "Плоский вектор",
+      "name_en": "Flat vector",
+      "description_ru": "Ясные силуэты без контуров",
+      "items": [
+        "base.vector",
+        "line.none",
+        "shade.flat",
+        "color.limited",
+        "finish.minimal"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.dream",
+      "family": "x",
+      "name_ru": "Сюрреализм",
+      "name_en": "Surrealism",
+      "description_ru": "Невозможные формы в спокойном свете",
+      "items": [
+        "base.surreal",
+        "shade.soft",
+        "color.muted",
+        "mood.calm"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.physical",
+      "family": "g",
+      "name_ru": "Реалистичный PBR",
+      "name_en": "Physical render",
+      "description_ru": "Отражения и микрорельеф",
+      "items": [
+        "base.cg",
+        "shade.pbr",
+        "light.side",
+        "finish.natural"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.pixels",
+      "family": "v",
+      "name_ru": "Пиксель-арт",
+      "name_en": "Pixel art",
+      "description_ru": "Палитра старых игровых экранов",
+      "items": [
+        "base.pixel",
+        "color.limited",
+        "mood.retro"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.doc",
+      "family": "p",
+      "name_ru": "Документальная съёмка",
+      "name_en": "Documentary",
+      "description_ru": "Естественные цвета без постановочного блеска",
+      "items": [
+        "base.doc",
+        "shade.real",
+        "color.naturalcolor",
+        "optics.deep"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.studio",
+      "family": "p",
+      "name_ru": "Студийная съёмка",
+      "name_en": "Studio",
+      "description_ru": "Контролируемые блики и чёткие края",
+      "items": [
+        "base.photo",
+        "shade.real",
+        "light.studio",
+        "finish.crisp"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.ad",
+      "family": "p",
+      "name_ru": "Глянцевая реклама",
+      "name_en": "Glossy advertising",
+      "description_ru": "Блестящие поверхности и яркая палитра",
+      "items": [
+        "base.editorial",
+        "shade.gloss",
+        "color.bright",
+        "light.studio",
+        "finish.polish"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.oldfilm",
+      "family": "p",
+      "name_ru": "Винтажная плёнка",
+      "name_en": "Vintage film",
+      "description_ru": "Пыль и мягкий чёрный старой фотографии",
+      "items": [
+        "base.photo",
+        "surface.film",
+        "surface.dust",
+        "color.lift",
+        "optics.vignette",
+        "mood.nostalgia"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.macro",
+      "family": "p",
+      "name_ru": "Макрофотография",
+      "name_en": "Macro",
+      "description_ru": "Рельеф в узкой зоне резкости",
+      "items": [
+        "base.photo",
+        "light.side",
+        "optics.macro",
+        "optics.shallow",
+        "finish.micro"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.thriller",
+      "family": "c",
+      "name_ru": "Холодный триллер",
+      "name_en": "Cold thriller",
+      "description_ru": "Синие полутона и узкие полосы света",
+      "items": [
+        "base.film",
+        "color.cool",
+        "color.low",
+        "light.strip",
+        "mood.tense"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.soft",
+      "family": "c",
+      "name_ru": "Мягкий киношный свет",
+      "name_en": "Soft cinema",
+      "description_ru": "Рассеянный свет и нежное сияние",
+      "items": [
+        "base.film",
+        "shade.bounce",
+        "light.window",
+        "optics.bloom",
+        "mood.calm"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.seventies",
+      "family": "c",
+      "name_ru": "Кино 70-х",
+      "name_en": "Seventies cinema",
+      "description_ru": "Тёплый зернистый кадр с бликами",
+      "items": [
+        "base.film",
+        "surface.film",
+        "color.warm",
+        "light.sun",
+        "optics.flare",
+        "mood.seventies"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.color",
+      "family": "c",
+      "name_ru": "Цветная киноплёнка",
+      "name_en": "Color cinema",
+      "description_ru": "Бирюзовые тени и оранжевые блики",
+      "items": [
+        "base.film",
+        "surface.film",
+        "color.teal",
+        "light.rim",
+        "optics.anamorph",
+        "mood.analogfilm"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.retro",
+      "family": "a",
+      "name_ru": "Аниме 90-х",
+      "name_en": "Retro anime",
+      "description_ru": "Видеополосы и мягкие цвета старой записи",
+      "items": [
+        "base.anime",
+        "line.variable",
+        "shade.cel",
+        "surface.vhs",
+        "color.faded",
+        "mood.nineties"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.gentle",
+      "family": "a",
+      "name_ru": "Рисованное аниме",
+      "name_en": "Hand drawn anime",
+      "description_ru": "Цветная линия и пастельный свет",
+      "items": [
+        "base.anime",
+        "line.colored",
+        "shade.soft",
+        "color.pastel",
+        "light.soft"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.vivid",
+      "family": "a",
+      "name_ru": "Выразительное аниме",
+      "name_en": "Expressive anime",
+      "description_ru": "Силуэт с сияющим кантом",
+      "items": [
+        "base.anime",
+        "line.taper",
+        "shade.cel",
+        "color.bright",
+        "light.rim",
+        "finish.fine"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.sketch",
+      "family": "a",
+      "name_ru": "Аниме маркерами",
+      "name_en": "Marker anime",
+      "description_ru": "Свободные линии и слои маркера",
+      "items": [
+        "base.anime",
+        "medium.marker",
+        "line.sketch",
+        "shade.soft",
+        "color.pastel"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.dense",
+      "family": "m",
+      "name_ru": "Плотная штриховка",
+      "name_en": "Dense hatching",
+      "description_ru": "Тени из плотно сплетённых линий",
+      "items": [
+        "base.comic",
+        "medium.ink",
+        "line.variable",
+        "hatch.cross",
+        "hatch.dense",
+        "color.mono"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.europe",
+      "family": "m",
+      "name_ru": "Европейский графический роман",
+      "name_en": "European graphic novel",
+      "description_ru": "Ровное перо и землистый цвет",
+      "items": [
+        "base.comic",
+        "medium.water",
+        "line.mono",
+        "shade.flat",
+        "color.earth"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.action",
+      "family": "m",
+      "name_ru": "Динамичный комикс",
+      "name_en": "Action comics",
+      "description_ru": "Ломаная обводка и лучевые штрихи",
+      "items": [
+        "base.comic",
+        "line.angular",
+        "hatch.radial",
+        "shade.cel",
+        "color.bright"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.tender",
+      "family": "d",
+      "name_ru": "Мягкая цифровая иллюстрация",
+      "name_en": "Soft illustration",
+      "description_ru": "Градиенты в светлой гамме",
+      "items": [
+        "base.digital",
+        "shade.gradient",
+        "color.pastel",
+        "light.soft",
+        "mood.calm"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.concept",
+      "family": "d",
+      "name_ru": "Живописный концепт-арт",
+      "name_en": "Painterly concept",
+      "description_ru": "Крупные массы и воздушная даль",
+      "items": [
+        "base.concept",
+        "shade.painted",
+        "shade.block",
+        "light.rim",
+        "finish.coarse",
+        "finish.air",
+        "mood.epic"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.book",
+      "family": "d",
+      "name_ru": "Книжная иллюстрация",
+      "name_en": "Book illustration",
+      "description_ru": "Плавные линии на бумаге",
+      "items": [
+        "base.digital",
+        "line.flow",
+        "surface.paper",
+        "color.warm",
+        "mood.fairy"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.neon",
+      "family": "d",
+      "name_ru": "Неоновая графика",
+      "name_en": "Neon illustration",
+      "description_ru": "Свечение на глубоком тёмном фоне",
+      "items": [
+        "base.digital",
+        "color.neon",
+        "color.low",
+        "light.glow",
+        "mood.future"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.gouache",
+      "family": "t",
+      "name_ru": "Гуашь",
+      "name_en": "Gouache",
+      "description_ru": "Матовые цветовые плоскости",
+      "items": [
+        "base.paint",
+        "medium.gouache",
+        "shade.matte",
+        "surface.paper",
+        "color.bright"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.acrylic",
+      "family": "t",
+      "name_ru": "Акрил",
+      "name_en": "Acrylic",
+      "description_ru": "Мазки с острыми краями",
+      "items": [
+        "base.paint",
+        "medium.acrylic",
+        "medium.knife",
+        "surface.canvas",
+        "color.complement"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.pastel",
+      "family": "t",
+      "name_ru": "Пастель",
+      "name_en": "Soft pastels",
+      "description_ru": "Бархатистые тени и зерно листа",
+      "items": [
+        "base.paint",
+        "medium.pastel",
+        "shade.blend",
+        "surface.tooth",
+        "color.pastel"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.water",
+      "family": "t",
+      "name_ru": "Акварель по мокрому",
+      "name_en": "Wet watercolor",
+      "description_ru": "Растекающийся пигмент с тёмными краями",
+      "items": [
+        "base.paint",
+        "medium.water",
+        "medium.wet",
+        "surface.paper",
+        "surface.granule",
+        "surface.pool",
+        "finish.lost"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.impasto",
+      "family": "t",
+      "name_ru": "Пастозное масло",
+      "name_en": "Impasto",
+      "description_ru": "Выпуклые следы мастихина",
+      "items": [
+        "base.paint",
+        "medium.oil",
+        "medium.knife",
+        "surface.impasto",
+        "light.side",
+        "finish.coarse"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.glaze",
+      "family": "t",
+      "name_ru": "Старые мастера",
+      "name_en": "Old masters",
+      "description_ru": "Прозрачные слои и направленный свет",
+      "items": [
+        "base.paint",
+        "medium.oil",
+        "medium.glaze",
+        "surface.cracks",
+        "color.earth",
+        "light.drama"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.coal",
+      "family": "r",
+      "name_ru": "Уголь",
+      "name_en": "Charcoal",
+      "description_ru": "Чёрные растушёванные пятна",
+      "items": [
+        "base.drawing",
+        "medium.coal",
+        "line.broken",
+        "shade.blend",
+        "surface.tooth",
+        "color.mono"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.ink",
+      "family": "r",
+      "name_ru": "Рисунок тушью",
+      "name_en": "Brush ink",
+      "description_ru": "Нажим кисти и сухие края",
+      "items": [
+        "base.drawing",
+        "medium.ink",
+        "medium.dry",
+        "line.brush",
+        "color.mono"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.etch",
+      "family": "r",
+      "name_ru": "Офорт",
+      "name_en": "Etching",
+      "description_ru": "Густые штрихи огибают форму",
+      "items": [
+        "base.drawing",
+        "medium.etch",
+        "line.thin",
+        "hatch.cross",
+        "hatch.curve",
+        "surface.fiber",
+        "color.mono"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.wood",
+      "family": "r",
+      "name_ru": "Ксилография",
+      "name_en": "Woodcut",
+      "description_ru": "Белые прорези на чёрном фоне",
+      "items": [
+        "base.drawing",
+        "medium.wood",
+        "line.angular",
+        "hatch.white",
+        "color.black"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.study",
+      "family": "r",
+      "name_ru": "Быстрый набросок",
+      "name_en": "Gesture drawing",
+      "description_ru": "Поисковые линии и незавершённые края",
+      "items": [
+        "base.drawing",
+        "medium.pencil",
+        "line.sketch",
+        "hatch.scribble",
+        "finish.unfinished"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.silk",
+      "family": "s",
+      "name_ru": "Шелкография",
+      "name_en": "Silkscreen",
+      "description_ru": "Трафаретные заливки с лёгким сдвигом",
+      "items": [
+        "base.poster",
+        "shade.flat",
+        "print.silk",
+        "print.shift",
+        "color.bright"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.offset",
+      "family": "s",
+      "name_ru": "Цветной офсет",
+      "name_en": "Offset poster",
+      "description_ru": "Розетки четырёх красок на гладком листе",
+      "items": [
+        "base.poster",
+        "print.cmyk",
+        "surface.smooth",
+        "color.bright"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.oldposter",
+      "family": "s",
+      "name_ru": "Ретроплакат",
+      "name_en": "Retro poster",
+      "description_ru": "Старая бумага и две краски",
+      "items": [
+        "base.poster",
+        "line.bold",
+        "shade.flat",
+        "print.duo",
+        "surface.old",
+        "mood.retro"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.news",
+      "family": "s",
+      "name_ru": "Газетная печать",
+      "name_en": "Newsprint",
+      "description_ru": "Растровое изображение с растеканием краски",
+      "items": [
+        "base.poster",
+        "print.half",
+        "print.news",
+        "print.bleed",
+        "surface.print",
+        "color.mono"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.cyan",
+      "family": "s",
+      "name_ru": "Солнечная печать",
+      "name_en": "Cyanotype",
+      "description_ru": "Белые формы на синем",
+      "items": [
+        "base.poster",
+        "print.cyan",
+        "surface.fiber"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.toy",
+      "family": "g",
+      "name_ru": "Стилизованный 3D",
+      "name_en": "Stylized CGI",
+      "description_ru": "Мягкие скруглённые матовые формы",
+      "items": [
+        "base.cg",
+        "shade.ambient",
+        "shade.matte",
+        "color.pastel",
+        "light.studio",
+        "finish.simplify",
+        "mood.play"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.poly",
+      "family": "g",
+      "name_ru": "Низкополигональный рендер",
+      "name_en": "Low poly",
+      "description_ru": "Угловатые плоскости вместо плавных переходов",
+      "items": [
+        "base.cg",
+        "shade.facets",
+        "color.limited",
+        "light.side"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.mini",
+      "family": "g",
+      "name_ru": "Миниатюрная диорама",
+      "name_en": "Miniature",
+      "description_ru": "Макет с узкой полосой резкости",
+      "items": [
+        "base.mini",
+        "shade.ambient",
+        "light.studio",
+        "optics.tilt",
+        "finish.fine"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.luminous",
+      "family": "g",
+      "name_ru": "Светящийся материал",
+      "name_en": "Translucent CGI",
+      "description_ru": "Тёплое свечение в объёме",
+      "items": [
+        "base.cg",
+        "shade.sss",
+        "shade.bounce",
+        "color.warm",
+        "light.rim"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.minimal",
+      "family": "v",
+      "name_ru": "Минималистичный плакат",
+      "name_en": "Minimal poster",
+      "description_ru": "Лаконичный силуэт и цветовой акцент",
+      "items": [
+        "base.vector",
+        "line.none",
+        "shade.flat",
+        "color.accent",
+        "finish.minimal"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.iso",
+      "family": "v",
+      "name_ru": "Изометрическая графика",
+      "name_en": "Isometric",
+      "description_ru": "Строгие параллели и ровный цвет",
+      "items": [
+        "base.iso",
+        "line.technical",
+        "shade.flat",
+        "color.limited"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.game",
+      "family": "v",
+      "name_ru": "Игровая палитра",
+      "name_en": "Dithered pixels",
+      "description_ru": "Пиксельные переходы двух тонов",
+      "items": [
+        "base.pixel",
+        "shade.dither",
+        "color.limited",
+        "finish.sharp"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.deco",
+      "family": "v",
+      "name_ru": "Ар-деко",
+      "name_en": "Art Deco poster",
+      "description_ru": "Геометрия с металлическими акцентами",
+      "items": [
+        "base.vector",
+        "line.angular",
+        "print.foil",
+        "color.black",
+        "mood.deco"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.collage",
+      "family": "x",
+      "name_ru": "Бумажный коллаж",
+      "name_en": "Paper collage",
+      "description_ru": "Рваные края и волокна вырезок",
+      "items": [
+        "base.cut",
+        "surface.fiber",
+        "surface.torn",
+        "finish.hand"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.mixed",
+      "family": "x",
+      "name_ru": "Смешанная техника",
+      "name_en": "Mixed media",
+      "description_ru": "Следы мела и воска под тушью",
+      "items": [
+        "base.drawing",
+        "medium.ink",
+        "medium.chalk",
+        "medium.wax",
+        "finish.rough"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.fable",
+      "family": "x",
+      "name_ru": "Сказочная миниатюра",
+      "name_en": "Fairytale",
+      "description_ru": "Акварель с золотыми акцентами",
+      "items": [
+        "base.paint",
+        "medium.water",
+        "medium.gold",
+        "line.flow",
+        "color.jewel",
+        "mood.fairy"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.abstract",
+      "family": "x",
+      "name_ru": "Абстрактная графика",
+      "name_en": "Abstract graphics",
+      "description_ru": "Угловатые цветовые пятна",
+      "items": [
+        "base.abstract",
+        "line.angular",
+        "shade.flat",
+        "color.complement"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.textile",
+      "family": "x",
+      "name_ru": "Текстильная аппликация",
+      "name_en": "Textile art",
+      "description_ru": "Мягкие слои с видимым плетением",
+      "items": [
+        "base.cut",
+        "medium.fabric",
+        "surface.woven",
+        "finish.hand"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "preset.mosaic",
+      "family": "x",
+      "name_ru": "Мозаика",
+      "name_en": "Mosaic",
+      "description_ru": "Цветные фрагменты с блестящими краями",
+      "items": [
+        "base.abstract",
+        "medium.mosaic",
+        "shade.gloss",
+        "color.jewel",
+        "mood.decor"
+      ],
+      "validation": "untested"
+    }
+  ]
+}

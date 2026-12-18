@@ -11,3 +11,4 @@ venv/
 Thumbs.db
 backups/
 masterpiece_master_presets.json
+negative_master_presets.json

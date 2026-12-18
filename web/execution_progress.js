@@ -244,7 +244,10 @@ app.registerExtension({
                 const overall = Math.floor(run.progress * 100);
                 const nodePercent = Math.floor((active?.progress ?? 0) * 100);
                 const name = activeExecutionLabel(run, app.rootGraph ?? app.graph).replace(/ · \d+%$/, "");
-                const title = `[${overall}%][${nodePercent}%] ${name} — ComfyUI`;
+                // Match the HTML document.title getter before comparing or storing
+                // the title. Otherwise our observer can endlessly retrigger itself.
+                const title = `[${overall}%][${nodePercent}%] ${name} — ComfyUI`
+                    .replace(/[\t\n\f\r ]+/g, " ");
                 ownedTitle = title;
                 if (document.title !== title) document.title = title;
             } else {

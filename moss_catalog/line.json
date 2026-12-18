@@ -1,0 +1,383 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "line.bold",
+      "category": "line",
+      "name_ru": "Жирный контур",
+      "name_en": "bold ink outlines",
+      "description_ru": "Широкая тёмная обводка",
+      "aliases": [],
+      "families": [
+        "m",
+        "s",
+        "a",
+        "d",
+        "r",
+        "v"
+      ],
+      "tags": [
+        "bold ink outlines"
+      ],
+      "caption": "Trace the silhouettes in bold strokes of ink.",
+      "conflicts": [
+        "line.none"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "line.thin",
+      "category": "line",
+      "name_ru": "Тонкое перо",
+      "name_en": "delicate ink linework",
+      "description_ru": "Лёгкая линия без тяжёлой рамки",
+      "aliases": [],
+      "families": [
+        "m",
+        "t",
+        "r",
+        "a",
+        "d",
+        "s",
+        "v"
+      ],
+      "tags": [
+        "delicate ink linework"
+      ],
+      "caption": "Draw the finer contours with delicate ink lines.",
+      "conflicts": [
+        "line.none"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "line.clean",
+      "category": "line",
+      "name_ru": "Чистые линии",
+      "name_en": "clean linework",
+      "description_ru": "Ровная линия без следов поиска",
+      "aliases": [],
+      "families": [
+        "a",
+        "m",
+        "d",
+        "r",
+        "s",
+        "v"
+      ],
+      "tags": [
+        "clean linework"
+      ],
+      "caption": "Define the forms with clean linework.",
+      "conflicts": [
+        "line.none",
+        "line.sketch"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "line.none",
+      "category": "line",
+      "name_ru": "Без обводки",
+      "name_en": "shapes without outlines",
+      "description_ru": "Края задаёт сама заливка",
+      "aliases": [],
+      "families": [
+        "v",
+        "a",
+        "m",
+        "d",
+        "r",
+        "s"
+      ],
+      "tags": [
+        "shapes without outlines"
+      ],
+      "caption": "Let adjacent areas of color define the edges without outlines.",
+      "conflicts": [
+        "line.bold",
+        "line.thin",
+        "line.clean",
+        "line.variable",
+        "line.broken",
+        "line.taper",
+        "line.colored",
+        "line.white",
+        "line.angular",
+        "line.flow",
+        "line.technical",
+        "line.mono",
+        "line.brush",
+        "line.sketch"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "line.sketch",
+      "category": "line",
+      "name_ru": "Эскиз",
+      "name_en": "loose sketch lines",
+      "description_ru": "Видны повторные поисковые штрихи",
+      "aliases": [],
+      "families": [
+        "a",
+        "r",
+        "m",
+        "d",
+        "s",
+        "v"
+      ],
+      "tags": [
+        "loose sketch lines"
+      ],
+      "caption": "Define the forms with loose sketch lines.",
+      "conflicts": [
+        "line.clean",
+        "line.technical",
+        "line.none"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "line.variable",
+      "category": "line",
+      "name_ru": "Переменный нажим",
+      "name_en": "variable line weight",
+      "description_ru": "Линия утолщается в тени",
+      "aliases": [],
+      "families": [
+        "a",
+        "m",
+        "d",
+        "r",
+        "s",
+        "v"
+      ],
+      "tags": [
+        "variable line weight"
+      ],
+      "caption": "Vary the thickness of the lines to suggest depth.",
+      "conflicts": [
+        "line.mono",
+        "line.none"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "line.broken",
+      "category": "line",
+      "name_ru": "Разрывы",
+      "name_en": "broken contours",
+      "description_ru": "Край пропадает на свету",
+      "aliases": [],
+      "families": [
+        "r",
+        "a",
+        "m",
+        "d",
+        "s",
+        "v"
+      ],
+      "tags": [
+        "broken contours"
+      ],
+      "caption": "Define the forms with broken contours.",
+      "conflicts": [
+        "line.none"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "line.taper",
+      "category": "line",
+      "name_ru": "Заострённые линии",
+      "name_en": "tapered strokes",
+      "description_ru": "Штрих сходит на нет",
+      "aliases": [],
+      "families": [
+        "a",
+        "m",
+        "d",
+        "r",
+        "s",
+        "v"
+      ],
+      "tags": [
+        "tapered strokes"
+      ],
+      "caption": "Define the forms with tapered strokes.",
+      "conflicts": [
+        "line.none"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "line.colored",
+      "category": "line",
+      "name_ru": "Цветной контур",
+      "name_en": "colored outlines",
+      "description_ru": "Обводка продолжает локальный цвет",
+      "aliases": [],
+      "families": [
+        "a",
+        "m",
+        "d",
+        "r",
+        "s",
+        "v"
+      ],
+      "tags": [
+        "colored outlines"
+      ],
+      "caption": "Define the forms with colored outlines.",
+      "conflicts": [
+        "line.none"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "line.white",
+      "category": "line",
+      "name_ru": "Белый край",
+      "name_en": "white contour lines",
+      "description_ru": "Светлая обводка отделяет формы",
+      "aliases": [],
+      "families": [
+        "a",
+        "m",
+        "d",
+        "r",
+        "s",
+        "v"
+      ],
+      "tags": [
+        "white contour lines"
+      ],
+      "caption": "Trace the edges in white.",
+      "conflicts": [
+        "line.none"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "line.angular",
+      "category": "line",
+      "name_ru": "Угловатые линии",
+      "name_en": "angular linework",
+      "description_ru": "Ломаные вместо дуг",
+      "aliases": [],
+      "families": [
+        "m",
+        "r",
+        "v",
+        "x",
+        "a",
+        "d",
+        "s"
+      ],
+      "tags": [
+        "angular linework"
+      ],
+      "caption": "Define the forms with angular linework.",
+      "conflicts": [
+        "line.none"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "line.flow",
+      "category": "line",
+      "name_ru": "Плавные линии",
+      "name_en": "flowing curves",
+      "description_ru": "Длинные дуги соединяют формы",
+      "aliases": [],
+      "families": [
+        "d",
+        "x",
+        "a",
+        "m",
+        "r",
+        "s",
+        "v"
+      ],
+      "tags": [
+        "flowing curves"
+      ],
+      "caption": "Define the forms with flowing curves.",
+      "conflicts": [
+        "line.none"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "line.technical",
+      "category": "line",
+      "name_ru": "Чертёж",
+      "name_en": "precise technical linework",
+      "description_ru": "Строгая геометрия без дрожания",
+      "aliases": [],
+      "families": [
+        "r",
+        "v"
+      ],
+      "tags": [
+        "precise technical linework"
+      ],
+      "caption": "Define the forms with precise technical linework.",
+      "conflicts": [
+        "line.sketch",
+        "line.none"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "line.mono",
+      "category": "line",
+      "name_ru": "Ровная толщина",
+      "name_en": "uniform line weight",
+      "description_ru": "Одинаковая ширина каждого штриха",
+      "aliases": [],
+      "families": [
+        "m",
+        "a",
+        "d",
+        "r",
+        "s",
+        "v"
+      ],
+      "tags": [
+        "uniform line weight"
+      ],
+      "caption": "Keep the line weight consistent throughout.",
+      "conflicts": [
+        "line.variable",
+        "line.none"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "line.brush",
+      "category": "line",
+      "name_ru": "Кистевой контур",
+      "name_en": "expressive brush outlines",
+      "description_ru": "Подвижные края от взмаха кисти",
+      "aliases": [],
+      "families": [
+        "r",
+        "a",
+        "m",
+        "d",
+        "s",
+        "v"
+      ],
+      "tags": [
+        "expressive brush outlines"
+      ],
+      "caption": "Define the forms with expressive brush outlines.",
+      "conflicts": [
+        "line.none"
+      ],
+      "validation": "untested"
+    }
+  ]
+}

@@ -1,0 +1,310 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "optics.halo",
+      "category": "optics",
+      "name_ru": "Свечение вокруг источников света",
+      "name_en": "subtle halation",
+      "description_ru": "Красноватый ореол у ярких участков",
+      "aliases": [
+        "гало",
+        "засветка"
+      ],
+      "families": [
+        "c",
+        "p",
+        "g"
+      ],
+      "tags": [
+        "subtle halation"
+      ],
+      "caption": "Let a faint halo spread around the brightest highlights.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "optics.bokeh",
+      "category": "optics",
+      "name_ru": "Боке",
+      "name_en": "soft bokeh",
+      "description_ru": "Свет в расфокусе превращается в диски",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "g"
+      ],
+      "tags": [
+        "soft bokeh"
+      ],
+      "caption": "Let the background fall away into soft bokeh.",
+      "conflicts": [
+        "optics.deep"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "optics.wide",
+      "category": "optics",
+      "name_ru": "Широкий угол",
+      "name_en": "wide-angle perspective",
+      "description_ru": "Ближние планы кажутся крупнее",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "g"
+      ],
+      "tags": [
+        "wide-angle perspective"
+      ],
+      "caption": "Use wide-angle perspective.",
+      "conflicts": [
+        "optics.tele"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "optics.tele",
+      "category": "optics",
+      "name_ru": "Телеобъектив",
+      "name_en": "telephoto compression",
+      "description_ru": "Дальние планы визуально сближаются",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "g"
+      ],
+      "tags": [
+        "telephoto compression"
+      ],
+      "caption": "Use telephoto compression.",
+      "conflicts": [
+        "optics.wide",
+        "optics.fish"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "optics.shallow",
+      "category": "optics",
+      "name_ru": "Малая глубина резкости",
+      "name_en": "shallow depth of field",
+      "description_ru": "Резкой остаётся узкая зона",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "g"
+      ],
+      "tags": [
+        "shallow depth of field"
+      ],
+      "caption": "Use shallow depth of field.",
+      "conflicts": [
+        "optics.deep"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "optics.deep",
+      "category": "optics",
+      "name_ru": "Большая глубина резкости",
+      "name_en": "deep focus",
+      "description_ru": "Чётко видны все планы",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "g"
+      ],
+      "tags": [
+        "deep focus"
+      ],
+      "caption": "Use deep focus.",
+      "conflicts": [
+        "optics.shallow",
+        "optics.bokeh",
+        "optics.tilt"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "optics.tilt",
+      "category": "optics",
+      "name_ru": "Наклон фокуса",
+      "name_en": "tilt-shift focus",
+      "description_ru": "Узкая полоса резкости создаёт эффект макета",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "g"
+      ],
+      "tags": [
+        "tilt-shift focus"
+      ],
+      "caption": "Use tilt-shift focus.",
+      "conflicts": [
+        "optics.deep"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "optics.macro",
+      "category": "optics",
+      "name_ru": "Макро",
+      "name_en": "macro lens detail",
+      "description_ru": "Мельчайшие фактуры выходят на первый план",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "g"
+      ],
+      "tags": [
+        "macro lens detail"
+      ],
+      "caption": "Use macro lens detail.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "optics.flare",
+      "category": "optics",
+      "name_ru": "Блики объектива",
+      "name_en": "lens flare",
+      "description_ru": "Отражения источника в линзах",
+      "aliases": [],
+      "families": [
+        "c",
+        "p",
+        "g"
+      ],
+      "tags": [
+        "lens flare"
+      ],
+      "caption": "Use lens flare.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "optics.bloom",
+      "category": "optics",
+      "name_ru": "Мягкое сияние",
+      "name_en": "diffusion filter bloom",
+      "description_ru": "Свет растекается в соседние тени",
+      "aliases": [],
+      "families": [
+        "c",
+        "p",
+        "g"
+      ],
+      "tags": [
+        "diffusion filter bloom"
+      ],
+      "caption": "Use diffusion filter bloom.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "optics.vignette",
+      "category": "optics",
+      "name_ru": "Виньетка",
+      "name_en": "subtle optical vignette",
+      "description_ru": "Края кадра слегка темнее",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "g"
+      ],
+      "tags": [
+        "subtle optical vignette"
+      ],
+      "caption": "Use subtle optical vignette.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "optics.motion",
+      "category": "optics",
+      "name_ru": "Смаз движения",
+      "name_en": "motion blur",
+      "description_ru": "Движение оставляет направленный след",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "g"
+      ],
+      "tags": [
+        "motion blur"
+      ],
+      "caption": "Use motion blur.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "optics.fish",
+      "category": "optics",
+      "name_ru": "Рыбий глаз",
+      "name_en": "fisheye distortion",
+      "description_ru": "Прямые у краёв выгибаются",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "g"
+      ],
+      "tags": [
+        "fisheye distortion"
+      ],
+      "caption": "Use fisheye distortion.",
+      "conflicts": [
+        "optics.tele"
+      ],
+      "validation": "untested"
+    },
+    {
+      "id": "optics.anamorph",
+      "category": "optics",
+      "name_ru": "Анаморфная оптика",
+      "name_en": "anamorphic lens streaks",
+      "description_ru": "Горизонтальные лучи от ярких точек",
+      "aliases": [],
+      "families": [
+        "c",
+        "p",
+        "g"
+      ],
+      "tags": [
+        "anamorphic lens streaks"
+      ],
+      "caption": "Use anamorphic lens streaks.",
+      "conflicts": [],
+      "validation": "untested"
+    },
+    {
+      "id": "optics.fringe",
+      "category": "optics",
+      "name_ru": "Хроматические аберрации",
+      "name_en": "chromatic aberration",
+      "description_ru": "Цветная кайма на контрастных краях",
+      "aliases": [],
+      "families": [
+        "p",
+        "c",
+        "g"
+      ],
+      "tags": [
+        "chromatic aberration"
+      ],
+      "caption": "Use chromatic aberration.",
+      "conflicts": [],
+      "validation": "untested"
+    }
+  ]
+}

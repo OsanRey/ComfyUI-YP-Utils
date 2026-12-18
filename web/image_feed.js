@@ -443,7 +443,9 @@ app.registerExtension({
                         }
                     }
                 }
-                galleryStatus.textContent = `${galleryFolder || "output"}: ${galleryEntries.length} / ${data.total}`;
+                const folderStatus = data.total === 0 && !galleryFolders.length && !orderedEntries().length
+                    ? "Папка пуста" : `${galleryEntries.length} / ${data.total}`;
+                galleryStatus.textContent = `${galleryFolder || "output"}: ${folderStatus}`;
                 refreshList();
             } catch (error) {
                 if (generation === galleryGeneration) galleryStatus.textContent = error.message;
@@ -610,7 +612,7 @@ app.registerExtension({
                 if (list.children[i] !== buttons[i]) list.insertBefore(buttons[i], list.children[i] ?? null);
             }
             while (list.children.length > buttons.length) list.lastChild.remove();
-            list.hidden = buttons.length === 0;
+            list.hidden = !fullscreen && buttons.length === 0;
             count.textContent = String(orderedEntries().length);
             if (lightboxIndex >= orderedEntries().length) closeLightbox();
             refreshLayout();

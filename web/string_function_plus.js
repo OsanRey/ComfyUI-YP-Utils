@@ -213,7 +213,7 @@ function ensureRowControlStyles() {
     const style = document.createElement("style");
     style.id = "yp-prompt-row-controls";
     style.textContent = `
-        .yp-prompt-row {
+        :has(> .yp-field-controls) {
             position: relative; overflow: visible; box-sizing: border-box;
             padding-right: 24px;
         }
@@ -222,17 +222,17 @@ function ensureRowControlStyles() {
             display: flex; flex-direction: column; align-items: center;
             justify-content: center; gap: 1px; width: 20px;
         }
-        .yp-prompt-row.yp-short-row { padding-right: 42px; }
-        .yp-short-row > .yp-field-controls {
+        :has(> .yp-field-controls.yp-short-row) { padding-right: 42px; }
+        .yp-field-controls.yp-short-row {
             display: grid; grid-template: repeat(2, 16px) / repeat(2, 18px);
             width: 38px; gap: 2px; place-items: center;
         }
-        .yp-prompt-row.yp-socket-row { padding-right: 58px; }
-        .yp-socket-row > .yp-field-controls {
+        :has(> .yp-field-controls.yp-socket-row) { padding-right: 58px; }
+        .yp-field-controls.yp-socket-row {
             display: flex; flex-direction: row; width: 54px; gap: 1px;
             justify-content: space-evenly;
         }
-        .yp-socket-row .yp-prompt-resize { display: none; }
+        .yp-field-controls.yp-socket-row > .yp-prompt-resize { display: none; }
         .yp-field-controls > * {
             appearance: none; box-sizing: border-box; display: block; flex: none;
             width: 16px; height: 16px; min-width: 0; min-height: 0;
@@ -246,13 +246,13 @@ function ensureRowControlStyles() {
         .yp-field-controls > .yp-prompt-switch[aria-checked="true"] { background-image: ${rowIcons.enabled}; }
         .yp-field-controls > .yp-prompt-grip { background-image: ${rowIcons.move}; cursor: grab; }
         .yp-field-controls > .yp-prompt-resize { background-image: ${rowIcons.resize}; cursor: ns-resize; }
-        .yp-prompt-row textarea { scrollbar-width: thin; }
+        :has(> .yp-field-controls) textarea { scrollbar-width: thin; }
         @supports selector(::-webkit-scrollbar) {
-            .yp-prompt-row textarea { scrollbar-width: auto; scrollbar-color: auto; }
-            .yp-prompt-row textarea::-webkit-scrollbar { width: 3px; height: 3px; background: transparent; }
-            .yp-prompt-row textarea::-webkit-scrollbar-track { background: transparent; }
-            .yp-prompt-row textarea::-webkit-scrollbar-thumb { background: #80868c; border: 0; border-radius: 3px; }
-            .yp-prompt-row textarea::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+            :has(> .yp-field-controls) textarea { scrollbar-width: auto; scrollbar-color: auto; }
+            :has(> .yp-field-controls) textarea::-webkit-scrollbar { width: 3px; height: 3px; background: transparent; }
+            :has(> .yp-field-controls) textarea::-webkit-scrollbar-track { background: transparent; }
+            :has(> .yp-field-controls) textarea::-webkit-scrollbar-thumb { background: #80868c; border: 0; border-radius: 3px; }
+            :has(> .yp-field-controls) textarea::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
         }
         .yp-prompt-grip:focus-visible, .yp-prompt-switch:focus-visible, .yp-prompt-sign:focus-visible {
             outline: 1px solid #a4b5b0;
@@ -689,19 +689,18 @@ function mountHandles(node) {
             record.row = null;
             continue;
         }
-        const socketOnly = !!root && !row.querySelector("textarea") &&
-            pool.inputs.get(n)?.link != null;
+        const socketOnly = !!root && !row.querySelector("textarea");
         if (record.row !== row || record.socketOnly !== socketOnly || record.controls.parentElement !== row) {
             record.observer?.disconnect();
-            row.classList.add("yp-prompt-row");
-            row.classList.toggle("yp-socket-row", socketOnly);
+            // Vue can replace the row classes when it redraws a connected input.
+            record.controls.classList.toggle("yp-socket-row", socketOnly);
             if (socketOnly && record.row === row && !record.socketOnly) {
                 for (const prop of ["height", "minHeight", "maxHeight", "flex", "paddingBottom"]) row.style[prop] = "";
             }
             row.appendChild(record.controls);
             record.row = row;
             record.socketOnly = socketOnly;
-            const fitControls = () => row.classList.toggle("yp-short-row", socketOnly || row.offsetHeight < 67);
+            const fitControls = () => record.controls.classList.toggle("yp-short-row", !socketOnly && row.offsetHeight < 67);
             fitControls();
             record.observer = new ResizeObserver(fitControls);
             record.observer.observe(row);
