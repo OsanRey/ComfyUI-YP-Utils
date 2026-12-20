@@ -1,6 +1,7 @@
 import importlib.util
 import json
 from pathlib import Path
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -9,6 +10,34 @@ ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("refiner", ROOT / "prompt_refiner.py")
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
+
+
+class GemmaDecodeTests(unittest.TestCase):
+    def setUp(self):
+        self.model = SimpleNamespace(config=type("Gemma4Config", (), {})(), graph_dynamic_vbar_blocks=True)
+        encoder = SimpleNamespace(transformer=SimpleNamespace(model=self.model))
+        self.clip = SimpleNamespace(cond_stage_model=SimpleNamespace(gemma4=encoder))
+
+    def test_restores_after_success_and_error(self):
+        with module.gemma4_decode_mode(self.clip):
+            self.assertFalse(self.model.graph_dynamic_vbar_blocks)
+        self.assertTrue(self.model.graph_dynamic_vbar_blocks)
+        with self.assertRaises(RuntimeError), module.gemma4_decode_mode(self.clip):
+            self.assertFalse(self.model.graph_dynamic_vbar_blocks)
+            raise RuntimeError("interrupted")
+        self.assertTrue(self.model.graph_dynamic_vbar_blocks)
+
+    def test_preserves_disabled_and_other_models(self):
+        self.model.graph_dynamic_vbar_blocks = False
+        with module.gemma4_decode_mode(self.clip):
+            self.assertFalse(self.model.graph_dynamic_vbar_blocks)
+        self.assertFalse(self.model.graph_dynamic_vbar_blocks)
+        self.model.graph_dynamic_vbar_blocks = True
+        self.model.config = object()
+        with module.gemma4_decode_mode(self.clip):
+            self.assertTrue(self.model.graph_dynamic_vbar_blocks)
+        with module.gemma4_decode_mode(object()):
+            pass
 
 
 class RefinerTests(unittest.TestCase):
@@ -27,8 +56,18 @@ class RefinerTests(unittest.TestCase):
             self.assertIn([index+1, refiner["id"], index, monitor["id"], 0, "STRING"], graph["links"])
         args = dict(zip(self.node.INPUT_TYPES()["required"], refiner["widgets_values"], strict=True))
         self.assertEqual(self.node.refine(**args, llm="external"), ("polished", args["prompt"], "notes"))
-        self.assertEqual(self.generate.call_args.kwargs["system_prompt"], module.PRESETS["Universal"])
-        self.assertEqual(self.generate.call_args.kwargs["prompt"], args["prompt"])
+        self.assertEqual(self.generate.call_args.kwargs["system_prompt"], "")
+        self.assertEqual(self.generate.call_args.kwargs["prompt"], module.PRESETS["Krea2"] + args["prompt"])
+
+    def test_saved_instructions(self):
+        self.assertEqual(self.node.INPUT_TYPES()["required"]["preset"][0], ["Krea2"])
+        self.assertIs(self.node.VALIDATE_INPUTS("My preset"), True)
+        self.assertEqual(list(module.PRESETS), ["Krea2"])
+        for name in ("Krea2", "My preset", "Custom"):
+            self.node.refine("x", preset=name, instructions="Edited", llm="external")
+            self.assertEqual(self.generate.call_args.kwargs["system_prompt"], "Edited")
+        self.node.refine("x", preset="Renamed", instructions=module.PRESETS["Krea2"], llm="external")
+        self.assertEqual(self.generate.call_args.kwargs["prompt"], module.PRESETS["Krea2"] + "x")
 
     def test_lazy(self):
         self.assertEqual(self.node.check_lazy_status("x", True), [])
@@ -36,6 +75,20 @@ class RefinerTests(unittest.TestCase):
         self.assertEqual(self.node.check_lazy_status("x", False, llm=None), [])
         self.assertEqual(self.node.check_lazy_status(" ", True, llm=None), [])
         self.assertEqual(self.node.check_lazy_status("x", True, llm="loaded"), [])
+
+    def test_dynamic_tagforge_one_generation(self):
+        names = {"cat": "cat", "bridge": "bridge"}
+        self.generate.return_value = ("TAGS: cat, imaginary_glass_leaf\nSCENE: A cat watches.", "notes")
+        index = module.tagforge.TagIndex(names, names, {})
+        with patch.object(module.tagforge, "dictionary", return_value=index):
+            result = self.node.refine("cat", preset="Renamed", instructions="Use [[TAGFORGE]]",
+                                      suffix="custom", llm="external")
+        self.generate.assert_called_once()
+        kwargs = self.generate.call_args.kwargs
+        self.assertIn("Use cat", kwargs["system_prompt"])
+        self.assertNotIn("bridge", kwargs["system_prompt"])
+        self.assertEqual(kwargs["prompt"], "cat")
+        self.assertEqual(result, ("cat. A cat watches. The scene shows imaginary glass leaf. custom", "cat", "notes"))
 
     def test_bypass(self):
         self.assertEqual(self.node.refine("x ", enabled=False), ("x ", "x ", ""))
@@ -61,7 +114,7 @@ class RefinerTests(unittest.TestCase):
     def test_krea_legacy_widgets(self):
         old = ["x", True, "Krea", 512, False, 0, "", ""]
         self.node.refine(*old, llm="external")
-        krea = (ROOT / "tests/krea_refiner.txt").read_text(encoding="utf-8")
+        krea = (ROOT / "tests" / "krea_refiner.txt").read_text(encoding="utf-8")
         self.assertEqual(self.generate.call_args.kwargs["prompt"], krea + "x")
         self.assertEqual(self.generate.call_args.kwargs["system_prompt"], "")
 
@@ -70,7 +123,7 @@ class RefinerTests(unittest.TestCase):
             self.node.refine("x", llm="external", sampling="off", **options)
             args = self.generate.call_args.kwargs
             self.assertEqual(args["sampling_mode"], {"sampling_mode": "off"})
-            self.assertTrue(args["prompt"].startswith(module.PRESETS["Universal"]))
+            self.assertTrue(args["prompt"].startswith(module.PRESETS["Krea2"]))
             self.assertEqual(args["system_prompt"], "")
 
     def test_missing_model_instructions_and_empty_response(self):

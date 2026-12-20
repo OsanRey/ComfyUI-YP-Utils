@@ -42,7 +42,8 @@ context.qualityBuilder=(node,api)=>{
 const negative=fs.readFileSync(require('node:path').join(__dirname,'../web/negative_catalog.js'),'utf8');
 context.negativeCatalog=new Function(negative.replaceAll('export ','')+'return negativeCatalog;')();
 vm.createContext(context);
-vm.runInContext(source+'\nthis.setupMasterpiece=setupQuality;this.setupNegative=setupNegative;', context);
+const helpers=fs.readFileSync(require('node:path').join(__dirname,'../web/yp_input_widgets.js'),'utf8').replace(/^import .*;$/gm,'').replaceAll("export ","");
+vm.runInContext(helpers+source+'\nthis.setupMasterpiece=setupQuality;this.setupNegative=setupNegative;', context);
 function node(name, text) {
     return { properties: {}, widgets: [
         { name: 'preset_name', type: 'combo', value: name, options: { values: [name] } },

@@ -95,6 +95,12 @@ Choose the installed model in **Prompt Translator**. Loading is local-only and i
 
 ## Prompt Refiner and VRAM cleanup
 
+**Пресеты** opens a library shared across workflows in your ComfyUI profile. You can edit or delete the initial Krea2 preset. **Сохранить** saves the library in `yp_prompt_refiner_presets.json`. **Применить к ноде** copies the instruction into the workflow. Empty `instructions` load from the selected preset, including selections on a subgraph. If the preset is missing and the text is empty, the first available preset is used.
+
+Use `[[TAGFORGE]]` in an instruction to look up relevant tags in the adjacent [ComfyUI-YP-TagForge-Plus](https://github.com/OsanRey/ComfyUI-YP-TagForge-Plus) CSV files. The model receives up to 20 candidates (320 characters) matched by name, alias or Russian translation. The node checks generated tags against the full dictionary and retains unmatched details in prose. Comma-separated input tags are retained even when omitted by the model. For names outside the dictionary, use separate fields such as character: Name and @artist. Recognized artists receive an @ prefix. Without the dictionary it requests prose only.
+
+Copy the value of the desired preset’s `text` field from [Anima / Krea 2](examples/Prompt_Refiner_Anima_Krea2.json) or [Krea 2 Anime Hybrid](examples/Krea2_Anime_Hybrid.json) into `instructions`.
+
 Open the [example workflow](examples/Prompt_Refiner.json), select an installed Generate Text compatible model in Load CLIP and connect it to `llm`. Generation requires ComfyUI with `TextGenerateV2`. Turn off `enabled` to skip model inference and pass through the input with the optional suffix.
 
 Click **Очистить VRAM** on the toolbar or in Conditional Clean VRAM to request model unloading without running the graph. Cleanup waits for the current generation to finish.
