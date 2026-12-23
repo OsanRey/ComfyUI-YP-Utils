@@ -9,6 +9,8 @@ else:
 
 
 PRESETS = json.loads(Path(__file__).with_name("prompt_refiner_presets.json").read_text(encoding="utf-8"))
+DEFAULT_PRESET = next(iter(PRESETS))
+LEGACY_KREA = Path(__file__).with_name("krea_refiner.txt").read_text(encoding="utf-8")
 MTP = ["auto", "off", "2", "3", "4", "5", "tree2s1", "tree2s2", "tree3s1", "tree4s1m8"]
 
 
@@ -42,9 +44,9 @@ def prepare_prompt(prompt, preset, instructions, instruction_mode, use_default_t
     # Old Krea workflows stored only the preset name.
     instruction = instructions
     if not instruction.strip():
-        if preset != "Krea":
+        if preset not in ("Krea", "Krea2"):
             raise ValueError("Prompt Refiner: select a preset or fill in instructions.")
-        instruction = PRESETS["Krea2"]
+        instruction = LEGACY_KREA
     # Preserve the original separator and trailing space even after renaming.
     has_marker = instruction.rstrip().lower().endswith(("user's input:,", "user's input:"))
     if not use_default_template or instruction_mode == "prefix" or (
@@ -69,7 +71,7 @@ class PromptRefiner:
                 # Keep the first eight widgets in v1 serialization order.
                 "prompt": ("STRING", {"multiline": True, "default": ""}),
                 "enabled": ("BOOLEAN", {"default": True}),
-                "preset": (list(PRESETS), {"default": "Krea2", "tooltip": "Select a preset to fill instructions."}),
+                "preset": (list(PRESETS), {"default": DEFAULT_PRESET, "tooltip": "Select a preset to fill instructions."}),
                 "max_length": ("INT", {"default": 512, "min": 1, "max": 32768,
                                        "tooltip": "Maximum output tokens, including thinking."}),
                 "thinking": ("BOOLEAN", {"default": False,
@@ -77,7 +79,8 @@ class PromptRefiner:
                 "seed": ("INT", {"default": 0, "min": 0, "max": 0xffffffffffffffff,
                                  "control_after_generate": False}),
                 "suffix": ("STRING", {"default": "", "tooltip": "Added after generation, even when disabled."}),
-                "instructions": ("STRING", {"default": PRESETS["Krea2"], "multiline": True,
+                "instructions": ("STRING", {"default": PRESETS[DEFAULT_PRESET], "multiline": True,
+                                            "yp_presets": PRESETS,
                                             "tooltip": "Editable instruction saved in this workflow."}),
                 "temperature": ("FLOAT", {"default": 0.7, "min": 0.01, "max": 2.0, "step": 0.01}),
                 "sampling": (["on", "off"], {"advanced": True}),
@@ -105,7 +108,7 @@ class PromptRefiner:
             return ["llm"]
         return []
 
-    def refine(self, prompt, enabled=True, preset="Krea2", max_length=512, thinking=False,
+    def refine(self, prompt, enabled=True, preset=DEFAULT_PRESET, max_length=512, thinking=False,
                seed=0, suffix="", instructions=None, temperature=0.7, sampling="on", top_k=64,
                top_p=0.95, min_p=0.05, repetition_penalty=1.05, presence_penalty=0.0,
                use_default_template=True, mtp="auto", instruction_mode="auto", llm=None):

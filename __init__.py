@@ -10,6 +10,7 @@ from .prompt_refiner import PromptRefiner
 from .latent_canvas import LatentCanvas
 from .masterpiece_master import MasterpieceMaster, NegativeMaster, register_masterpiece_routes
 from .moss_style import MOSSStyleBuilder, register_moss_routes
+from .universal_loader import UniversalLoader
 
 
 CATEGORY = "YP Utils"
@@ -467,6 +468,7 @@ class CameraAngle:
 
 
 NODE_CLASS_MAPPINGS = {
+    "YP_UniversalLoader": UniversalLoader,
     "YP_PromptRefiner": PromptRefiner,
     "YP_MOSSStyleBuilder": MOSSStyleBuilder,
     "YP_MasterpieceMaster": MasterpieceMaster,
@@ -485,6 +487,7 @@ NODE_CLASS_MAPPINGS = {
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
+    "YP_UniversalLoader": "Universal Model Loader (YP)",
     "YP_PromptRefiner": "Prompt Refiner",
     "YP_MOSSStyleBuilder": "MOSS Style Builder",
     "YP_MasterpieceMaster": "Masterpiece Master",

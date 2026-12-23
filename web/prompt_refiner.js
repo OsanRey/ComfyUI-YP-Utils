@@ -116,7 +116,7 @@ function enableDragging(dialog) {
 
 async function readLibrary(seed) {
     const response = await api.getUserData(file, {cache:"no-store"});
-    if (response.status === 404) return [seed];
+    if (response.status === 404) return seed;
     if (!response.ok) throw new Error("HTTP " + response.status);
     const items = await response.json();
     if (!Array.isArray(items) || items.some(item =>
@@ -279,7 +279,9 @@ app.registerExtension({
     },
     async beforeRegisterNodeDef(type, data) {
         if (data.name !== "YP_PromptRefiner") return;
-        const seed = {name:"Krea2", text:data.input.required.instructions[1].default};
+        const options = data.input.required.instructions[1];
+        const seed = Object.entries(options.yp_presets ?? {Krea2: options.default})
+            .map(([name, text]) => ({name, text}));
         try {
             updateLibrary(await readLibrary(seed));
         } catch (error) {

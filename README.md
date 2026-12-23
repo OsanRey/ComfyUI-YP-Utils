@@ -24,6 +24,7 @@ Prompt tools, image browsing, resolution controls and workflow utilities for Com
 
 | Node | Purpose |
 | --- | --- |
+| **Universal Model Loader (YP)** | Browse models by family, select CLIP and VAE, and manage LoRAs. |
 | [Prompt Refiner](examples/Prompt_Refiner.json) | Refine text with a language model and access the result, original input and reasoning separately. |
 | [MOSS Style Builder](examples/MOSS_Style_Builder.md) | Build a style and save the selection in the workflow. |
 | **Masterpiece Master** | 11 quality presets, 11 model examples, 54 detail boosters, 312 tags, individual weights and a shared personal library. |
@@ -95,7 +96,7 @@ Choose the installed model in **Prompt Translator**. Loading is local-only and i
 
 ## Prompt Refiner and VRAM cleanup
 
-**Пресеты** opens a library shared across workflows in your ComfyUI profile. You can edit or delete the initial Krea2 preset. **Сохранить** saves the library in `yp_prompt_refiner_presets.json`. **Применить к ноде** copies the instruction into the workflow. Empty `instructions` load from the selected preset, including selections on a subgraph. If the preset is missing and the text is empty, the first available preset is used.
+**Пресеты** opens a library shared across workflows in your ComfyUI profile. New profiles start with four editable presets (Anima · Base + Fine-tunes, Krea 2 · Anime, Krea 2 · Photo, Natural English · Faithful). You can rename or delete any of them. Updates preserve your saved list. **Сохранить** saves the library in `yp_prompt_refiner_presets.json`. **Применить к ноде** copies the instruction into the workflow. Empty `instructions` load from the selected preset, including selections on a subgraph. If the preset is missing and the text is empty, the first available preset is used.
 
 Use `[[TAGFORGE]]` in an instruction to look up relevant tags in the adjacent [ComfyUI-YP-TagForge-Plus](https://github.com/OsanRey/ComfyUI-YP-TagForge-Plus) CSV files. The model receives up to 20 candidates (320 characters) matched by name, alias or Russian translation. The node checks generated tags against the full dictionary and retains unmatched details in prose. Comma-separated input tags are retained even when omitted by the model. For names outside the dictionary, use separate fields such as character: Name and @artist. Recognized artists receive an @ prefix. Without the dictionary it requests prose only.
 

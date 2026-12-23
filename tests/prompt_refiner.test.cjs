@@ -2,7 +2,8 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const {Krea2} = require("../prompt_refiner_presets.json");
+const defaults = require("../prompt_refiner_presets.json");
+const Krea2 = "Previous Krea instruction";
 const source = fs.readFileSync(path.join(__dirname, "../web/prompt_refiner.js"), "utf8");
 
 async function setup(storage) {
@@ -52,7 +53,7 @@ async function setup(storage) {
             this.open=callback;
         }
     }
-    await extension.beforeRegisterNodeDef(Node,{name:"YP_PromptRefiner",input:{required:{instructions:["STRING",{default:Krea2}]}}});
+    await extension.beforeRegisterNodeDef(Node,{name:"YP_PromptRefiner",input:{required:{instructions:["STRING",{default:Object.values(defaults)[0],yp_presets:defaults}]}}});
     const node=new Node();
     node.onNodeCreated();
     await node.open();
@@ -109,7 +110,7 @@ test("empty local instructions recover while existing workflow edits survive rel
 });
 
 test("native dropdown updates across nodes and only applies on selection", async () => {
-    const {Node,get,click} = await setup({});
+    const {Node,get,click} = await setup({items:[{name:"Krea2",text:Krea2}]});
     const other = new Node();
     other.onNodeCreated();
     const [preset,text] = other.widgets;
@@ -158,7 +159,7 @@ test("center, drag by title, restore in another workflow and fit smaller viewpor
 });
 
 test("edit, rename, copy, create, apply and delete across workflows", async () => {
-    const storage = {};
+    const storage = {items:[{name:"Krea2",text:Krea2}]};
     const {get,node,click} = await setup(storage);
     assert.equal(get("textarea").value,Krea2);
     get("input").value="Mine";
@@ -183,6 +184,20 @@ test("edit, rename, copy, create, apply and delete across workflows", async () =
     assert.equal(node.widgets[1].value,"Hello");
 });
 
+test("fresh profiles can edit and delete defaults without restoring them on reload", async () => {
+    const storage = {};
+    const {node,get,click} = await setup(storage);
+    const names = ["Anima · Base + Fine-tunes","Krea 2 · Anime","Krea 2 · Photo","Natural English · Faithful"];
+    assert.deepEqual(node.widgets[0].options.values,names);
+    assert.equal(node.widgets[1].value,defaults[names[0]]);
+    get("textarea").value="Edited Anima";
+    await click("save");
+    const reopened = await setup(storage);
+    assert.equal(reopened.node.widgets[1].value,"Edited Anima");
+    await reopened.click("remove");
+    assert.deepEqual((await setup(storage)).node.widgets[0].options.values,names.slice(1));
+});
+
 test("reject empty instructions, duplicate names and stale writes", async () => {
     const storage={};
     const {get,click}=await setup(storage);
@@ -191,7 +206,7 @@ test("reject empty instructions, duplicate names and stale writes", async () => 
     await click("save");
     assert.equal(storage.items,undefined);
     get("textarea").value="text";
-    get("input").value=" krea2 ";
+    get("input").value=" anima · base + fine-tunes ";
     await click("save");
     assert.equal(storage.items,undefined);
     storage.items=[];

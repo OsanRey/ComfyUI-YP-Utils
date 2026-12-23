@@ -57,17 +57,20 @@ class RefinerTests(unittest.TestCase):
         args = dict(zip(self.node.INPUT_TYPES()["required"], refiner["widgets_values"], strict=True))
         self.assertEqual(self.node.refine(**args, llm="external"), ("polished", args["prompt"], "notes"))
         self.assertEqual(self.generate.call_args.kwargs["system_prompt"], "")
-        self.assertEqual(self.generate.call_args.kwargs["prompt"], module.PRESETS["Krea2"] + args["prompt"])
+        self.assertEqual(self.generate.call_args.kwargs["prompt"], module.LEGACY_KREA + args["prompt"])
 
     def test_saved_instructions(self):
-        self.assertEqual(self.node.INPUT_TYPES()["required"]["preset"][0], ["Krea2"])
+        required = self.node.INPUT_TYPES()["required"]
+        self.assertEqual(required["preset"][0], list(module.PRESETS))
+        self.assertEqual(required["instructions"][1]["yp_presets"], module.PRESETS)
+        self.assertEqual(required["instructions"][1]["default"], module.PRESETS[module.DEFAULT_PRESET])
         self.assertIs(self.node.VALIDATE_INPUTS("My preset"), True)
-        self.assertEqual(list(module.PRESETS), ["Krea2"])
+        self.assertEqual(len(module.PRESETS), 4)
         for name in ("Krea2", "My preset", "Custom"):
             self.node.refine("x", preset=name, instructions="Edited", llm="external")
             self.assertEqual(self.generate.call_args.kwargs["system_prompt"], "Edited")
-        self.node.refine("x", preset="Renamed", instructions=module.PRESETS["Krea2"], llm="external")
-        self.assertEqual(self.generate.call_args.kwargs["prompt"], module.PRESETS["Krea2"] + "x")
+        self.node.refine("x", preset="Renamed", instructions=module.LEGACY_KREA, llm="external")
+        self.assertEqual(self.generate.call_args.kwargs["prompt"], module.LEGACY_KREA + "x")
 
     def test_lazy(self):
         self.assertEqual(self.node.check_lazy_status("x", True), [])
@@ -109,21 +112,21 @@ class RefinerTests(unittest.TestCase):
 
     def test_suffix_after_sentence(self):
         self.generate.return_value = ("A red tram.", "")
-        self.assertEqual(self.node.refine("x", llm="external", suffix="myStyle")[0], "A red tram. myStyle")
+        self.assertEqual(self.node.refine("x", llm="external", instructions="Polish", suffix="myStyle")[0], "A red tram. myStyle")
 
     def test_krea_legacy_widgets(self):
         old = ["x", True, "Krea", 512, False, 0, "", ""]
         self.node.refine(*old, llm="external")
-        krea = (ROOT / "tests" / "krea_refiner.txt").read_text(encoding="utf-8")
+        krea = (ROOT / "krea_refiner.txt").read_text(encoding="utf-8")
         self.assertEqual(self.generate.call_args.kwargs["prompt"], krea + "x")
         self.assertEqual(self.generate.call_args.kwargs["system_prompt"], "")
 
     def test_raw_and_prefix(self):
         for options in ({"instruction_mode": "prefix"}, {"use_default_template": False}):
-            self.node.refine("x", llm="external", sampling="off", **options)
+            self.node.refine("x", preset="Krea2", llm="external", sampling="off", **options)
             args = self.generate.call_args.kwargs
             self.assertEqual(args["sampling_mode"], {"sampling_mode": "off"})
-            self.assertTrue(args["prompt"].startswith(module.PRESETS["Krea2"]))
+            self.assertTrue(args["prompt"].startswith(module.LEGACY_KREA))
             self.assertEqual(args["system_prompt"], "")
 
     def test_missing_model_instructions_and_empty_response(self):

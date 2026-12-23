@@ -1,4 +1,4 @@
 * text=auto eol=lf
 *.csv -text -diff linguist-generated=true
 *.png binary
-tests/krea_refiner.txt whitespace=-blank-at-eol
+krea_refiner.txt whitespace=-blank-at-eol
