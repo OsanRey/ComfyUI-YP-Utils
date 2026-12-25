@@ -34,7 +34,7 @@ Prompt tools, image browsing, resolution controls and workflow utilities for Com
 | **Prompt Translator** | Local Russian-to-English translation using OPUS or NLLB on the CPU. |
 | **Latent Canvas** | Resolution selection, manual dimensions, batch size and an empty LATENT output. |
 | **Camera Angle** | Build viewing-angle and framing descriptions for a text prompt. |
-| **Signal** | Pass values locally or route them through a named channel. |
+| **Signal** | Pass values locally or route them through a named channel. To expose settings in another subgraph, give two unused Signals the same channel and wire one to the target fields first. The other Signal displays matching input sockets. |
 | **Signal Control Panel** | Enable, disable and bypass supported branches. |
 | **Universal Bridge** | A passthrough with sockets that follow the connected data type. |
 | **Conditional Clean VRAM** | Optionally unload models and clean memory before passing a value onward. |

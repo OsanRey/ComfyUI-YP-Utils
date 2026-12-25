@@ -311,12 +311,14 @@ async function run() {
     const mode = local.widgets.find((widget) => widget.name === "bridge_mode");
     assert.equal(mode.hidden, false);
     const earlyWire = connect(local, 0, sink(root, "CLIP")); await flush();
-    assert.equal(local.inputs.length, 1, "output-first local bridge keeps its input");
+    assert.equal(local.inputs.length, 2, "paired input and a spare");
+    assert.equal(local.inputs[0].type, "CLIP");
+    assert.equal(local.outputs[1].label, "+ value");
     assert.notEqual(local.onConnectInput(0, "CLIP"), false);
     const localSource = upstream(root, [["clip", "CLIP"], ["image", "IMAGE"]]);
     connect(localSource, 0, local); await flush();
     connect(localSource, 1, local, 1); await flush();
-    assert.deepEqual(local.outputs.map((slot) => slot.type), ["CLIP", "IMAGE"]);
+    assert.deepEqual(local.outputs.map((slot) => slot.type), ["CLIP", "IMAGE", "*"]);
     assert.strictEqual(root.links.get(earlyWire.id), earlyWire);
     assert.equal(field(local, "status"), "bridge");
     const localWire = connect(local, 1, sink(root, "IMAGE"));
@@ -376,6 +378,92 @@ async function run() {
     assert.equal(mode.hidden, false);
     assert.equal(channelWidget.options.placeholder, localID);
     assert.equal(local.properties.yp_bridge_id, localID);
+
+    // Output-first wiring reserves each pair, even if sources arrive out of order.
+    const reverse = add(root, new Signal(root)); await flush();
+    const clipWire = connect(reverse, 0, sink(root, "CLIP")); await flush();
+    connect(reverse, 0, sink(root, "CLIP")); await flush();
+    assert.equal(reverse.outputs.length, 2);
+    const imageWire = connect(reverse, 1, sink(root, "IMAGE")); await flush();
+    const thirdWire = connect(reverse, 2, sink(root, "MODEL")); await flush();
+    assert.deepEqual(reverse.inputs.map((s) => s.type), ["CLIP", "IMAGE", "MODEL", "*"]);
+    const imageInput = connect(localSource, 1, reverse, 1); await flush();
+    assert.equal(imageInput.target_slot, 1);
+    assert.equal(imageWire.origin_slot, 1);
+    assert.deepEqual(spec(reverse).ports.map((p) => p.input), ["value", "value_2", "value_3"]);
+    connect(localSource, 0, reverse, 0); await flush();
+    assert.strictEqual(root.links.get(clipWire.id), clipWire);
+    assert.strictEqual(root.links.get(imageWire.id), imageWire);
+    reverse.inputs[1].link = null;
+    root.links.delete(imageInput.id);
+    reverse.onConnectionsChange(1, 1, false); await flush();
+    assert.equal(reverse.inputs[1].type, "IMAGE");
+    reverse.outputs[1].links = [];
+    root.links.delete(imageWire.id);
+    reverse.onConnectionsChange(2, 1, false); await flush();
+    assert.equal(thirdWire.origin_slot, 1);
+    assert.strictEqual(root.links.get(thirdWire.id), thirdWire);
+    assert.deepEqual(spec(reverse).ports.map((p) => p.input), ["value", "value_3"]);
+    const capacityGraph = graph();
+    const full = add(capacityGraph, new Signal(capacityGraph)); await flush();
+    for (let index = 0; index < 64; index++) {
+        connect(full, index, sink(capacityGraph, "IMAGE")); await flush();
+    }
+    assert.equal(full.inputs.length, 64);
+    assert.equal(full.outputs.length, 64);
+    assert.equal(spec(full).ports.length, 64);
+
+    // Two sibling subgraphs. The processing side defines the field list,
+    // while the control side has sockets only, including a prewired boundary.
+    const workflow = graph();
+    function childGraph() {
+        const child = graph();
+        child.rootGraph = workflow;
+        child.inputNode = { id: -10 };
+        child.inputs = [{ id: "in", name: "value", type: "*" }];
+        workflow.subgraphs.set(nextNodeId, child);
+        child.host = add(workflow, { id: nextNodeId++, graph: workflow, subgraph: child,
+            inputs: [{ name: "value", type: "*", link: null }], outputs: [],
+            getWidgetFromSlot(s) { return s._widget; },
+            _setWidget(boundary, slot, widget) { slot._widget = widget; } });
+        return child;
+    }
+    const controls = childGraph(), processing = childGraph();
+    const peer = add(controls, new Signal(controls, "test"));
+    const outputSide = add(processing, new Signal(processing, "test"));
+    const refiner = add(processing, { id: nextNodeId++, graph: processing,
+        inputs: ["prompt", "enabled", "preset"].map((name, i) =>
+            ({ name, type: ["STRING", "BOOLEAN", "COMBO"][i], link: null })),
+        widgets: [{name:"prompt", value:"woman,"}, {name:"enabled", value:true},
+            {name:"preset", value:"Anima", options:{values:["Anima","Krea2"]}}] });
+    const prewired = connect({id:-10, outputs:[{type:"*"}]}, 0, peer);
+    await flush();
+    const promptWire = connect(outputSide, 0, refiner, 0); await flush();
+    assert.equal(outputSide.outputs[1].label, "+ value");
+    connect(outputSide, 1, refiner, 1); await flush();
+    const presetWire = connect(outputSide, 2, refiner, 2); await flush();
+    assert.equal(peer.outputs.length, 0);
+    assert.deepEqual(Array.from(peer.inputs, (s) => [s.label, s.type]),
+        [["prompt","STRING"], ["enabled","BOOLEAN"], ["preset","COMBO"]]);
+    assert.equal(peer.widgets.some((w) => w.name === "prompt"), false);
+    assert.equal(peer.getWidgetFromSlot(peer.inputs[2]), refiner.widgets[2]);
+    assert.equal(controls.host.inputs[0]._widget, refiner.widgets[0]);
+    assert.equal(controls.host.inputs[0].type, "STRING");
+    assert.equal(spec(peer).role, "INPUTS");
+    assert.deepEqual(spec(peer).ports, spec(outputSide).ports);
+    const presetInput = connect(upstream(controls, [["choice", "COMBO"]]), 0, peer, 2);
+    await flush();
+    assert.equal(peer.inputs[2].label, "preset");
+    assert.equal(peer.inputs[0].link, prewired.id);
+    const enabled = refiner.inputs[1];
+    processing.links.delete(enabled.link); enabled.link = null;
+    outputSide.outputs[1].links = [];
+    outputSide.onConnectionsChange(2, 1, false); await flush();
+    assert.equal(presetWire.origin_slot, 1);
+    assert.equal(presetInput.target_slot, 1);
+    assert.equal(promptWire.origin_slot, 0);
+    assert.deepEqual(spec(peer).ports.map((p) => p.input), ["value","value_3"]);
+    assert.deepEqual(spec(peer).ports, spec(outputSide).ports);
 
     // Native Subgraph unpack reconnects serialized indices after configure,
     // while inputs are still empty. Widget sockets must keep their positions.

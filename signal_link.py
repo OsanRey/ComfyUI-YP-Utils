@@ -266,7 +266,7 @@ def _ensure_execution_anchor(prompt):
 def inject_signal_links(request):
     """Resolve workflow-local channels by persistent port IDs, before validation.
 
-    Only physical source inputs publish values. Receiver dependencies are
+    Physical links and promoted subgraph fields publish values. Receiver dependencies are
     rebuilt on every request, including when this handler is called twice.
     ComfyUI has already flattened Subgraph execution instances at this point.
     """
@@ -301,13 +301,18 @@ def inject_signal_links(request):
         spec = _port_map(inputs)
         receiving = spec is not None and spec["role"] == "RECEIVER"
         physical = [key for key in names if _is_link(inputs.get(key))] if not receiving else []
-        if physical:
+        # ComfyUI flattens an unconnected promoted subgraph widget to a
+        # literal. Only the explicitly paired field sender can publish these.
+        fields = {port["input"] for port in spec["ports"]
+                  if isinstance(inputs.get(port["input"]), (str, int, float, bool))
+                  } if spec and spec["role"] == "INPUTS" and name else set()
+        if physical or fields:
             if (local_mode if not name else modes.get(name)) == "SKIP":
                 for key in physical:
                     inputs[key] = _skip_upstream(prompt, inputs[key])
             ports = spec["ports"] if spec else [{"id": "legacy", "input": "value"}]
             published = {port["id"]: index for index, port in enumerate(ports)
-                         if port["input"] in physical}
+                         if port["input"] in physical or port["input"] in fields}
             if name:
                 sources[name].append((str(node_id), published))
             inputs.pop("signal_mode", None)

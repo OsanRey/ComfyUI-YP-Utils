@@ -184,6 +184,25 @@ test("edit, rename, copy, create, apply and delete across workflows", async () =
     assert.equal(node.widgets[1].value,"Hello");
 });
 
+test("preset follows a Signal field promoted in a separate subgraph", async () => {
+    const {node, tick} = await setup({items:[
+        {name:"Krea2",text:"First"}, {name:"Anime",text:"Second"},
+    ]});
+    const combo = {name:"choice", value:"Anime", options:{}};
+    const controls = {inputNode:{id:-10}, inputs:[{id:"boundary"}],
+        links:{1:{origin_id:-10,origin_slot:0}}};
+    controls.rootGraph = {nodes:[{subgraph:controls, inputs:[{name:"choice"}], widgets:[combo]}]};
+    const sender = {graph:controls, inputs:[{name:"value_3",link:1}]};
+    const receiver = {__ypFieldSender:sender, properties:{yp_signal_ports:[{input:"value_3"}]}};
+    node.graph = {links:{2:{origin_id:42,origin_slot:0}},getNodeById:()=>receiver};
+    node.inputs = [{name:"preset",link:2}];
+    tick();
+    assert.equal(node.widgets[1].value,"Second");
+    combo.value = "Krea2";
+    tick();
+    assert.equal(node.widgets[1].value,"First");
+});
+
 test("fresh profiles can edit and delete defaults without restoring them on reload", async () => {
     const storage = {};
     const {node,get,click} = await setup(storage);

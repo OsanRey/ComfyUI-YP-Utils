@@ -18,6 +18,25 @@ def entry(class_type, **inputs):
 
 
 class SignalLinkTests(unittest.TestCase):
+    def test_subgraph_fields_publish_literals_and_links(self):
+        names = ["value", "value_2", "value_3", "value_4", "value_5"]
+        ports = [{"id": "field:" + name, "input": name} for name in names]
+        def mapping(role):
+            return json.dumps({"version": 2, "role": role, "ports": ports})
+        prompt = {
+            "1:2": entry(module.SIGNAL, channel="test", port_map=mapping("INPUTS"),
+                         value="", value_2=False, value_3="Anima", value_4=0, value_5=["seed", 0]),
+            "3:4": entry(module.SIGNAL, channel="test", port_map=mapping("RECEIVER")),
+            "3:5": entry("YP_PromptRefiner", prompt=["3:4", 0], enabled=["3:4", 1],
+                         preset=["3:4", 2], max_length=["3:4", 3], seed=["3:4", 4]),
+        }
+        for _ in range(2):
+            module.inject_signal_links({"prompt": prompt})
+            for index, key in enumerate(names):
+                self.assertEqual(prompt["3:4"]["inputs"][key], ["1:2", index])
+        self.assertEqual(module.prompt_without_signals(prompt)["3:5"]["inputs"],
+                         dict(prompt="", enabled=False, preset="Anima", max_length=0, seed=["seed", 0]))
+
     def test_skip_upstream_preserves_shared_processing_and_stops_at_ambiguity(self):
         class ImageSource:
             RETURN_TYPES = ("IMAGE",)

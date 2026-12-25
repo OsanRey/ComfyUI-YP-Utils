@@ -132,7 +132,7 @@ function updateChannelHint(node) {
     if (!widget) return;
     widget.options ??= {};
     widget.label = "Канал";
-    widget.options.tooltip = "Пустой канал — локальный мост. Его @bridge_ID используется в Signal Control Panel. Имя канала связывает передатчик и приёмники.";
+    widget.options.tooltip = "Пустой канал — локальный мост. Для выноса настроек задайте двум Signal один канал и соедините выходы одного с полями ноды. На втором появятся соответствующие входы.";
     const hint = !channel(node) ? node.properties?.yp_bridge_id ?? "" : "";
     if (widget.options.placeholder !== hint) {
         widget.options.placeholder = hint;
@@ -282,19 +282,47 @@ function sourcePorts(node) {
     });
 }
 
-function syncInputs(node, receiving) {
+function bridgePorts(node, wired) {
+    const ports = [];
+    for (const [index, input] of node.inputs.filter(isValue).entries()) {
+        const id = inputIdentity(node, input);
+        const source = wired.find((port) => port.id === id);
+        if (source) {
+            ports.push(source);
+            continue;
+        }
+        // Keep the pair in place even when only its downstream end is wired.
+        const output = node.outputs.find((slot) => slot._ypSignalPortId === id) ?? node.outputs[index];
+        if (!output?.links?.length) continue;
+        if (output._ypSignalPortId && ![id, "neutral", "legacy"].includes(output._ypSignalPortId)) continue;
+        output._ypSignalPortId = id;
+        const targets = output.links.map((key) => {
+            const link = linkById(node.graph, key);
+            if (!link) return null;
+            return node.graph.getNodeById?.(link.target_id)?.inputs?.[link.target_slot];
+        }).filter(Boolean);
+        const target = targets.find((slot) => concrete(slot.type)) ?? targets[0];
+        ports.push({ id, input: input.name, type: target?.type ?? ANY,
+            name: target?.label || target?.name || input.name, pending: true });
+    }
+    return ports;
+}
+
+function syncInputs(node, receiving, ports) {
     const before = [...(node.inputs ?? [])];
     if (receiving) {
         for (let i = before.length - 1; i >= 0; i--) {
             if (isValue(before[i]) && before[i].link == null) node.removeInput?.(i);
         }
     } else {
-        const connected = wiredInputs(node);
-        const free = (node.inputs ?? []).filter((slot) => isValue(slot) && slot.link == null);
+        const reserved = new Set(ports.filter((port) => port.pending).map((port) => port.input));
+        const occupied = (slot) => slot.link != null || reserved.has(slot.name);
+        const connected = before.filter((slot) => isValue(slot) && occupied(slot));
+        const free = before.filter((slot) => isValue(slot) && !occupied(slot));
         const spare = connected.length < MAX_SIGNAL_OUTPUTS ? free[0] : null;
         for (let i = (node.inputs?.length ?? 0) - 1; i >= 0; i--) {
             const slot = node.inputs[i];
-            if (isValue(slot) && slot.link == null && slot !== spare) node.removeInput?.(i);
+            if (isValue(slot) && !occupied(slot) && slot !== spare) node.removeInput?.(i);
         }
         if (!spare && connected.length < MAX_SIGNAL_OUTPUTS) {
             const used = new Set((node.inputs ?? []).map((slot) => slot.name));
@@ -303,15 +331,15 @@ function syncInputs(node, receiving) {
             node.addInput?.(name, ANY);
         }
         const slots = node.inputs ?? [];
-        const ordered = [...slots.filter((slot) => !isValue(slot)), ...wiredInputs(node),
-            ...slots.filter((slot) => isValue(slot) && slot.link == null)];
+        const ordered = [...slots.filter((slot) => !isValue(slot)), ...connected,
+            ...slots.filter((slot) => isValue(slot) && !occupied(slot))];
         if (ordered.some((slot, i) => slot !== slots[i])) node.inputs = ordered;
         for (const [index, slot] of (node.inputs ?? []).entries()) {
             const link = linkById(node.graph, slot.link);
             if (link) link.target_slot = index;
-            if (isValue(slot) && slot.link == null) {
+            if (isValue(slot) && !occupied(slot)) {
                 slot.type = ANY;
-                slot.label = wiredInputs(node).length ? "+ value" : "value";
+                slot.label = connected.length ? "+ value" : "value";
             }
         }
     }
@@ -365,12 +393,12 @@ function syncOutputs(node, ports) {
     return changed;
 }
 
-function applyPorts(node, ports, role, status) {
-    let changed = syncInputs(node, role === "RECEIVER");
+function applyPorts(node, ports, role, status, reverse = false) {
+    let changed = role === "INPUTS" ? syncFieldInputs(node, ports) : syncInputs(node, role === "RECEIVER", ports);
     let inputsChanged = false;
     for (const port of ports) {
         const input = node.inputs?.find((slot) => slot.name === port.input);
-        if (!input || input.link == null) continue;
+        if (!input || (input.link == null && !port.pending)) continue;
         inputsChanged ||= input.label !== port.name || input.type !== port.type;
         input.label = port.name;
         input.type = port.type;
@@ -378,7 +406,15 @@ function applyPorts(node, ports, role, status) {
         if (link) { link.type = port.type; syncInputBoundary(node, port.type, link); }
     }
     if (inputsChanged) notifySlots(node, 1);
-    changed = syncOutputs(node, ports) || changed;
+    let visible = ports;
+    if (role === "INPUTS") visible = [];
+    else if (reverse && ports.length < MAX_SIGNAL_OUTPUTS) {
+        visible = [...ports, { id: "field-spare", name: "+ value", type: ANY }];
+    } else if (!channel(node) && role === "SOURCE" && ports.length < MAX_SIGNAL_OUTPUTS) {
+        const spare = node.inputs.filter(isValue)[ports.length];
+        if (spare) visible = [...ports, { id: inputIdentity(node, spare), name: "+ value", type: ANY }];
+    }
+    changed = syncOutputs(node, visible) || changed;
     const saved = ports.map(({ id, input, name, type }) => ({ id, input, name, type }));
     const spec = JSON.stringify({ version: 2, role,
         ports: role === "WAITING" ? [] : saved.map(({ id, input }) => ({ id, input })) });
@@ -407,7 +443,7 @@ function display(node, type, role, status) {
     const base = node.__ypSignalBaseTitle ?? "Signal";
     const state = { bridge: "", connected: "", waiting: "ожидание", bypassed: "OFF",
         skipped: "← пропуск", conflict: "конфликт", "no source": "нет источника" }[status] ?? status;
-    const roleLabel = !channel(node) ? "Мост" : role === "SOURCE" ? "Передатчик" : role === "RECEIVER" ? "Приёмник" : "Signal";
+    const roleLabel = !channel(node) ? "Мост" : role === "INPUTS" ? "Входы" : role === "SOURCE" ? "Передатчик" : role === "RECEIVER" ? "Приёмник" : "Signal";
     const title = `${base} · ${roleLabel} · ${type}${state ? ` · ${state}` : ""}`;
     if (node.title !== title) node.title = title;
     if (changed) node.setDirtyCanvas?.(true, true);
@@ -660,6 +696,106 @@ function updatePanels(root, sources, receivers, byChannel, modes) {
     }
 }
 
+// A receiver can define its channel from the destination fields. The peer
+// exposes ordinary sockets, without copying widgets or their values.
+function fieldPorts(receiver, sender) {
+    const ports = [];
+    const previous = receiver.properties.yp_signal_ports ?? [];
+    const used = new Set(previous.map((p) => p.input));
+    if (sender?.properties.yp_signal_role === "INPUTS") {
+        for (const slot of wiredInputs(sender)) used.add(slot.name);
+    }
+    for (const output of receiver.outputs) {
+        if (!output.links?.length) continue;
+        const link = linkById(receiver.graph, output.links[0]);
+        if (!link) return null;
+        const target = receiver.graph.getNodeById?.(link.target_id);
+        const slot = target?.inputs?.[link.target_slot];
+        if (!slot || !concrete(slot.type)) return null;
+        if (!receiver.properties.yp_field_receiver &&
+            !["STRING", "BOOLEAN", "INT", "FLOAT", "COMBO"].includes(slot.type)) return null;
+        const old = previous.find((p) => p.id === output._ypSignalPortId);
+        const input = old?.input ?? Array.from({ length: MAX_SIGNAL_OUTPUTS }, (_, i) => valueName(i))
+            .find((name) => !used.has(name));
+        if (!input) return null;
+        used.add(input);
+        const id = receiver.properties.yp_signal_uid + ":field:" + input;
+        const widget = slot._widget ?? target.getWidgetFromSlot?.(slot) ?? target.widgets?.find((w) =>
+            w.name === (slot.widget?.name ?? slot.name));
+        ports.push({ id, input, name: slot.label || slot.name, type: slot.type, widget, output });
+    }
+    for (const port of ports) port.output._ypSignalPortId = port.id;
+    return ports.length ? ports : null;
+}
+
+function syncFieldInputs(node, ports) {
+    const before = [...node.inputs];
+    const names = new Set(ports.map((port) => port.input));
+    for (let i = before.length - 1; i >= 0; i--) {
+        const slot = before[i];
+        if (isValue(slot) && !names.has(slot.name) && slot.link == null) node.removeInput(i);
+    }
+    let updated = false;
+    const fields = ports.map((port) => {
+        const slot = node.inputs.find((slot) => slot.name === port.input) ?? node.addInput(port.input, port.type);
+        updated ||= slot.type !== port.type || slot.label !== port.name;
+        slot.type = port.type;
+        slot.label = port.name;
+        return slot;
+    });
+    const ordered = [...node.inputs.filter((s) => !isValue(s)), ...fields,
+        ...node.inputs.filter((s) => isValue(s) && !names.has(s.name))];
+    const changed = before.length !== ordered.length || ordered.some((s, i) => s !== before[i]);
+    if (changed) node.inputs = ordered;
+    for (const [index, slot] of node.inputs.entries()) {
+        const link = linkById(node.graph, slot.link);
+        if (link) link.target_slot = index;
+    }
+    node.__ypFieldWidgets = new Map(ports.map((p) => [p.input, p.widget]));
+    // An existing subgraph input may have been connected before the remote
+    // field was chosen, or restored before both subgraphs were available.
+    for (const slot of fields) {
+        const widget = node.__ypFieldWidgets.get(slot.name);
+        const link = linkById(node.graph, slot.link);
+        if (!widget || !link || link.origin_id !== node.graph.inputNode?.id) continue;
+        const boundary = node.graph.inputs?.[link.origin_slot];
+        if (!boundary) continue;
+        for (const host of hosts(node.graph)) {
+            const input = hostSlot(host, boundary, link.origin_slot, "inputs");
+            if (input && input.link == null && !host.getWidgetFromSlot?.(input)) {
+                host._setWidget?.(boundary, input, widget, undefined);
+            }
+        }
+    }
+    if (changed || updated) notifySlots(node, 1);
+    return changed || updated;
+}
+
+function fieldChannels(active) {
+    const groups = new Map(), result = new Map();
+    for (const node of active) {
+        const name = channel(node);
+        if (!name) continue;
+        if (!groups.has(name)) groups.set(name, []);
+        groups.get(name).push(node);
+    }
+    for (const group of groups.values()) {
+        if (group.length > 2) continue;
+        const receiver = group.find(hasOutputConnections);
+        if (!receiver || wiredInputs(receiver).length) continue;
+        const sender = group.find((node) => node !== receiver);
+        if (sender && (hasOutputConnections(sender) || (wiredInputs(sender).length &&
+            sender.properties.yp_signal_role !== "INPUTS" && sourcePorts(sender).some((p) => p.available)))) continue;
+        if (receiver.properties.yp_signal_role === "RECEIVER" && !receiver.properties.yp_field_receiver &&
+            receiver.properties.yp_signal_ports?.some((p) => !["legacy", "neutral"].includes(p.id))) continue;
+        const ports = fieldPorts(receiver, sender);
+        if (!ports) continue;
+        result.set(receiver, { ports, sender });
+        if (sender) result.set(sender, { ports, receiver });
+    }
+    return result;
+}
+
 function syncRoot(root, finalize = false) {
     if (!root || app.configuringGraph || syncing.has(root)) return;
     syncing.add(root);
@@ -668,15 +804,44 @@ function syncRoot(root, finalize = false) {
         const sources = [], receivers = [], byChannel = new Map();
         const modes = controlModes(root);
         const specs = new Map();
+        for (const node of active) ensureState(node);
+        const fields = fieldChannels(active);
+        let changed = false;
         for (const node of active) {
-            ensureState(node);
+            const pair = fields.get(node);
+            node.__ypFieldSender = pair?.sender;
+            node.__ypFieldWidgets = null;
+            if (pair) {
+                const { ports, sender, receiver } = pair;
+                const mode = modeFor(node, modes);
+                const status = mode === "BYPASS" ? "bypassed" : mode === "SKIP" ? "skipped" : mode === "CONFLICT" ||
+                    instanceCount((sender ?? node).graph) > 1 ? "conflict" :
+                    !receiver && !sender ? "no source" :
+                    wiredInputs(sender ?? node).length < ports.length ? "waiting" : "connected";
+                if (receiver) {
+                    sources.push(node);
+                    byChannel.set(channel(node), Array.from({ length: instanceCount(node.graph) },
+                        () => ({ node, ports, type: ports.map((p) => p.type).join(", ") })));
+                    changed = applyPorts(node, ports, "INPUTS", status) || changed;
+                } else {
+                    node.properties.yp_field_receiver = true;
+                    receivers.push(node);
+                    changed = applyPorts(node, ports, "RECEIVER", status, true) || changed;
+                }
+                continue;
+            }
+            if (node.properties.yp_field_receiver && !hasOutputConnections(node)) {
+                delete node.properties.yp_field_receiver;
+                node.properties.yp_signal_ports = [];
+            }
             const control = !channel(node) ? modes.get(node.properties.yp_bridge_id) : null;
             if (control === "ACTIVE" || control === "BYPASS" || control === "SKIP") {
                 const mode = node.widgets?.find((widget) => widget.name === "bridge_mode");
                 if (mode) mode.value = control === "ACTIVE" ? "ON" : "OFF";
                 node.properties.yp_bridge_mode = control === "ACTIVE" ? "ON" : "OFF";
             }
-            const ports = sourcePorts(node);
+            const wired = sourcePorts(node);
+            const ports = channel(node) ? wired : bridgePorts(node, wired);
             specs.set(node, ports);
             if (!ports.length) continue;
             sources.push(node);
@@ -688,8 +853,8 @@ function syncRoot(root, finalize = false) {
             for (let i = 0; i < instanceCount(node.graph); i++) matches.push({ node, ports: available, type });
             byChannel.set(channel(node), matches);
         }
-        let changed = false;
         for (const node of active) {
+            if (fields.has(node)) continue;
             const own = specs.get(node);
             const matches = byChannel.get(channel(node)) ?? [];
             const mode = modeFor(node, modes);
@@ -704,17 +869,27 @@ function syncRoot(root, finalize = false) {
                 const ports = matches.length === 1 ? matches[0].ports :
                     known.length ? known.map((port) => ({ ...port, type: ANY })) :
                     [{ id: "legacy", name: "value", type: ANY }];
+                // A bridge wired from the output side can become a receiver.
+                // Adopt the channel IDs by position only on this first binding.
+                for (const [index, port] of ports.entries()) {
+                    const output = node.outputs?.[index];
+                    const localId = node.properties.yp_signal_input_ids[known[index]?.input];
+                    if (localId && output?._ypSignalPortId === localId) {
+                        output._ypSignalPortId = port.id;
+                    }
+                }
                 changed = applyPorts(node, ports.map((port, i) => ({ ...port, input: valueName(i) })),
                     "RECEIVER", status) || changed;
             } else {
                 // An unused neutral node has a single socket to choose its role.
                 const output = node.outputs?.[0];
-                const id = output?._ypSignalPortId ?? "neutral";
+                const id = channel(node) ? output?._ypSignalPortId ?? "neutral" : "neutral";
                 changed = applyPorts(node, [{ id, input: "value", name: "value", type: ANY }],
                     "WAITING", mode === "BYPASS" ? "bypassed" : mode === "CONFLICT" ? "conflict" : "waiting") || changed;
             }
         }
         for (const node of sources) {
+            if (fields.has(node)) continue;
             const name = channel(node), matches = byChannel.get(name) ?? [];
             const mode = modeFor(node, modes);
             const status = matches.length > 1 || mode === "CONFLICT" ? "conflict" :
@@ -908,6 +1083,10 @@ app.registerExtension({
             if (args[0] === 1 || args[0] === 2) schedule(rootOf(this));
             return result;
         };
+        const getWidget = nodeType.prototype.getWidgetFromSlot;
+        nodeType.prototype.getWidgetFromSlot = function (slot) {
+            return this.__ypFieldWidgets?.get(slot?.name) ?? getWidget?.call(this, slot);
+        };
         const beforeConnect = nodeType.prototype.onBeforeConnectInput;
         nodeType.prototype.onBeforeConnectInput = function (slot, ...args) {
             if (!app.configuringGraph && !this.__ypSignalLoading && receiverInputLocked(this)) return false;
@@ -916,7 +1095,8 @@ app.registerExtension({
                 // LiteGraph validates types before onConnectInput. Temporarily
                 // accept any new source so an existing STRING link can be
                 // replaced directly by IMAGE, LATENT, etc.
-                this.inputs[requested].type = ANY;
+                const input = this.inputs[requested];
+                if (!this.__ypFieldWidgets && (channel(this) || input.link != null)) input.type = ANY;
                 queueMicrotask(() => schedule(rootOf(this)));
             }
             return requested;

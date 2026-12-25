@@ -48,6 +48,10 @@ export function inputWidgets(node, name, seen = new Set()) {
         });
     }
     const source = graph.getNodeById?.(link.origin_id);
+    if (source?.__ypFieldSender) {
+        const port = source.properties?.yp_signal_ports?.[link.origin_slot];
+        return port ? inputWidgets(source.__ypFieldSender, port.input, next) : [];
+    }
     if (source?.type === "Reroute") return inputWidgets(source, source.inputs?.[0]?.name, next);
     return source?.type === "PrimitiveNode" && source.widgets?.[0] ? [source.widgets[0]] : [];
 }
