@@ -8,6 +8,20 @@ m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)
 
 class MasterpieceTests(unittest.TestCase):
+    def test_packaged_libraries_and_first_edit(self):
+        import shutil
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as folder, patch.object(m, "__file__", str(Path(folder) / "masterpiece_master.py")):
+            shutil.copytree(Path(__file__).parents[1] / "presets", Path(folder) / "presets")
+            for filename, negative, count in [("masterpiece_master_presets.json", False, 5),
+                                              ("negative_master_presets.json", True, 1)]:
+                path = Path(folder) / filename
+                entries = m.read_presets(path, negative=negative)
+                self.assertEqual(len(entries), count)
+                self.assertFalse(path.exists())
+                m.change_preset(dict(action="delete", id=entries[0]["id"]), path, negative=negative)
+                self.assertEqual(m.read_presets(path, negative=negative), entries[1:])
+
     def test_library_crud_and_exact_text(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / 'library.json'

@@ -53,5 +53,6 @@ export function inputWidgets(node, name, seen = new Set()) {
         return port ? inputWidgets(source.__ypFieldSender, port.input, next) : [];
     }
     if (source?.type === "Reroute") return inputWidgets(source, source.inputs?.[0]?.name, next);
+    if (source?.type === "PrimitiveBoolean") return inputWidgets(source, "value", next);
     return source?.type === "PrimitiveNode" && source.widgets?.[0] ? [source.widgets[0]] : [];
 }

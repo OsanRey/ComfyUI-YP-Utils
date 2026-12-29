@@ -728,6 +728,30 @@ function fieldPorts(receiver, sender) {
     return ports.length ? ports : null;
 }
 
+// LiteGraph separates plain sockets from widget rows during drag and drop.
+// Its native lookup only sees local widgets, while Signal borrows a remote one.
+const fieldBoundaries = new WeakSet();
+function exposeFieldWidgets(boundary, graph) {
+    const original = boundary.getConnectedWidgets;
+    if (typeof original !== "function" || fieldBoundaries.has(boundary)) return;
+    Object.defineProperty(boundary, "getConnectedWidgets", {
+        configurable: true, writable: true,
+        value(...args) {
+            const widgets = [...original.apply(this, args)];
+            for (const id of this.linkIds ?? []) {
+                const link = linkById(graph, id);
+                if (!link) continue;
+                const target = graph.getNodeById(link.target_id);
+                const slot = target?.inputs?.[link.target_slot];
+                const widget = target?.__ypFieldWidgets?.get(slot?.name);
+                if (widget && !widgets.includes(widget)) widgets.push(widget);
+            }
+            return widgets;
+        },
+    });
+    fieldBoundaries.add(boundary);
+}
+
 function syncFieldInputs(node, ports) {
     const before = [...node.inputs];
     const names = new Set(ports.map((port) => port.input));
@@ -754,12 +778,29 @@ function syncFieldInputs(node, ports) {
     node.__ypFieldWidgets = new Map(ports.map((p) => [p.input, p.widget]));
     // An existing subgraph input may have been connected before the remote
     // field was chosen, or restored before both subgraphs were available.
+    const labels = {};
     for (const slot of fields) {
         const widget = node.__ypFieldWidgets.get(slot.name);
         const link = linkById(node.graph, slot.link);
-        if (!widget || !link || link.origin_id !== node.graph.inputNode?.id) continue;
+        if (!link || String(link.origin_id) !== String(node.graph.inputNode?.id)) continue;
         const boundary = node.graph.inputs?.[link.origin_slot];
         if (!boundary) continue;
+        exposeFieldWidgets(boundary, node.graph);
+        // ComfyUI derives the boundary name from the execution key (value_N).
+        // Rename only the display label, preserving widget IDs and user edits.
+        const key = boundary.id ?? boundary.name;
+        const current = boundary.displayName ?? boundary.label ?? boundary.name;
+        const previous = node.properties.yp_field_labels?.[key];
+        if ((current === boundary.name && /^value(?:_\d+)*$/.test(current)) ||
+            (previous != null && current === previous)) {
+            labels[key] = slot.label;
+            if (current !== slot.label) {
+                if (node.graph.renameInput) node.graph.renameInput(boundary, slot.label);
+                else boundary.label = slot.label;
+                updated = true;
+            }
+        }
+        if (!widget) continue;
         for (const host of hosts(node.graph)) {
             const input = hostSlot(host, boundary, link.origin_slot, "inputs");
             if (input && input.link == null && !host.getWidgetFromSlot?.(input)) {
@@ -767,6 +808,7 @@ function syncFieldInputs(node, ports) {
             }
         }
     }
+    node.properties.yp_field_labels = labels;
     if (changed || updated) notifySlots(node, 1);
     return changed || updated;
 }

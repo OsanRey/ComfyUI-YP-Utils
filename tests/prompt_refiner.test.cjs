@@ -2,7 +2,8 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const defaults = require("../prompt_refiner_presets.json");
+const profiles = require("../prompt_refiner_presets.json");
+const defaults = Object.fromEntries(profiles.map(p=>[p.name,p.text]));
 const Krea2 = "Previous Krea instruction";
 const source = fs.readFileSync(path.join(__dirname, "../web/prompt_refiner.js"), "utf8");
 
@@ -44,21 +45,34 @@ async function setup(storage) {
         },
     };
     new Function("app","api","document","Option","confirm","prompt","setInterval",helpers+source.slice(source.indexOf("const file")))(
-        {registerExtension:e=>extension=e}, api, document, class {}, ()=>true, ()=>"Copy", fn=>tick=fn);
+        {registerExtension:e=>extension=e,ui:{settings:{getSettingValue:()=>storage.timing}}}, api, document, class {}, ()=>true, ()=>"Copy", fn=>tick=fn);
     extension.setup();
     class Node {
+        configure(info) { return info.widgets_values; }
         widgets = [{name:"preset",options:{}},{name:"instructions"}];
         addWidget(type,name,value,callback,options) {
             assert.equal(options.serialize,false);
             this.open=callback;
         }
     }
-    await extension.beforeRegisterNodeDef(Node,{name:"YP_PromptRefiner",input:{required:{instructions:["STRING",{default:Object.values(defaults)[0],yp_presets:defaults}]}}});
+    await extension.beforeRegisterNodeDef(Node,{name:"YP_PromptRefiner",input:{required:{instructions:["STRING",{default:Object.values(defaults)[0],yp_presets:defaults,yp_profiles:profiles,yp_initial_text:storage.initialText}]}}});
     const node=new Node();
     node.onNodeCreated();
     await node.open();
     return {get, node, Node, tick, dialog, view, click:key=>get("#"+key).onclick()};
 }
+
+test("seed control preserves legacy fields and saved modes", async () => {
+    const {node} = await setup({});
+    node.widgets[6] = {name:"control_after_generate"};
+    const legacy = ["prompt", true, "Anime", 512, false, 42, "increment", "instructions", 0.7, "on"];
+    for (const values of [legacy, legacy.slice(0, 8)]) {
+        const migrated = node.configure({widgets_values:values});
+        assert.deepEqual(migrated, [...values.slice(0, 6), "fixed", ...values.slice(6)]);
+        migrated[6] = "randomize";
+        assert.equal(node.configure({widgets_values:migrated}), migrated);
+    }
+});
 
 test("Krea subgraph restores blank instructions and follows the outer combo", async () => {
     const {node, tick} = await setup({items:[
@@ -76,7 +90,7 @@ test("Krea subgraph restores blank instructions and follows the outer combo", as
     preset.value="Krea";
     text.value="";
     node.onConfigure();
-    assert.deepEqual(outer.options.values,["Krea2","Anime"]);
+    assert.deepEqual(outer.options.values,["Krea2","Anime","Universal · Adaptive","MiniMax H3 · Image"]);
     assert.equal(outer.value,"Krea2");
     assert.equal(text.value,"Edited Krea");
     outer.value="Anime";
@@ -114,12 +128,12 @@ test("native dropdown updates across nodes and only applies on selection", async
     const other = new Node();
     other.onNodeCreated();
     const [preset,text] = other.widgets;
-    assert.deepEqual(preset.options.values,["Krea2"]);
+    assert.deepEqual(preset.options.values,["Krea2","Universal · Adaptive","MiniMax H3 · Image"]);
     click("add");
     get("input").value="My preset";
     get("textarea").value="My instructions";
     await click("save");
-    assert.deepEqual(preset.options.values,["Krea2","My preset"]);
+    assert.deepEqual(preset.options.values,["Krea2","Universal · Adaptive","MiniMax H3 · Image","My preset"]);
     assert.equal(text.value,Krea2);
     preset.value="Custom";
     text.value="Saved in workflow";
@@ -128,13 +142,13 @@ test("native dropdown updates across nodes and only applies on selection", async
     preset.value="My preset";
     preset.callback(preset.value);
     assert.equal(text.value,"My instructions");
-    assert.deepEqual(preset.options.values,["Krea2","My preset"]);
+    assert.deepEqual(preset.options.values,["Krea2","Universal · Adaptive","MiniMax H3 · Image","My preset"]);
     other.inputs=[{name:"instructions",link:0}];
     preset.value="Krea2";
     preset.callback(preset.value);
     assert.equal(text.value,"My instructions");
     await click("remove");
-    assert.deepEqual(preset.options.values,["Krea2"]);
+    assert.deepEqual(preset.options.values,["Krea2","Universal · Adaptive","MiniMax H3 · Image"]);
 });
 
 test("center, drag by title, restore in another workflow and fit smaller viewport", async () => {
@@ -165,23 +179,65 @@ test("edit, rename, copy, create, apply and delete across workflows", async () =
     get("input").value="Mine";
     get("textarea").value="Edited";
     await click("save");
-    assert.deepEqual(storage.items,[{name:"Mine",text:"Edited"}]);
+    assert.deepEqual(storage.items.slice(0,1).map(({name,text})=>({name,text})),[{name:"Mine",text:"Edited"}]);
     assert.equal(node.widgets[1].value,Krea2);
     await click("duplicate");
     click("add");
     get("input").value="Third";
     get("textarea").value="Hello";
     await click("save");
-    assert.deepEqual(storage.items.map(i=>i.name),["Mine","Copy","Third"]);
+    assert.deepEqual(storage.items.map(i=>i.name),["Mine","Universal · Adaptive","MiniMax H3 · Image","Copy","Third"]);
     click("apply");
     assert.deepEqual(node.widgets.map(w=>w.value),["Third","Hello"]);
     const other=await setup(storage);
     assert.equal(other.get("textarea").value,"Edited");
-    for(let i=0;i<3;i++) await other.click("remove");
+    for(let i=0;i<5;i++) await other.click("remove");
     assert.deepEqual(storage.items,[]);
     const fresh=await setup(storage);
     assert.deepEqual(fresh.node.widgets.map(w=>w.value),["",""]);
     assert.equal(node.widgets[1].value,"Hello");
+});
+
+test("Refiner updates the Signal seed in a separate subgraph on each queue", async () => {
+    const storage = {};
+    const {Node} = await setup(storage);
+    const node = new Node();
+    let calls = 0;
+    const mode = {name:"control_after_generate",value:"randomize",afterQueued(){calls++;}};
+    const seed = {name:"seed",value:0,linkedWidgets:[mode]};
+    node.widgets.push(seed, mode);
+    node.onNodeCreated();
+    const outer = {name:"value_4",value:0};
+    const controls = {inputNode:{id:-10},inputs:[{id:"boundary"}],
+        links:{455:{origin_id:-10,origin_slot:0}}};
+    controls.rootGraph = {nodes:[{subgraph:controls,inputs:[{name:"value_4"}],widgets:[outer]}]};
+    const sender = {graph:controls,inputs:[{name:"value_4",link:455}]};
+    const receiver = {__ypFieldSender:sender,properties:{yp_signal_ports:[{input:"value_4"}]}};
+    node.graph = {links:{451:{origin_id:198,origin_slot:0}},getNodeById:()=>receiver};
+    node.inputs = [{name:"seed",link:451}];
+    const queue = () => { mode.beforeQueued(); mode.afterQueued(); };
+    queue();
+    const first = outer.value;
+    queue();
+    assert.notEqual(outer.value, first);
+    assert.equal(seed.value, outer.value);
+    outer.value = 9;
+    mode.value = "increment";
+    queue();
+    assert.equal(outer.value, 10);
+    mode.value = "fixed";
+    queue();
+    assert.equal(outer.value, 10);
+    storage.timing = "before";
+    mode.value = "decrement";
+    mode.beforeQueued();
+    assert.equal(outer.value, 9);
+    mode.afterQueued();
+    assert.equal(outer.value, 9);
+    node.inputs[0].link = null;
+    queue();
+    assert.equal(outer.value, 9);
+    assert.equal(calls,6);
 });
 
 test("preset follows a Signal field promoted in a separate subgraph", async () => {
@@ -206,7 +262,7 @@ test("preset follows a Signal field promoted in a separate subgraph", async () =
 test("fresh profiles can edit and delete defaults without restoring them on reload", async () => {
     const storage = {};
     const {node,get,click} = await setup(storage);
-    const names = ["Anima · Base + Fine-tunes","Krea 2 · Anime","Krea 2 · Photo","Natural English · Faithful"];
+    const names = ["Anima · Base + Fine-tunes","Krea 2 · Anime","Krea 2 · Photo","Natural English · Faithful","MiniMax H3 · I2V","MiniMax H3 · I2V · Frizzy","Universal · Adaptive","MiniMax H3 · Image"];
     assert.deepEqual(node.widgets[0].options.values,names);
     assert.equal(node.widgets[1].value,defaults[names[0]]);
     get("textarea").value="Edited Anima";
@@ -233,4 +289,143 @@ test("reject empty instructions, duplicate names and stale writes", async () => 
     await click("save");
     assert.deepEqual(storage.items,[]);
     assert.match(get("[role=status]").textContent,/изменился/);
+});
+
+test("legacy profile gets a stable handler and independent workflow copy", async () => {
+    const storage = {items:[{name:"MiniMax H3 · I2V · Frizzy",text:"Custom instructions"}]};
+    const {node,get,click} = await setup(storage);
+    const meta = {name:"profile_snapshot",value:""};
+    const temperature = {name:"temperature",value:1.1,options:{min:0.01,max:2}};
+    node.widgets.push(meta,temperature);
+    get("input").value = "Renamed";
+    get("#system").value = "Keep audio.";
+    get("#settings").value = '{"temperature":0.35}';
+    await click("save");
+    assert.equal(storage.items[0].id,"h3-frizzy");
+    assert.equal(temperature.value,1.1);
+    click("recommend");
+    assert.equal(temperature.value,0.35);
+    click("apply");
+    const saved = JSON.parse(meta.value);
+    assert.equal(saved.system_prompt,"Keep audio.");
+    assert.equal(saved.postprocessor,"h3_i2v");
+    assert.equal(node.widgets[1].value,"Custom instructions");
+    storage.items[0].system_prompt = "Library edit";
+    node.onConfigure();
+    assert.deepEqual(JSON.parse(meta.value),saved);
+});
+
+test("legacy Universal with no text migrates, nonempty text stays local", async () => {
+    const {node} = await setup({});
+    const [preset,text] = node.widgets;
+    const meta = {name:"profile_snapshot",value:""};
+    node.widgets.push(meta);
+    preset.value = "Universal";
+    text.value = "My saved instruction";
+    node.onConfigure();
+    assert.equal(text.value,"My saved instruction");
+    text.value = "";
+    node.onConfigure();
+    assert.equal(preset.value,"Universal · Adaptive");
+    assert.equal(JSON.parse(meta.value).id,"adaptive");
+});
+
+test("nested subgraphs propagate both format and text", async () => {
+    const {node,tick} = await setup({});
+    const meta = {name:"profile_snapshot",value:""};
+    node.widgets.push(meta);
+    const outer = {name:"p",value:"MiniMax H3 · I2V · Frizzy",options:{}};
+    const boundary = () => ({inputNode:{id:-10},inputs:[{}],links:{1:{origin_id:-10,origin_slot:0}}});
+    const inner = boundary(), middle = boundary();
+    const host = {subgraph:inner,graph:middle,inputs:[{name:"p",link:1}]};
+    middle.nodes = [host];
+    inner.rootGraph = middle.rootGraph = {nodes:[{subgraph:middle,widgets:[outer],inputs:[{name:"p"}]}]};
+    node.graph = inner;
+    node.inputs = [{name:"preset",link:1}];
+    tick();
+    assert.equal(JSON.parse(meta.value).postprocessor,"h3_i2v");
+    outer.value = "Universal · Adaptive";
+    tick();
+    assert.equal(JSON.parse(meta.value).id,"adaptive");
+    assert.equal(node.widgets[1].value,defaults[outer.value]);
+});
+
+test("fresh install uses saved texts and keeps factory instructions accessible", async () => {
+    const initialText = require("../presets/refiner_instructions.json");
+    const storage = {initialText};
+    const {node,click,get} = await setup(storage);
+    assert.equal(node.widgets[1].value, initialText.anima);
+    assert.notEqual(initialText.anima, profiles[0].text);
+    click("stock");
+    assert.equal(get("textarea").value, profiles[0].text);
+    assert.equal(storage.items, undefined);
+    assert.deepEqual((await setup({initialText, items:[]})).node.widgets[0].options.values, [""]);
+});
+
+test("legacy user library opens without overwriting old instructions", async () => {
+    const items = [{name:profiles[0].name, text:"My saved instruction"}];
+    const storage = {items:structuredClone(items)};
+    const {node,click,get} = await setup(storage);
+    assert.deepEqual(storage.items,items);
+    assert.equal(node.widgets[1].value,items[0].text);
+    click("stock");
+    assert.equal(get("textarea").value,profiles[0].text);
+    assert.equal(node.widgets[1].value,items[0].text);
+    assert.deepEqual(storage.items,items);
+    assert.ok(node.widgets[0].options.values.includes("Universal · Adaptive"));
+});
+
+test("Thinking routes cumulative previews by full path and never writes them to workflow widgets", () => {
+    const handlers = {};
+    const api = {addEventListener:(key,handler)=>handlers[key]=handler};
+    const emit = (key,detail) => handlers[key]({detail});
+    const document = {createElement:()=>({
+        style:{},value:"",append(){},setAttribute(){},addEventListener(){},
+        scrollHeight:300,clientHeight:100,scrollTop:0,selectionStart:0,selectionEnd:0
+    })};
+    const app = {};
+    const init = new Function("app","api","document","inputWidgets",
+        source.slice(source.indexOf("const file"),source.indexOf("app.registerExtension")) +
+        "setupThinking();return {createThinking,panels}");
+    const {createThinking,panels} = init(app,api,document,(node,name)=>node.widgets.filter(w=>w.name===name));
+    function makeNode() {
+        const instructions = {name:"instructions",value:"Saved"};
+        const toggle = {name:"thinking",value:true};
+        const node = {widgets:[toggle,instructions],size:[500,940],computeSize:()=>[200,300],
+            setSize(s){this.size=s;},
+            addDOMWidget(name,type,root,options){
+                const widget = {name,type,options};
+                this.widgets.push(widget);
+                return widget;
+            }};
+        createThinking(node,instructions);
+        assert.equal(instructions.hidden,true);
+        assert.equal(panels.get(node).widget.serialize,false);
+        return node;
+    }
+    const a=makeNode(), b=makeNode();
+    const host = child=>({subgraph:{getNodeById:()=>child}});
+    app.rootGraph={getNodeById:id=>host(host(id==="5"?a:b))};
+    const preview=(id,text)=>emit("progress_text",{nodeId:"yp-thinking/"+id+"/2/1",text});
+    emit("executing","5:2:1");
+    emit("executing","6:2:1");
+    preview(5,"<think>first");
+    preview(6,"second");
+    preview(5,"<think>first stream</think>answer");
+    assert.equal(panels.get(a).text.value,"first stream");
+    assert.equal(panels.get(b).text.value,"second");
+    assert.equal(a.widgets[1].value,"Saved");
+    assert.equal(panels.get(a).text.scrollTop,0);
+    emit("execution_interrupted",{});
+    preview(5,"late event");
+    assert.equal(panels.get(a).text.value,"first stream");
+    emit("executing","5:2:1");
+    assert.equal(panels.get(a).text.value,"");
+    b.widgets[0].value=false;
+    b.widgets[0].callback();
+    assert.equal(panels.get(b).text.value,"");
+    assert.equal(panels.get(b).widget.hidden,true);
+    b.widgets[0].value=true;
+    b.widgets[0].callback();
+    assert.deepEqual(b.size,[500,940]);
 });

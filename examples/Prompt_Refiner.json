@@ -21,6 +21,11 @@
           "name": "llm",
           "type": "CLIP",
           "link": 3
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": null
         }
       ],
       "outputs": [

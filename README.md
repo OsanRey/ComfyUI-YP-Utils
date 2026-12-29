@@ -14,6 +14,8 @@ Prompt tools, image browsing, resolution controls and workflow utilities for Com
 
 ## Highlights
 
+- **[Prompt Refiner 3](examples/Prompt_Refiner_3.json)** supports four references, live Thinking previews and aspect ratio suggestions.
+
 - **Output gallery:** browse folders, select multiple images, drag images between folders and inspect embedded workflow metadata.
 - **Prompt editing** combines reorderable inputs with a searchable quality tag builder.
 - **Latent Canvas:** choose an aspect ratio and target area, enter dimensions manually, swap orientation and preview the resulting canvas.
@@ -25,7 +27,7 @@ Prompt tools, image browsing, resolution controls and workflow utilities for Com
 | Node | Purpose |
 | --- | --- |
 | **Universal Model Loader (YP)** | Browse models by family, select CLIP and VAE, and manage LoRAs. |
-| [Prompt Refiner](examples/Prompt_Refiner.json) | Refine text with a language model and access the result, original input and reasoning separately. |
+| [Prompt Refiner 3](examples/Prompt_Refiner_3.json) | Refine text with a language model and access the result, original input and reasoning separately. |
 | [MOSS Style Builder](examples/MOSS_Style_Builder.md) | Build a style and save the selection in the workflow. |
 | **Masterpiece Master** | 11 quality presets, 11 model examples, 54 detail boosters, 312 tags, individual weights and a shared personal library. |
 | **[Negative Master](examples/Negative_Master.md)** | Compose negative prompts with 10 bases, 61 filters and 234 tags. Route text to the negative text encoder or String Function +. |
@@ -65,7 +67,7 @@ PyTorch, NumPy, Pillow and the ComfyUI runtime are supplied by your ComfyUI inst
 
 Promote `quality_actions` for the toolbar and `quality_preview` for the title and collapsible text. See the [Russian guide](examples/Masterpiece_Master.md).
 
-Presets are shared by nodes in the same installation. The library is created as `masterpiece_master_presets.json`; it is user data and is not included in this repository. Workflows also retain their tag text.
+Fresh installs include five Masterpiece Master sets and one Negative Master set under **Мои**. Each library starts from `presets/` and saves edits separately in the package root. Back up `masterpiece_master_presets.json` and `negative_master_presets.json` before reinstalling if present.
 
 ### Canvas size
 
@@ -96,13 +98,17 @@ Choose the installed model in **Prompt Translator**. Loading is local-only and i
 
 ## Prompt Refiner and VRAM cleanup
 
-**Пресеты** opens a library shared across workflows in your ComfyUI profile. New profiles start with four editable presets (Anima · Base + Fine-tunes, Krea 2 · Anime, Krea 2 · Photo, Natural English · Faithful). You can rename or delete any of them. Updates preserve your saved list. **Сохранить** saves the library in `yp_prompt_refiner_presets.json`. **Применить к ноде** copies the instruction into the workflow. Empty `instructions` load from the selected preset, including selections on a subgraph. If the preset is missing and the text is empty, the first available preset is used.
+**[Prompt Refiner 3](examples/Prompt_Refiner_3.json)** accepts text and up to four reference images. Connect a vision-capable model to `llm` for images, describe each reference’s role and select Translate, Faithful, Balanced or Creative. Enable `suggest_ratio` to get an `aspect_ratio` suggestion. Connect Prompt Monitor to `info` for diagnostics. The Thinking panel streams previews on supported models. The first three outputs retain their previous positions.
+
+**Пресеты** opens eight initial profiles covering Anima, Krea 2, Natural English, MiniMax H3 and Universal. **Из поставки** loads the factory instruction for Anima or either Krea 2 variant. **Применить к ноде** changes the workflow. **Сохранить** writes the library to `yp_prompt_refiner_presets.json` in your ComfyUI profile. Updates preserve saved instructions and intentionally empty libraries.
+
+Anima and other `tags_scene` profiles log model responses at INFO level. Review logs before sharing.
 
 Use `[[TAGFORGE]]` in an instruction to look up relevant tags in the adjacent [ComfyUI-YP-TagForge-Plus](https://github.com/OsanRey/ComfyUI-YP-TagForge-Plus) CSV files. The model receives up to 20 candidates (320 characters) matched by name, alias or Russian translation. The node checks generated tags against the full dictionary and retains unmatched details in prose. Comma-separated input tags are retained even when omitted by the model. For names outside the dictionary, use separate fields such as character: Name and @artist. Recognized artists receive an @ prefix. Without the dictionary it requests prose only.
 
 Copy the value of the desired preset’s `text` field from [Anima / Krea 2](examples/Prompt_Refiner_Anima_Krea2.json) or [Krea 2 Anime Hybrid](examples/Krea2_Anime_Hybrid.json) into `instructions`.
 
-Open the [example workflow](examples/Prompt_Refiner.json), select an installed Generate Text compatible model in Load CLIP and connect it to `llm`. Generation requires ComfyUI with `TextGenerateV2`. Turn off `enabled` to skip model inference and pass through the input with the optional suffix.
+Open the [example workflow](examples/Prompt_Refiner_3.json), select an installed Generate Text compatible model in Load CLIP and connect it to `llm`. Generation requires ComfyUI with `TextGenerateV2`. Turn off `enabled` to skip model inference and pass through the input with the optional suffix.
 
 Click **Очистить VRAM** on the toolbar or in Conditional Clean VRAM to request model unloading without running the graph. Cleanup waits for the current generation to finish.
 

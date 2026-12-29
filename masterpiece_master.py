@@ -17,6 +17,11 @@ _LOCK = RLock()
 
 def read_presets(path=PRESETS_FILE, *, negative=False):
     path = Path(path)
+    # Use packaged presets until the first edit creates a separate local library.
+    if not path.exists() and path == Path(__file__).with_name(
+        "negative_master_presets.json" if negative else "masterpiece_master_presets.json"
+    ):
+        path = path.parent / "presets" / ("negative_master.json" if negative else "masterpiece_master.json")
     if not path.exists():
         if negative:
             return []

@@ -429,6 +429,10 @@ async function run() {
         return child;
     }
     const controls = childGraph(), processing = childGraph();
+    controls.renameInput = function (boundary, label) {
+        boundary.label = label;
+        this.host.inputs[this.inputs.indexOf(boundary)].label = label;
+    };
     const peer = add(controls, new Signal(controls, "test"));
     const outputSide = add(processing, new Signal(processing, "test"));
     const refiner = add(processing, { id: nextNodeId++, graph: processing,
@@ -437,6 +441,10 @@ async function run() {
         widgets: [{name:"prompt", value:"woman,"}, {name:"enabled", value:true},
             {name:"preset", value:"Anima", options:{values:["Anima","Krea2"]}}] });
     const prewired = connect({id:-10, outputs:[{type:"*"}]}, 0, peer);
+    const promptBoundary = controls.inputs[0];
+    const nativeWidgets = [];
+    promptBoundary.linkIds = [prewired.id];
+    promptBoundary.getConnectedWidgets = () => nativeWidgets;
     await flush();
     const promptWire = connect(outputSide, 0, refiner, 0); await flush();
     assert.equal(outputSide.outputs[1].label, "+ value");
@@ -446,9 +454,13 @@ async function run() {
     assert.deepEqual(Array.from(peer.inputs, (s) => [s.label, s.type]),
         [["prompt","STRING"], ["enabled","BOOLEAN"], ["preset","COMBO"]]);
     assert.equal(peer.widgets.some((w) => w.name === "prompt"), false);
+    assert.deepEqual(Array.from(promptBoundary.getConnectedWidgets()), [refiner.widgets[0]]);
     assert.equal(peer.getWidgetFromSlot(peer.inputs[2]), refiner.widgets[2]);
     assert.equal(controls.host.inputs[0]._widget, refiner.widgets[0]);
     assert.equal(controls.host.inputs[0].type, "STRING");
+    assert.equal(controls.inputs[0].name, "value");
+    assert.equal(controls.inputs[0].label, "prompt");
+    assert.equal(controls.host.inputs[0].label, "prompt");
     assert.equal(spec(peer).role, "INPUTS");
     assert.deepEqual(spec(peer).ports, spec(outputSide).ports);
     const presetInput = connect(upstream(controls, [["choice", "COMBO"]]), 0, peer, 2);
@@ -464,6 +476,26 @@ async function run() {
     assert.equal(promptWire.origin_slot, 0);
     assert.deepEqual(spec(peer).ports.map((p) => p.input), ["value","value_3"]);
     assert.deepEqual(spec(peer).ports, spec(outputSide).ports);
+
+    // Boundary order differs from the Signal input order. Preserve custom labels.
+    controls.inputs.unshift({id:"first", name:"value_3", type:"*"});
+    controls.host.inputs.unshift({name:"value_3",type:"*",link:null});
+    prewired.origin_slot = 1;
+    controls.links.delete(presetInput.id);
+    connect({id:-10, outputs:[{type:"*"}]}, 0, peer, 1); await flush();
+    assert.deepEqual(controls.inputs.map((s) => s.label), ["preset", "prompt"]);
+    controls.renameInput(controls.inputs[1], "Мой запрос");
+    refiner.inputs[2].label = "Стиль";
+    outputSide.onConnectionsChange(2, 1, true); await flush();
+    assert.deepEqual(controls.host.inputs.map((s) => s.label), ["Стиль","Мой запрос"]);
+    assert.deepEqual(controls.inputs.map((s) => s.name), ["value_3","value"]);
+    assert.equal(controls.inputs[1].getConnectedWidgets()[0], refiner.widgets[0]);
+    nativeWidgets.push(refiner.widgets[0]);
+    assert.equal(promptBoundary.getConnectedWidgets().length, 1);
+    nativeWidgets.length = 0;
+    promptBoundary.linkIds = [];
+    assert.equal(promptBoundary.getConnectedWidgets().length, 0);
+    promptBoundary.linkIds = [prewired.id];
 
     // Native Subgraph unpack reconnects serialized indices after configure,
     // while inputs are still empty. Widget sockets must keep their positions.

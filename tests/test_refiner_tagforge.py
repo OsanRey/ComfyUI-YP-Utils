@@ -61,15 +61,15 @@ class TagForgeTests(unittest.TestCase):
         scene = "In a medium shot, the two make eye contact."
         self.assertEqual(tf.finish("TAGS: medium, eye_contact\nSCENE: " + scene, db), scene)
 
-    def test_validate_against_full_dictionary_and_preserve_details(self):
+    def test_reject_tags_outside_offered_subset(self):
         system, db = tf.prepare("tram", tf.MARKER)
         self.assertNotIn("fox", system)
         result = tf.finish("TAGS: tram, streetcar, fox, glass_flower, waving\nSCENE: A fox is waving.", db)
-        self.assertEqual(result, "tram, fox. A fox is waving. The scene shows glass flower.")
+        self.assertEqual(result, "tram. A fox is waving.")
         self.assertEqual(tf.finish("TAGS: red tram, wet bridge\nSCENE: A red tram crosses a wet bridge.", self.db),
                          "A red tram crosses a wet bridge.")
         self.assertEqual(tf.finish("1girl, fake_tag. A girl waves.", self.db),
-                         "1girl. A girl waves. The scene shows fake tag.")
+                         "A girl waves.")
         self.assertEqual(tf.finish("A cat looks outside.", db), "tram. A cat looks outside.")
 
     def test_screenshot_preserves_original_tags_even_for_prose_only(self):

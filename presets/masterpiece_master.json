@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "presets": [
+    {
+      "id": "ae5b97157ed545ff964f978b58df8cf7",
+      "name": "no qwality tag",
+      "text": ""
+    },
+    {
+      "id": "05cefd40c4ab436e9e0138942472e5cf",
+      "name": "one obsession",
+      "text": "masterpiece, best quality, amazing quality, very awa, absurdres, newest, very aesthetic, depth of field, highres, "
+    },
+    {
+      "id": "bc95046655b7409cbbe784b65bed2f2e",
+      "name": "animaika",
+      "text": "masterpiece, best quality, score_7, anime coloring, "
+    },
+    {
+      "id": "2710653b0e434ded8908327f22bab9b4",
+      "name": "TrueKemono",
+      "text": "masterpiece, best quality, score_9, score_8, score_7, newest, year 2025, highres, absurdres, very aesthetic, ultra detailed, anatomically perfect, correct proportions, natural posture, ultra detailed face, ultra detailed eyes, ultra detailed hair, ultra detailed hair strands, ultra detailed clothes, ultra-detailed background, detailed scenery, "
+    },
+    {
+      "id": "7db9e6175a0a465b8e0cb7f076c83ac2",
+      "name": "NovaFurry",
+      "text": "masterpiece, best quality, score_9, score_8, score_7, year 2025, newest, highres, absurdres, very aesthetic, furry, anthro, "
+    }
+  ]
+}

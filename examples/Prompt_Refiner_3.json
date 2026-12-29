@@ -1,0 +1,243 @@
+{
+  "last_node_id": 4,
+  "last_link_id": 3,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "YP_PromptRefiner",
+      "pos": [
+        465,
+        50
+      ],
+      "size": [
+        465,
+        850
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "llm",
+          "type": "CLIP",
+          "link": 3
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "image2",
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "image3",
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "image4",
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "final_prompt",
+          "type": "STRING",
+          "links": [
+            1
+          ]
+        },
+        {
+          "name": "original",
+          "type": "STRING",
+          "links": [
+            2
+          ]
+        },
+        {
+          "name": "thinking",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "info",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "YP_PromptRefiner"
+      },
+      "widgets_values": [
+        "Красный трамвай едет по мосту под дождём",
+        true,
+        "Universal · Adaptive",
+        512,
+        false,
+        0,
+        "fixed",
+        "",
+        "Silently identify the scene type. Write one natural English image prompt from Russian, English or mixed tags. Keep simple ideas short. Refine detailed inputs without padding. Preserve requested style without imposing one.\nFor portraits, photos, anime or illustrations keep framing, expression and medium. For landscapes or architecture respect scale, depth and perspective. For products or fantasy creatures clarify form, materials and anatomy. In groups bind every attribute, gaze, hand, object and contact to its owner. Separate camera position, subject location and motion. For posters, covers, infographics, UI or technical diagrams preserve hierarchy, layout, labels and reading order. Describe visible features, not praise.",
+        0.7,
+        "on",
+        64,
+        0.95,
+        0.05,
+        1.05,
+        0.0,
+        true,
+        "auto",
+        "auto",
+        "Faithful",
+        "error",
+        false,
+        "{\"id\": \"adaptive\", \"version\": 1, \"system_prompt\": \"Preserve explicit details, counts, names, ages, exclusions and verbatim lettering. Return only the requested prompt.\", \"output_format\": \"plain_text\", \"postprocessor\": \"none\", \"default_refinement_mode\": \"Preset Default\", \"recommended_settings\": {\"temperature\": 0.6, \"max_length\": 512, \"thinking\": false}, \"capabilities\": {\"images\": true, \"video\": false, \"audio\": false}}"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "YP_PromptMonitor",
+      "pos": [
+        985,
+        50
+      ],
+      "size": [
+        460,
+        230
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "YP_PromptMonitor"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "title": "Улучшенный промпт"
+    },
+    {
+      "id": 3,
+      "type": "YP_PromptMonitor",
+      "pos": [
+        985,
+        390
+      ],
+      "size": [
+        460,
+        230
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "YP_PromptMonitor"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "title": "Исходный промпт"
+    },
+    {
+      "id": 4,
+      "type": "CLIPLoader",
+      "title": "LLM · Load CLIP",
+      "pos": [
+        10,
+        50
+      ],
+      "size": [
+        405,
+        130
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3.5_9b_int8_convrot.safetensors",
+        "stable_diffusion",
+        "default"
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "STRING"
+    ],
+    [
+      2,
+      1,
+      1,
+      3,
+      0,
+      "STRING"
+    ],
+    [
+      3,
+      4,
+      0,
+      1,
+      0,
+      "CLIP"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}
